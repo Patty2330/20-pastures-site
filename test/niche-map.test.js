@@ -29,6 +29,7 @@ const README_PAIRS = [
   ["Electrician", "electrician"],
   ["Pressure washing", "pressure-washing"],
   ["HVAC", "hvac"],
+  ["Farm / farm shop", "farm"],
 ];
 
 describe("niche mapping", () => {
@@ -36,7 +37,7 @@ describe("niche mapping", () => {
   const map = loadMap();
 
   it("resolves every preset slug to itself", () => {
-    assert.equal(slugs.length, 18);
+    assert.equal(slugs.length, 19);
     for (const slug of slugs) {
       assert.equal(matchNiche(slug, map, slugs), slug);
       assert.equal(resolveNiche(slug, map, slugs), slug);

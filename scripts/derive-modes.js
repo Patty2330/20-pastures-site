@@ -10,20 +10,37 @@
  *   node scripts/derive-modes.js --write  update the preset files
  *
  * Run --write after changing any palette hex or cta_text, then npm test.
+ * A preset with "color_modes_locked": true keeps its hand-set color_modes
+ * (taken from a design spec); this script only re-checks its contrast.
  */
 
 const fs = require("node:fs");
 const path = require("node:path");
 const { root, listPresetSlugs, loadPreset, loadMap } = require("./lib/niche");
-const { deriveMode, failures } = require("./lib/modes");
+const { deriveMode, failures, modePalette, nativeMode, otherMode } = require("./lib/modes");
 
 function withModes(preset, surface) {
+  let color_modes;
+  if (preset.color_modes_locked) {
+    // Hand-set from a design spec (for example farm, from idea 4a). Keep the
+    // stored mode as written and only re-check its contrast.
+    color_modes = preset.color_modes;
+    const schemes = Object.keys(color_modes || {});
+    if (schemes.length !== 1 || schemes[0] !== otherMode(nativeMode(surface))) {
+      throw new Error(`${preset.slug}: a locked preset needs exactly color_modes.${otherMode(nativeMode(surface))}`);
+    }
+    const bad = failures(modePalette(preset, surface, schemes[0]));
+    if (bad.length) {
+      throw new Error(`${preset.slug} ${schemes[0]}: ${bad.map((p) => p.name).join(", ")}`);
+    }
+    return preset;
+  }
   const { scheme, colors } = deriveMode(preset, surface);
   const bad = failures(colors);
   if (bad.length) {
     throw new Error(`${preset.slug} ${scheme}: ${bad.map((p) => p.name).join(", ")}`);
   }
-  const color_modes = { [scheme]: colors };
+  color_modes = { [scheme]: colors };
   // Keep color_modes right after cta_text so the colors read together.
   const out = {};
   for (const [key, value] of Object.entries(preset)) {

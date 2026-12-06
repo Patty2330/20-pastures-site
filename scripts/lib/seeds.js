@@ -197,6 +197,15 @@ const SEEDS = {
       ["Treatments", "Conditioning and repair, if that is on the menu."],
     ],
   },
+  farm: {
+    headline: "Food from the farm, ordered by text.",
+    subhead: "Text or call to order. Ask what is available and for current prices.",
+    cta: "See the shop",
+    services: [
+      ["Meat", "The cuts the farm has right now. Ask what is available."],
+      ["Eggs", "Eggs from the farm. Ask what is available."],
+    ],
+  },
   tattoo: {
     headline: "Custom work, booked with the artist.",
     subhead: "Look through the artists, then send an idea. A booking starts as a conversation.",

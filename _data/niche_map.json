@@ -42,7 +42,10 @@
     "electrician": "electrician",
     "pressure washing": "pressure-washing",
     "pressure-washing": "pressure-washing",
-    "hvac": "hvac"
+    "hvac": "hvac",
+    "farm": "farm",
+    "farm / farm shop": "farm",
+    "farm shop": "farm"
   },
   "variants": {
     "auto-detailing": { "layout": "studio", "hero": "showroom", "surface": "dark" },
@@ -52,6 +55,7 @@
     "cleaning": { "layout": "service", "hero": "panel", "surface": "light" },
     "contractor": { "layout": "service", "hero": "panel", "surface": "light" },
     "electrician": { "layout": "service", "hero": "panel", "surface": "light" },
+    "farm": { "layout": "studio", "hero": "split", "surface": "light" },
     "food-truck": { "layout": "hospitality", "hero": "poster", "surface": "light" },
     "hvac": { "layout": "service", "hero": "panel", "surface": "light" },
     "lawn-care": { "layout": "service", "hero": "panel", "surface": "light" },

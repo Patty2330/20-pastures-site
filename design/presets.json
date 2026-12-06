@@ -3,7 +3,7 @@
   "version": "1.0",
   "generated": "2026-11-25",
   "timezone": "America/Chicago",
-  "preset_count": 18,
+  "preset_count": 19,
   "presets": [
     {
       "name": "Showroom Dark",
@@ -1275,6 +1275,188 @@
         "market": "Clarksville, TN",
         "version": "1.0",
         "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Bold Pasture",
+      "slug": "farm",
+      "niche": "farm",
+      "lead_categories": [
+        "Farm",
+        "Farm / farm shop"
+      ],
+      "vibe": "Soft whites and pasture greens with a bold, handmade feel: thick ink outlines, hard offset shadows, chunky cards, and a floating pill tab bar. From Creative's idea 4a (Bold Pasture), picked 3 December 2026.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#146240",
+          "use": "Links and small green headings. Big headings use the text color."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4A5B50",
+          "use": "Muted text in the farm stylesheet (6.69:1 on the page). Not painted through --color-secondary."
+        },
+        {
+          "role": "accent",
+          "hex": "#BFE0CB",
+          "use": "Soft info tile fill, with text-color type. Not a text color."
+        },
+        {
+          "role": "background",
+          "hex": "#F4F7F1",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#14231A",
+          "use": "Body copy, ink outlines, and hard shadows."
+        },
+        {
+          "role": "cta",
+          "hex": "#1B6B47",
+          "use": "Primary buttons, hero block, and sticker. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#0E1712",
+          "text": "#EAF2EA",
+          "primary": "#7FD3A3",
+          "cta": "#62C690",
+          "cta_text": "#06130B"
+        }
+      },
+      "color_modes_locked": true,
+      "color_modes_note": "Dark mode is the hand-set 4a spec palette, not derived. scripts/derive-modes.js keeps it and only re-checks contrast.",
+      "fonts": {
+        "heading": {
+          "family": "Alfa Slab One",
+          "weights": [
+            400
+          ],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Work Sans",
+          "weights": [
+            400,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "self_hosted": [
+          {
+            "family": "Alfa Slab One",
+            "file": "/assets/fonts/alfa-slab-one.woff2",
+            "weight": "400"
+          },
+          {
+            "family": "Work Sans",
+            "file": "/assets/fonts/work-sans-var.woff2",
+            "weight": "400 700"
+          }
+        ],
+        "license": "SIL Open Font License 1.1. Self-hosted woff2 files from the Creative box copy. No Google Fonts request."
+      },
+      "layout": {
+        "homepage_sections": [
+          "order line strip (text or call to order)",
+          "header (logo tile, name, pill tab bar on desktop, light/dark toggle, order-list icon)",
+          "hero (green block with headline and buttons, real farm photo, motto sticker)",
+          "three tiles (how to order, events, pickup and delivery)",
+          "products row",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Split: a CTA-green block with a 3px ink outline and hard shadow beside a real farm photo. No slider.",
+        "content": "Headline, one supporting line, buttons to text, call, and the shop.",
+        "overlay": "Never put text over the photo. The sticker sits on the photo edge and repeats text that is also in the page."
+      },
+      "photo_style": "The farm's own photos only: animals, eggs, the farm. No stock or AI images.",
+      "mobile_patterns": [
+        "Floating pill tab bar fixed at the bottom on phones: six tabs, icon plus short label, 56px targets, env(safe-area-inset-bottom).",
+        "Page padding so the bar never covers content or the footer.",
+        "Text and call links in the order strip at the top of every page."
+      ],
+      "sample_copy": [],
+      "reference_sites": [
+        {
+          "name": "Primal Pastures",
+          "url": "https://primalpastures.com/",
+          "note": "Color world (cream and olive). See Creative's 20 Pastures research.",
+          "checked": "2026-12-03"
+        },
+        {
+          "name": "Stone Barns Center",
+          "url": "https://www.stonebarnscenter.org/",
+          "note": "Calm crop and calendar.",
+          "checked": "2026-12-03"
+        },
+        {
+          "name": "Delvin Farms",
+          "url": "https://delvinfarms.com/",
+          "note": "Simple scale.",
+          "checked": "2026-12-03"
+        },
+        {
+          "name": "Seven Sons Farms",
+          "url": "https://www.sevensons.net/",
+          "note": "Bold type.",
+          "checked": "2026-12-03"
+        },
+        {
+          "name": "White Oak Pastures",
+          "url": "https://whiteoakpastures.com/",
+          "note": "High-contrast farm photo.",
+          "checked": "2026-12-03"
+        },
+        {
+          "name": "Apricot Lane Farms",
+          "url": "https://www.apricotlanefarms.com/",
+          "note": "Punch.",
+          "checked": "2026-12-03"
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-12-06",
+        "timezone": "America/Chicago",
+        "notes": "Light-mode pairs. The dark mode and the extra 4a tokens (surface, pill, chips, tab bar, focus ring) are checked in test/farm-tokens.test.js.",
+        "pairs": [
+          {
+            "fg": "#14231A",
+            "bg": "#F4F7F1",
+            "ratio": 15.11,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1B6B47",
+            "ratio": 6.48,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button"
+          },
+          {
+            "fg": "#146240",
+            "bg": "#F4F7F1",
+            "ratio": 6.81,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary (links) on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Minnesota",
+        "version": "1.0",
+        "generated": "2026-12-06"
       }
     },
     {
