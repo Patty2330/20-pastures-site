@@ -1,0 +1,177 @@
+{
+  "name": "River City Service",
+  "slug": "plumbing",
+  "niche": "plumbing",
+  "lead_categories": [
+    "Plumbing",
+    "Plumbing / home repair"
+  ],
+  "vibe": "Calm and trustworthy, with a clear emergency path. Navy for reliability and a deep red button for 'I need help now.' Nothing cute, nothing flashy.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#0A3D62",
+      "use": "Header, headings, service icons, area section."
+    },
+    {
+      "role": "secondary",
+      "hex": "#4B5C6B",
+      "use": "Muted labels, footer metal tone. Not body text."
+    },
+    {
+      "role": "accent",
+      "hex": "#9B1C1C",
+      "use": "Emergency badges. Same family as the CTA."
+    },
+    {
+      "role": "background",
+      "hex": "#F4F6F8",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#12202C",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#9B1C1C",
+      "use": "Call / emergency buttons. CTA text is #FFFFFF. For non-urgent quotes, #0A3D62 also passes with white."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#121B21",
+      "text": "#F4F6F8",
+      "primary": "#5AACE7",
+      "cta": "#C52424",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Barlow",
+      "weights": [
+        500,
+        700
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "body": {
+      "family": "Source Sans 3",
+      "weights": [
+        400,
+        600,
+        700
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Barlow",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Barlow",
+      "https://fonts.google.com/specimen/Source+Sans+3"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, visible phone, Menu)",
+      "hero (problem + town + call button + license/trust line)",
+      "emergency vs planned work with honest hours",
+      "services (drains, leaks, water heaters, sewer, fixtures)",
+      "service area (Clarksville and nearby towns)",
+      "how pricing works (agree before work starts, if true)",
+      "reviews next to a repeated CTA",
+      "about / licensed plumber by name",
+      "FAQ",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "Owner or tech with the real truck. Headline first, not a slider. Phone button visible without opening a menu.",
+    "content": "What they fix, the towns they serve, a call button with the number, and a quieter Request a visit option. License line or 'price agreed before work starts' sits under the name.",
+    "overlay": "If the photo is busy, put type on a solid navy or off-white panel."
+  },
+  "photo_style": "Real van, real people, real job photos. Avoid grinning stock plumbers under a sink.",
+  "mobile_patterns": [
+    "Top bar: logo, red Call button with the number, menu.",
+    "Sticky bottom bar after the hero: Call now + Request a visit.",
+    "tel: links with an accessible name that includes the business name and number.",
+    "Do not claim 24/7 unless someone actually answers.",
+    "Short form: name, phone, town, what's going on."
+  ],
+  "sample_copy": [
+    {
+      "headline": "Water where it shouldn't be? We'll come out today.",
+      "subhead": "Licensed plumbing for Clarksville homes — leaks, drains, water heaters, and urgent calls.",
+      "cta": "Call the plumber"
+    },
+    {
+      "headline": "A plumber who shows up and explains the price first.",
+      "subhead": "Serving Clarksville and Montgomery County. You'll know the cost before we start.",
+      "cta": "Call for help"
+    },
+    {
+      "headline": "Clogged drain or no hot water? We can take care of that.",
+      "subhead": "Friendly, licensed plumbers in Clarksville, TN. Same-day visits when we can get there.",
+      "cta": "Request a visit"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "John The Plumber",
+      "url": "https://johntheplumber.ca/",
+      "note": "Cited by Jobber for putting emergency services up front and making the call path obvious.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Mammoth Plumbing",
+      "url": "https://mammothplumbing.com/",
+      "note": "Cited by Jobber as a reliability-forward plumbing homepage.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#12202C",
+        "bg": "#F4F6F8",
+        "ratio": 15.28,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#9B1C1C",
+        "ratio": 8.15,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#0A3D62",
+        "bg": "#F4F6F8",
+        "ratio": 10.44,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

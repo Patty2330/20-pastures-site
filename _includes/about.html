@@ -1,0 +1,8 @@
+{%- if biz.about.size > 0 -%}
+<section class="band" id="about" aria-labelledby="about-title">
+  <div class="wrap narrow">
+    <h2 id="about-title">About</h2>
+    <p>{{ biz.about | escape }}</p>
+  </div>
+</section>
+{%- endif -%}

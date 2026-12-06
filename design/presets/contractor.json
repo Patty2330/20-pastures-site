@@ -1,0 +1,183 @@
+{
+  "name": "Job Site Solid",
+  "slug": "contractor",
+  "niche": "contractor",
+  "lead_categories": [
+    "Remodeling / general contractor"
+  ],
+  "vibe": "Established and practical. Charcoal, workwear rust, and plenty of finished-job photos. The site should feel like a crew you would let into your house, not a luxury architecture magazine.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1C2321",
+      "use": "Headings, header, body of the brand."
+    },
+    {
+      "role": "secondary",
+      "hex": "#4A5560",
+      "use": "Supporting labels and steel-gray bands."
+    },
+    {
+      "role": "accent",
+      "hex": "#8A3412",
+      "use": "Highlights and can share the CTA family."
+    },
+    {
+      "role": "background",
+      "hex": "#F3F1EC",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#1A1D1A",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#8A3412",
+      "use": "Request a quote. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#171C1B",
+      "text": "#F3F1EC",
+      "primary": "#94AAA3",
+      "cta": "#B34317",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Archivo",
+      "weights": [
+        600,
+        700
+      ],
+      "fallback": "Archivo, 'Arial Black', sans-serif"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Archivo",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Archivo",
+      "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Get a quote)",
+      "hero",
+      "services (additions, remodels, decks, commercial — only what they do)",
+      "project gallery / recent jobs",
+      "process (how a quote and a job actually go)",
+      "credentials (license, insurance, years)",
+      "reviews",
+      "service area",
+      "about the owner or crew",
+      "FAQ",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "A real finished exterior or job-site photo. Bold headline, quote button, and a license/insurance line on the first screen.",
+    "content": "What kind of contractor, Clarksville / Montgomery County, and Request a quote plus Call.",
+    "overlay": "Charcoal panel or a strong dark scrim. Rust/orange is for buttons, not for long paragraphs."
+  },
+  "photo_style": "Finished jobs and in-progress work, clearly labeled. Crew and truck photos help. No staged stock hard-hats.",
+  "mobile_patterns": [
+    "Sticky bar: Call + Request a quote.",
+    "License and insurance mentioned early, not only in the footer.",
+    "Short quote form: name, phone, project type, town, a few details.",
+    "Gallery that works with a thumb: large images, simple filters."
+  ],
+  "sample_copy": [
+    {
+      "headline": "Solid work, on a schedule you can plan around.",
+      "subhead": "General contracting and remodels for homes in Clarksville, TN. Licensed, insured, and straight with you about time and cost.",
+      "cta": "Request a quote"
+    },
+    {
+      "headline": "From the first look at the house to the last walk-through.",
+      "subhead": "A Clarksville contractor for remodels, additions, and the jobs that need a real crew.",
+      "cta": "Call the shop"
+    },
+    {
+      "headline": "Tell us about the project. We'll tell you how we'd build it.",
+      "subhead": "Serving Clarksville and Montgomery County. You'll get a clear scope before anyone swings a hammer.",
+      "cta": "Start a quote"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "RS Anderson & Co.",
+      "url": "https://www.rsandersonco.com/",
+      "note": "General contractor site with a large project portfolio.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Schock Construction & Design",
+      "url": "https://schockinc.com/",
+      "note": "Remodeling contractor site with process, services, and case-study style project pages.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Ten Key Remodels",
+      "url": "https://tenkeyremodels.com/",
+      "note": "Home remodeling contractor with a broad, scannable portfolio.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#1A1D1A",
+        "bg": "#F3F1EC",
+        "ratio": 15.07,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#8A3412",
+        "ratio": 8.14,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1C2321",
+        "bg": "#F3F1EC",
+        "ratio": 14.18,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

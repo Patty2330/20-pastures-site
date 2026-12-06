@@ -1,0 +1,182 @@
+{
+  "name": "Showroom Dark",
+  "slug": "auto-detailing",
+  "niche": "auto-detailing",
+  "lead_categories": [
+    "Auto detailing"
+  ],
+  "vibe": "Dark, glossy, and a little luxurious. Cream type on charcoal, like a well-lit showroom at night. Packages and prices should still be easy to compare — pretty can't hide the menu.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#E8E2D6",
+      "use": "Headings and key marks on the dark background."
+    },
+    {
+      "role": "secondary",
+      "hex": "#8A6A1F",
+      "use": "Muted gold highlights for package names or ratings."
+    },
+    {
+      "role": "accent",
+      "hex": "#7A1F2B",
+      "use": "Deep red used sparingly (featured package, ceramic-coating mark)."
+    },
+    {
+      "role": "background",
+      "hex": "#111418",
+      "use": "Page background. Dark default."
+    },
+    {
+      "role": "text",
+      "hex": "#F4F1EC",
+      "use": "Body copy on dark."
+    },
+    {
+      "role": "cta",
+      "hex": "#E8E2D6",
+      "use": "Book a detail / Get a quote. CTA text is #111418, not white."
+    }
+  ],
+  "cta_text": "#111418",
+  "color_modes": {
+    "light": {
+      "background": "#F4F1EC",
+      "text": "#111418",
+      "primary": "#5B4E33",
+      "cta": "#9D8658",
+      "cta_text": "#111418"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Sora",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "fallback": "Sora, system-ui, sans-serif"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Sora",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Sora",
+      "https://fonts.google.com/specimen/Inter"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Book a detail)",
+      "hero",
+      "packages and prices (wash, interior, ceramic, film — only what they sell)",
+      "what's included in each tier",
+      "before-and-after gallery",
+      "reviews",
+      "the shop or mobile service area",
+      "FAQ (drop-off time, weather, warranties on coatings)",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "A real, glossy finished vehicle on a dark ground. Large type, package or book button, and the service area on the first screen.",
+    "content": "Detailing in Clarksville, whether they are mobile or shop-based, and a clear way to book or price a package.",
+    "overlay": "Dark panel, cream type. Gold is a trim color."
+  },
+  "photo_style": "Real customer cars, tight before-and-after, and the shop or van. Wet-look photography is fine if the results are honest. No imported stock supercars.",
+  "mobile_patterns": [
+    "Sticky bar: Book a detail + Call or Text.",
+    "Packages compare in a stacked list on a phone, not a tiny six-column table.",
+    "Short form: name, phone, vehicle, package, preferred date.",
+    "Say whether they come to you or you drop the car off."
+  ],
+  "sample_copy": [
+    {
+      "headline": "A clean car that still looks that way a week later.",
+      "subhead": "Auto detailing in Clarksville, TN — interiors, paint, and protection packages with clear prices.",
+      "cta": "See detailing packages"
+    },
+    {
+      "headline": "Your daily driver, looking like you just got it back.",
+      "subhead": "Careful interior and paint work for Clarksville drivers. Book a drop-off or ask about mobile service.",
+      "cta": "Book a detail"
+    },
+    {
+      "headline": "Ceramic coating and honest prep — not just a shiny afternoon.",
+      "subhead": "We'll tell you what the paint actually needs before we talk about a coating.",
+      "cta": "Get a coating quote"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "North Texas Ceramic Coatings",
+      "url": "https://www.northtexasceramiccoatings.com/",
+      "note": "Ceramic coating and detailing shop with clear service categories.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Anderson Auto Show",
+      "url": "https://www.andersonautoshow.com/",
+      "note": "Detailing, ceramic coating, and tint with package-oriented information.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "940 Details",
+      "url": "https://940details.com/",
+      "note": "Mobile detailing site with package selection and a local service-area focus.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#F4F1EC",
+        "bg": "#111418",
+        "ratio": 16.39,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#111418",
+        "bg": "#E8E2D6",
+        "ratio": 14.32,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#E8E2D6",
+        "bg": "#111418",
+        "ratio": 14.32,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

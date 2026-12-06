@@ -1,0 +1,79 @@
+{%- comment -%}
+  Resolve the niche to a preset. Assignments are visible to the caller.
+  Unknown or blank niches use niche_map.default.
+{%- endcomment -%}
+{%- assign biz = site.data.site -%}
+{%- assign raw_niche = biz.niche | default: "" | downcase | strip | replace: "  ", " " -%}
+{%- assign aliases = site.data.niche_map.aliases -%}
+{%- assign slug = aliases[raw_niche] -%}
+{%- if slug == nil or slug == "" -%}
+  {%- assign slug = raw_niche -%}
+{%- endif -%}
+{%- assign preset = site.data.presets[slug] -%}
+{%- if preset == nil -%}
+  {%- assign slug = site.data.niche_map.default -%}
+  {%- assign preset = site.data.presets[slug] -%}
+{%- endif -%}
+{%- assign variant = site.data.niche_map.variants[slug] -%}
+{%- assign layout_variant = variant.layout | default: "service" -%}
+{%- assign hero_style = variant.hero | default: "panel" -%}
+{%- assign surface = variant.surface | default: "light" -%}
+{%- assign biz_name = biz.name | default: "Home" -%}
+{%- assign call_href = biz.phone | tel_href -%}
+{%- assign quote_label = biz.quote_form.button_label | default: "Get a quote" -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}
+  {%- assign quote_href = "#quote" -%}
+{%- else -%}
+  {%- capture quote_href -%}{{ "/contact/" | relative_url }}#quote{%- endcapture -%}
+{%- endif -%}
+{%- assign color_bg = "" -%}
+{%- assign color_text = "" -%}
+{%- assign color_primary = "" -%}
+{%- assign color_secondary = "" -%}
+{%- assign color_accent = "" -%}
+{%- assign color_cta = "" -%}
+{%- for swatch in preset.palette -%}
+  {%- if swatch.role == "background" -%}{% assign color_bg = swatch.hex %}
+  {%- elsif swatch.role == "text" -%}{% assign color_text = swatch.hex %}
+  {%- elsif swatch.role == "primary" -%}{% assign color_primary = swatch.hex %}
+  {%- elsif swatch.role == "secondary" -%}{% assign color_secondary = swatch.hex %}
+  {%- elsif swatch.role == "accent" -%}{% assign color_accent = swatch.hex %}
+  {%- elsif swatch.role == "cta" -%}{% assign color_cta = swatch.hex %}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%}
+  Light and dark modes. The palette is the preset's native mode (surface).
+  The other mode is stored in preset.color_modes by scripts/derive-modes.js.
+{%- endcomment -%}
+{%- if surface == "dark" -%}
+  {%- assign alt = preset.color_modes.light -%}
+  {%- assign dark_bg = color_bg -%}
+  {%- assign dark_text = color_text -%}
+  {%- assign dark_primary = color_primary -%}
+  {%- assign dark_cta = color_cta -%}
+  {%- assign dark_cta_text = preset.cta_text -%}
+  {%- assign light_bg = alt.background | default: color_bg -%}
+  {%- assign light_text = alt.text | default: color_text -%}
+  {%- assign light_primary = alt.primary | default: color_primary -%}
+  {%- assign light_cta = alt.cta | default: color_cta -%}
+  {%- assign light_cta_text = alt.cta_text | default: preset.cta_text -%}
+{%- else -%}
+  {%- assign alt = preset.color_modes.dark -%}
+  {%- assign light_bg = color_bg -%}
+  {%- assign light_text = color_text -%}
+  {%- assign light_primary = color_primary -%}
+  {%- assign light_cta = color_cta -%}
+  {%- assign light_cta_text = preset.cta_text -%}
+  {%- assign dark_bg = alt.background | default: color_bg -%}
+  {%- assign dark_text = alt.text | default: color_text -%}
+  {%- assign dark_primary = alt.primary | default: color_primary -%}
+  {%- assign dark_cta = alt.cta | default: color_cta -%}
+  {%- assign dark_cta_text = alt.cta_text | default: preset.cta_text -%}
+{%- endif -%}
+{%- assign heading_weight = preset.fonts.heading.weights | last -%}
+{%- assign body_bold = 400 -%}
+{%- if preset.fonts.body.weights contains 700 -%}
+  {%- assign body_bold = 700 -%}
+{%- elsif preset.fonts.body.weights contains 600 -%}
+  {%- assign body_bold = 600 -%}
+{%- endif -%}

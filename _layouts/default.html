@@ -1,0 +1,92 @@
+{%- include resolve.html -%}
+<!DOCTYPE html>
+<html lang="{{ biz.lang | default: 'en' }}" data-niche="{{ slug }}" data-layout="{{ layout_variant }}" data-hero="{{ hero_style }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    {%- if page.title and page.title != "Home" and page.title != biz_name -%}
+      {{ page.title | escape }} — {{ biz_name | escape }}
+    {%- else -%}
+      {{ biz_name | escape }}
+    {%- endif -%}
+  </title>
+  {%- assign summary = biz.hero.subhead | default: biz.about | default: biz_name -%}
+  <meta name="description" content="{{ summary | strip_html | truncate: 160 | escape }}">
+  {%- include theme-head.html %}
+  {%- if site.url.size > 0 -%}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- endif -%}
+  {%- if preset.fonts.google_fonts_css -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ preset.fonts.google_fonts_css }}">
+  {%- endif -%}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <style>
+    :root {
+      --color-bg: {{ light_bg }};
+      --color-text: {{ light_text }};
+      --color-primary: {{ light_primary }};
+      --color-secondary: {{ color_secondary }};
+      --color-accent: {{ color_accent }};
+      --color-cta: {{ light_cta }};
+      --color-cta-text: {{ light_cta_text }};
+      --color-link: {{ light_primary }};
+      --font-heading: "{{ preset.fonts.heading.family }}", {{ preset.fonts.heading.fallback }};
+      --font-body: "{{ preset.fonts.body.family }}", {{ preset.fonts.body.fallback }};
+      --heading-weight: {{ heading_weight }};
+      --body-bold: {{ body_bold }};
+      color-scheme: light;
+    }
+    {%- capture dark_vars %}
+      --color-bg: {{ dark_bg }};
+      --color-text: {{ dark_text }};
+      --color-primary: {{ dark_primary }};
+      --color-cta: {{ dark_cta }};
+      --color-cta-text: {{ dark_cta_text }};
+      --color-link: {{ dark_primary }};
+      color-scheme: dark;
+    {%- endcapture %}
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        {{- dark_vars }}
+      }
+    }
+    :root[data-theme="dark"] {
+      {{- dark_vars }}
+    }
+  </style>
+  {%- include jsonld.html -%}
+</head>
+<body class="layout-{{ layout_variant }} surface-{{ surface }}">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="{{ '/' | relative_url }}">{{ biz_name | escape }}</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Home</a>
+        {%- if page.url == "/" or page.url == "/index.html" -%}
+          <a href="#services">Services</a>
+        {%- else -%}
+          <a href="{{ '/' | relative_url }}#services">Services</a>
+        {%- endif -%}
+        <a href="{{ '/contact/' | relative_url }}"{% if page.url == "/contact/" or page.url == "/contact" %} aria-current="page"{% endif %}>Contact</a>
+      </nav>
+      <div class="site-header__actions">
+        {%- if call_href.size > 0 -%}
+          <a class="header-call" href="{{ call_href }}"><span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a>
+        {%- endif -%}
+        <a class="btn btn--primary header-quote" href="{{ quote_href }}">{{ quote_label | escape }}</a>
+        {%- include theme-toggle.html -%}
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    {{ content }}
+  </main>
+  {%- include footer.html -%}
+  {%- include sticky-bar.html -%}
+  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+</body>
+</html>

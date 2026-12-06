@@ -1,0 +1,21 @@
+{%- if biz.photos.size > 0 -%}
+<section class="band" id="photos" aria-labelledby="photos-title">
+  <div class="wrap">
+    <h2 id="photos-title">Photos</h2>
+    <ul class="gallery">
+      {%- for photo in biz.photos -%}
+        {%- if photo.src -%}
+          {%- assign photo_src = photo.src -%}
+          {%- assign photo_alt = photo.alt | default: biz_name -%}
+        {%- else -%}
+          {%- assign photo_src = photo -%}
+          {%- assign photo_alt = biz_name -%}
+        {%- endif -%}
+        <li>
+          <img src="{{ photo_src | relative_url }}" alt="{{ photo_alt | escape }}" loading="lazy" decoding="async">
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}

@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">{{ biz_name | escape }}</p>
+      {% include address.html %}
+      {%- if call_href.size > 0 -%}
+        <p><a href="{{ call_href }}"><span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a></p>
+      {%- endif -%}
+      {%- if biz.email.size > 0 -%}
+        <p><a href="mailto:{{ biz.email | escape }}">{{ biz.email | escape }}</a></p>
+      {%- endif -%}
+    </div>
+    <div>
+      <p class="copyright">© {{ "now" | date: "%Y" }} {{ biz_name | escape }}</p>
+      {%- if biz.footer_credit.size > 0 -%}
+        <p class="footer-credit">{{ biz.footer_credit | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>

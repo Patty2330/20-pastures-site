@@ -1,0 +1,56 @@
+# Site content. Edit this file or use Pages CMS.
+# quote_form.access_key stays empty until a Web3Forms key is added.
+# footer_credit stays empty unless you want a line under the copyright.
+name: "Your Business Name"
+niche: "contractor"
+phone: "(555) 555-0100"
+email: ""
+address:
+  street: ""
+  city: ""
+  region: ""
+  postal_code: ""
+service_area:
+  - "Your city"
+hours:
+  - days: "Monday–Friday"
+    time: "8:00 am – 5:00 pm"
+  - days: "Saturday"
+    time: "By appointment"
+  - days: "Sunday"
+    time: "Closed"
+hero:
+  headline: "The job, explained before it starts."
+  subhead: "Repairs and remodeling for homes nearby. Call or ask for a quote and we will walk the work with you."
+  note: ""
+  cta: "Request a quote"
+  image: ""
+  image_alt: ""
+services:
+  - name: "Repairs"
+    summary: "The punch list of things that need a skilled fix."
+    image: ""
+    price: ""
+  - name: "Kitchens"
+    summary: "Updates when a kitchen is part of the work."
+    image: ""
+    price: ""
+  - name: "Baths"
+    summary: "Bath updates and repairs."
+    image: ""
+    price: ""
+  - name: "Decks and exterior"
+    summary: "Outdoor work when that is what you build."
+    image: ""
+    price: ""
+photos: []
+about: "Your Business Name is an independent local business. Add a short note about the owner, the crew, and the kind of work you take."
+faqs: []
+announcement: ""
+quote_form:
+  access_key: ""
+  subject: "New message from the website"
+  button_label: "Get a quote"
+  intro: "Tell us what you need and the best number to reach you."
+footer_credit: ""
+lang: "en"

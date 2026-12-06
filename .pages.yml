@@ -1,0 +1,212 @@
+# Pages CMS. Owners edit business content in _data/site.yml.
+# https://pagescms.org
+
+media:
+  input: images
+  output: /images
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+
+content:
+  - name: business
+    label: Business
+    type: file
+    path: _data/site.yml
+    format: yaml
+    fields:
+      - name: name
+        label: Business name
+        type: string
+        required: true
+      - name: niche
+        label: Niche preset
+        type: select
+        required: true
+        description: Colors, fonts, and layout. Unknown values fall back to contractor.
+        options:
+          values:
+            - name: auto-detailing
+              label: Auto detailing
+            - name: auto-repair
+              label: Auto repair
+            - name: barbershop
+              label: Barbershop
+            - name: church
+              label: Church
+            - name: cleaning
+              label: Cleaning
+            - name: contractor
+              label: Contractor (fallback)
+            - name: electrician
+              label: Electrician
+            - name: food-truck
+              label: Food truck
+            - name: hvac
+              label: HVAC
+            - name: lawn-care
+              label: Lawn care
+            - name: nail-salon
+              label: Nail salon
+            - name: plumbing
+              label: Plumbing
+            - name: preschool
+              label: Preschool
+            - name: pressure-washing
+              label: Pressure washing
+            - name: remodeling
+              label: Remodeling
+            - name: restaurant
+              label: Restaurant
+            - name: salon
+              label: Salon
+            - name: tattoo
+              label: Tattoo
+      - name: phone
+        label: Phone
+        type: string
+        required: true
+        description: Displayed as typed. The call link uses digits only.
+      - name: email
+        label: Email
+        type: string
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - name: street
+            label: Street
+            type: string
+          - name: city
+            label: City
+            type: string
+          - name: region
+            label: State or region
+            type: string
+          - name: postal_code
+            label: Postal code
+            type: string
+      - name: service_area
+        label: Service area
+        type: string
+        list: true
+        description: Towns or neighborhoods you serve. One per line.
+      - name: hours
+        label: Hours
+        type: object
+        list:
+          collapsible:
+            summary: "{days}"
+        description: Use the hours you actually answer.
+        fields:
+          - name: days
+            label: Days
+            type: string
+          - name: time
+            label: Time
+            type: string
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: headline
+            label: Headline
+            type: string
+          - name: subhead
+            label: Supporting text
+            type: text
+          - name: note
+            label: Short trust line
+            type: string
+            description: Optional. Leave empty unless the line is true (a license number, for example).
+          - name: cta
+            label: Hero button
+            type: string
+          - name: image
+            label: Photo
+            type: image
+          - name: image_alt
+            label: Photo description
+            type: string
+      - name: services
+        label: Services
+        type: object
+        list:
+          collapsible:
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: price
+            label: Price
+            type: string
+            description: Optional. Leave empty unless the price is real.
+      - name: photos
+        label: Photos
+        type: object
+        list:
+          collapsible:
+            summary: "{alt}"
+        fields:
+          - name: src
+            label: Photo
+            type: image
+            required: true
+          - name: alt
+            label: Description
+            type: string
+            required: true
+      - name: about
+        label: About
+        type: text
+      - name: announcement
+        label: Announcement
+        type: string
+        description: Optional line under the hero. Useful for a food truck's stop today.
+      - name: faqs
+        label: Questions
+        type: object
+        list:
+          collapsible:
+            summary: "{question}"
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: text
+      - name: quote_form
+        label: Quote form
+        type: object
+        fields:
+          - name: access_key
+            label: Web3Forms access key
+            type: string
+            description: Leave empty to show phone and email instead of a form. A key stored here is committed with the site.
+          - name: subject
+            label: Email subject
+            type: string
+          - name: button_label
+            label: Button label
+            type: string
+            description: Sticky bar and form button. Default is "Get a quote".
+          - name: intro
+            label: Form introduction
+            type: text
+      - name: footer_credit
+        label: Footer credit
+        type: string
+        description: Optional line under the copyright. Leave empty for none.
+      - name: lang
+        label: Language
+        type: string
+        description: BCP 47 language tag, such as en.

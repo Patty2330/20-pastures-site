@@ -1,0 +1,190 @@
+{
+  "name": "All-Season Comfort",
+  "slug": "hvac",
+  "niche": "hvac",
+  "lead_categories": [
+    "HVAC"
+  ],
+  "vibe": "Steady and reassuring — the furnace works, the AC works, someone will show up. Steel blue and off-white, with a warm accent for heating. Emergency vs maintenance should be obvious, and claims about 24/7 must be true.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1C4E6B",
+      "use": "Headings, header, cooling/service buttons."
+    },
+    {
+      "role": "secondary",
+      "hex": "#3D5A4C",
+      "use": "A calmer supporting green-blue for maintenance plans."
+    },
+    {
+      "role": "accent",
+      "hex": "#8A3412",
+      "use": "Warm rust for heating-related highlights. Not body text."
+    },
+    {
+      "role": "background",
+      "hex": "#F5F7F9",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#1A232B",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#1C4E6B",
+      "use": "Call / Schedule service. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#121C21",
+      "text": "#F5F7F9",
+      "primary": "#64ADD7",
+      "cta": "#276C95",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Lexend",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "fallback": "Lexend, system-ui, sans-serif"
+    },
+    "body": {
+      "family": "Source Sans 3",
+      "weights": [
+        400,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Lexend",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Lexend",
+      "https://fonts.google.com/specimen/Source+Sans+3"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Schedule service)",
+      "hero (repair vs install, honest hours)",
+      "services (AC, heat, tune-ups, replacements, indoor air if offered)",
+      "emergency vs scheduled",
+      "brands or equipment they work on, if helpful",
+      "maintenance plans if they have them",
+      "reviews",
+      "credentials (license, NATE, etc., if true)",
+      "service area",
+      "FAQ (what a visit costs to diagnose, how replacements are quoted)",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "A real tech or van, or a simple typographic hero. Headline, call button, service area, and hours on the first screen.",
+    "content": "Heating and cooling in Clarksville, repair and install if both are true, and Call or Schedule service. Name common systems if they specialize.",
+    "overlay": "Steel-blue panel. Keep the first screen quiet and readable."
+  },
+  "photo_style": "Real techs, the van, and real equipment rooms. Avoid stock 'family on a couch under an invisible AC vent.'",
+  "mobile_patterns": [
+    "Sticky bar: Call + Schedule service.",
+    "If they offer after-hours emergency service, say the hours honestly; otherwise don't.",
+    "Short form: name, phone, system type if known, the problem, town.",
+    "A short 'what a diagnostic visit includes' note reduces surprise."
+  ],
+  "sample_copy": [
+    {
+      "headline": "When the house is too hot or too cold, call us.",
+      "subhead": "Heating and cooling repair in Clarksville, TN. We'll tell you what we found and what it will cost before we go further.",
+      "cta": "Call for HVAC service"
+    },
+    {
+      "headline": "Tune-ups, repairs, and systems that last.",
+      "subhead": "A Clarksville HVAC team for AC, heat, and replacements. Licensed, on time, and easy to reach.",
+      "cta": "Schedule service"
+    },
+    {
+      "headline": "Don't wait until July to find out the AC is tired.",
+      "subhead": "Serving Clarksville and Montgomery County. Book a check now, or call if it's already out.",
+      "cta": "Request a visit"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "Guin Service",
+      "url": "https://www.guinservice.com/",
+      "note": "Cited by Jobber for a trust-and-branding-forward HVAC (and plumbing) homepage.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Jim's Independent Heating and Cooling",
+      "url": "https://www.jimsindependenthvac.com/",
+      "note": "Independent HVAC company site focused on repair, service, and installation.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Independent Cooling and Heating",
+      "url": "https://independentcoolingandheating.com/",
+      "note": "Independent HVAC contractor site with a clear local identity.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Independent HVAC Solutions",
+      "url": "https://www.independent-hvac.com/",
+      "note": "Residential HVAC repair, installation, and maintenance site.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#1A232B",
+        "bg": "#F5F7F9",
+        "ratio": 14.82,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#1C4E6B",
+        "ratio": 8.93,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1C4E6B",
+        "bg": "#F5F7F9",
+        "ratio": 8.32,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

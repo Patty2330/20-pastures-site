@@ -1,0 +1,36 @@
+---
+layout: default
+title: Home
+---
+{%- include resolve.html -%}
+{%- include hero.html -%}
+{%- if layout_variant == "hospitality" -%}
+  {%- include hours.html -%}
+  {%- include services.html heading="What's on offer" -%}
+  {%- include area.html heading="Where we are" -%}
+  {%- include gallery.html -%}
+  {%- include about.html -%}
+  {%- include faqs.html -%}
+{%- elsif layout_variant == "community" -%}
+  {%- include services.html heading="Programs" -%}
+  {%- include about.html -%}
+  {%- include hours.html heading="Visit" -%}
+  {%- include area.html heading="Location" -%}
+  {%- include gallery.html -%}
+  {%- include faqs.html -%}
+{%- elsif layout_variant == "studio" -%}
+  {%- include services.html -%}
+  {%- include gallery.html -%}
+  {%- include about.html -%}
+  {%- include hours.html -%}
+  {%- include area.html -%}
+  {%- include faqs.html -%}
+{%- else -%}
+  {%- include services.html -%}
+  {%- include area.html -%}
+  {%- include about.html -%}
+  {%- include gallery.html -%}
+  {%- include hours.html -%}
+  {%- include faqs.html -%}
+{%- endif -%}
+{%- include quote.html -%}

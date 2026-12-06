@@ -1,0 +1,181 @@
+{
+  "name": "Sunny Room",
+  "slug": "preschool",
+  "niche": "preschool",
+  "lead_categories": [
+    "Daycare / preschool"
+  ],
+  "vibe": "Warm, calm, and easy for a tired parent to scan. Friendly without cartoon chaos. Licensing, ages, hours, and a tour request belong near the top.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1A585E",
+      "use": "Headings, header, tour buttons."
+    },
+    {
+      "role": "secondary",
+      "hex": "#4F7A4A",
+      "use": "Nature/play accents and section tints. Not small body text."
+    },
+    {
+      "role": "accent",
+      "hex": "#B85A38",
+      "use": "Warm coral highlights. Check contrast before using as type."
+    },
+    {
+      "role": "background",
+      "hex": "#FFF9F2",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#2A2420",
+      "use": "Body copy. Pair with Atkinson Hyperlegible for readability."
+    },
+    {
+      "role": "cta",
+      "hex": "#1A585E",
+      "use": "Request a tour / Apply. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#122021",
+      "text": "#FFF9F2",
+      "primary": "#37B9C6",
+      "cta": "#22757D",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Nunito",
+      "weights": [
+        600,
+        700,
+        800
+      ],
+      "fallback": "Nunito, 'Trebuchet MS', sans-serif"
+    },
+    "body": {
+      "family": "Atkinson Hyperlegible",
+      "weights": [
+        400,
+        700
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Nunito",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Nunito",
+      "https://fonts.google.com/specimen/Atkinson+Hyperlegible"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Request a tour)",
+      "hero",
+      "ages and programs",
+      "a day in the life",
+      "licensing, safety, and ratios (plain language)",
+      "teachers / staff",
+      "photos of the real rooms and playground",
+      "enrollment / tuition overview and tour CTA",
+      "FAQ for new families",
+      "footer with address, hours, phone"
+    ]
+  },
+  "hero": {
+    "style": "A real classroom or playground photo, children only with parent permission (or rooms and teachers if photos of kids aren't cleared). Headline plus Request a tour on the first screen.",
+    "content": "Ages served, Clarksville location, licensed status, and the tour/enrollment next step.",
+    "overlay": "Cream panel behind type. Keep the feeling warm, not loud."
+  },
+  "photo_style": "Real rooms, playground, teachers, and daily materials. Use child photos only with written permission. No generic stock 'smiling diverse classroom' packs.",
+  "mobile_patterns": [
+    "Sticky bar: Call + Request a tour.",
+    "Tour form is short: parent name, phone, child's age, preferred tour times.",
+    "Hours, ages, and address visible without pinching a flyer image.",
+    "Keep the language parent-plain, not handbook-legal, on the homepage."
+  ],
+  "sample_copy": [
+    {
+      "headline": "A safe, kind place for your little one.",
+      "subhead": "Licensed preschool and daycare in Clarksville, TN. Come tour the rooms, meet the teachers, and see how the day goes.",
+      "cta": "Request a tour"
+    },
+    {
+      "headline": "Days that feel like childhood — and a place you can trust.",
+      "subhead": "Programs by age, a clear daily rhythm, and teachers who know your child's name.",
+      "cta": "See programs by age"
+    },
+    {
+      "headline": "Come walk the classroom with us.",
+      "subhead": "Clarksville families are welcome to tour, ask every question, and take the time they need before enrolling.",
+      "cta": "Schedule a visit"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "First Lutheran Preschool (Concord)",
+      "url": "https://www.flcconcord.org/preschool",
+      "note": "Licensed child care information, ages, and tour/enrollment paths sit with the church campus site.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "First Presbyterian Preschool (Oceanside)",
+      "url": "https://www.oceansidechurchandpreschool.org/preschool",
+      "note": "Ages, schedules, and tour/enrollment information for a church preschool.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Stokes Nature Center Nature Preschool",
+      "url": "https://logannature.org/nature-preschool",
+      "note": "Program page that explains the preschool clearly for new families.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#2A2420",
+        "bg": "#FFF9F2",
+        "ratio": 14.64,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#1A585E",
+        "ratio": 8.07,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1A585E",
+        "bg": "#FFF9F2",
+        "ratio": 7.72,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

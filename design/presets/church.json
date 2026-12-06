@@ -1,0 +1,179 @@
+{
+  "name": "Open Door",
+  "slug": "church",
+  "niche": "church",
+  "lead_categories": [
+    "Church"
+  ],
+  "vibe": "Welcoming and unhurried. Navy, cream, and a little warm gold. The first visit should feel easy: when, where, what to expect, and that you don't have to dress a certain way unless that's truly the culture.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1E3350",
+      "use": "Headings, header, primary buttons."
+    },
+    {
+      "role": "secondary",
+      "hex": "#5C6B60",
+      "use": "Soft supporting tone for ministry sections."
+    },
+    {
+      "role": "accent",
+      "hex": "#8A6A1F",
+      "use": "Gold highlights, verse rules, and underlines. Large text only."
+    },
+    {
+      "role": "background",
+      "hex": "#F7F4EE",
+      "use": "Page background. Soft, paper-like white."
+    },
+    {
+      "role": "text",
+      "hex": "#1C1A16",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#1E3350",
+      "use": "Plan your visit / Service times. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#121821",
+      "text": "#F7F4EE",
+      "primary": "#85A5D1",
+      "cta": "#3B659F",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Lora",
+      "weights": [
+        600,
+        700
+      ],
+      "fallback": "Georgia, serif"
+    },
+    "body": {
+      "family": "Source Sans 3",
+      "weights": [
+        400,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Lora",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Lora",
+      "https://fonts.google.com/specimen/Source+Sans+3"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, service times, Plan a visit)",
+      "hero",
+      "Sunday times, address, and what to expect",
+      "kids / youth if they have it",
+      "meet the pastor and a few people by name",
+      "this week's message or events",
+      "ministries / ways to get involved",
+      "giving (simple, not the first thing)",
+      "final welcome CTA",
+      "footer with times, address, phone or email"
+    ]
+  },
+  "hero": {
+    "style": "A real photo of the building or people arriving, not a stock sunrise with a watermark. Headline plus service time and Plan a visit on the first screen.",
+    "content": "A welcome, the town, Sunday time(s), and two actions: Plan a visit and Service times (or Watch online if they actually stream).",
+    "overlay": "Navy or cream panel. Gold is trim, not a text color."
+  },
+  "photo_style": "The actual building, the sanctuary or gathering space, and people (with permission). Avoid generic stock congregations and lens-flare crosses.",
+  "mobile_patterns": [
+    "Sticky bar: Service times + Plan a visit (or Get directions).",
+    "First-visit page: where to park, where to enter, how long the service is, what kids do, how people usually dress.",
+    "Address is tappable for maps; times are text, not an image of a bulletin board only."
+  ],
+  "sample_copy": [
+    {
+      "headline": "There is a place for you here.",
+      "subhead": "Sunday worship in Clarksville, TN. Come as you are — we'll save you a seat and help you find your way in.",
+      "cta": "Plan your visit"
+    },
+    {
+      "headline": "A church family in Clarksville, glad you found us.",
+      "subhead": "See what time we meet, what a Sunday feels like, and how to get here.",
+      "cta": "See service times"
+    },
+    {
+      "headline": "New in town, or just looking for a church home?",
+      "subhead": "We'd love to meet you this Sunday in Clarksville. Here's what to expect on a first visit.",
+      "cta": "What to expect"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "First Lutheran Church and Preschool",
+      "url": "https://www.flcconcord.org/",
+      "note": "Service times, preschool, and visitor information are easy to find on the homepage.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Oceanside First Presbyterian Church",
+      "url": "https://www.oceansidechurchandpreschool.org/",
+      "note": "Combines service time, visitor expectations, and children's information.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "The Village Church",
+      "url": "https://www.thevillagechurch.net/",
+      "note": "Clear times, locations, and a first-visit path on a well-known church site.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#1C1A16",
+        "bg": "#F7F4EE",
+        "ratio": 15.83,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#1E3350",
+        "ratio": 12.77,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1E3350",
+        "bg": "#F7F4EE",
+        "ratio": 11.63,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

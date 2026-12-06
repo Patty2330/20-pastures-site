@@ -1,0 +1,173 @@
+{
+  "name": "Pole Stripe",
+  "slug": "barbershop",
+  "niche": "barbershop",
+  "lead_categories": [
+    "Barbershop"
+  ],
+  "vibe": "Bold, classic, and a little loud in the best way — black, cream, and a barber-pole red. Walk-in or book, prices on the wall (and on the site), regulars welcome.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#141414",
+      "use": "Headings, header, dark bands."
+    },
+    {
+      "role": "secondary",
+      "hex": "#7A1F2B",
+      "use": "Pole-stripe red for buttons and marks."
+    },
+    {
+      "role": "accent",
+      "hex": "#F3EDE3",
+      "use": "Cream used on dark bands. Not a text color on the light background."
+    },
+    {
+      "role": "background",
+      "hex": "#FAF7F2",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#141414",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#7A1F2B",
+      "use": "Book / Walk-in info / Call. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#211214",
+      "text": "#FAF7F2",
+      "primary": "#A3A3A3",
+      "cta": "#B92F41",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Bebas Neue",
+      "weights": [
+        400
+      ],
+      "fallback": "Bebas Neue, 'Arial Narrow', sans-serif"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Bebas+Neue",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Bebas+Neue",
+      "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Book or Walk-ins)",
+      "hero",
+      "prices (haircut, beard, kids, extras)",
+      "hours and walk-in vs appointment rules",
+      "barbers / the chair",
+      "photos of real cuts and the shop",
+      "reviews",
+      "find us",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "Poster-like headline, a real shop or cut photo, prices or 'walk-ins welcome' on the first screen if that's true.",
+    "content": "Barbershop, Clarksville, how to get in the chair (walk-in, book, or both), and the phone number.",
+    "overlay": "Black or cream panels. Red is for buttons and stripes, not paragraphs."
+  },
+  "photo_style": "The actual chairs, pole or sign, and real haircuts (with permission). A photo of a printed price list is fine if the same prices are also on the page as text.",
+  "mobile_patterns": [
+    "Sticky bar: Book (or Walk-ins) + Call.",
+    "Price list as text, large enough to read with a thumb.",
+    "Hours and 'last cut starts at' if they have a cutoff.",
+    "Do not make someone open Instagram just to see if the shop is open."
+  ],
+  "sample_copy": [
+    {
+      "headline": "Sharp cuts. Fair prices. A chair in Clarksville.",
+      "subhead": "Haircuts, beard work, and a shop that still feels like a barbershop. Walk in or book ahead.",
+      "cta": "See prices and hours"
+    },
+    {
+      "headline": "Come in for a cut. Leave looking like yourself, only better.",
+      "subhead": "A Clarksville, TN barbershop for regulars and first-timers. We'll take good care of you.",
+      "cta": "Book a chair"
+    },
+    {
+      "headline": "The kind of shop you can send your son to.",
+      "subhead": "Friendly barbers, honest prices, and a clean chair in Clarksville.",
+      "cta": "Call the shop"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "Fellow Barber",
+      "url": "https://www.fellowbarber.com/",
+      "note": "Elevated barbershop brand with clear shops, services, and booking. Multi-city — use for structure, not as a small-shop clone.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Schorem Barbier",
+      "url": "https://schorembarbier.nl/",
+      "note": "Classic barbershop identity, prices, booking, and barber profiles done with a lot of character.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#141414",
+        "bg": "#FAF7F2",
+        "ratio": 17.24,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#7A1F2B",
+        "ratio": 10.2,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#141414",
+        "bg": "#FAF7F2",
+        "ratio": 17.24,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

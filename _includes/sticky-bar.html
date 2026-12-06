@@ -1,0 +1,8 @@
+<div class="sticky-bar" role="region" aria-label="Quick contact">
+  {%- if call_href.size > 0 -%}
+    <a class="sticky-bar__btn sticky-bar__btn--call" href="{{ call_href }}">
+      Call<span class="visually-hidden"> {{ biz_name | escape }} at {{ biz.phone | escape }}</span>
+    </a>
+  {%- endif -%}
+  <a class="sticky-bar__btn sticky-bar__btn--quote" href="{{ quote_href }}">{{ quote_label | escape }}</a>
+</div>

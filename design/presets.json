@@ -1,0 +1,3299 @@
+{
+  "library": "Two Forks Studio small-business website style library",
+  "version": "1.0",
+  "generated": "2026-11-25",
+  "timezone": "America/Chicago",
+  "preset_count": 18,
+  "presets": [
+    {
+      "name": "Showroom Dark",
+      "slug": "auto-detailing",
+      "niche": "auto-detailing",
+      "lead_categories": [
+        "Auto detailing"
+      ],
+      "vibe": "Dark, glossy, and a little luxurious. Cream type on charcoal, like a well-lit showroom at night. Packages and prices should still be easy to compare — pretty can't hide the menu.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#E8E2D6",
+          "use": "Headings and key marks on the dark background."
+        },
+        {
+          "role": "secondary",
+          "hex": "#8A6A1F",
+          "use": "Muted gold highlights for package names or ratings."
+        },
+        {
+          "role": "accent",
+          "hex": "#7A1F2B",
+          "use": "Deep red used sparingly (featured package, ceramic-coating mark)."
+        },
+        {
+          "role": "background",
+          "hex": "#111418",
+          "use": "Page background. Dark default."
+        },
+        {
+          "role": "text",
+          "hex": "#F4F1EC",
+          "use": "Body copy on dark."
+        },
+        {
+          "role": "cta",
+          "hex": "#E8E2D6",
+          "use": "Book a detail / Get a quote. CTA text is #111418, not white."
+        }
+      ],
+      "cta_text": "#111418",
+      "color_modes": {
+        "light": {
+          "background": "#F4F1EC",
+          "text": "#111418",
+          "primary": "#5B4E33",
+          "cta": "#9D8658",
+          "cta_text": "#111418"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Sora",
+          "weights": [
+            500,
+            600,
+            700
+          ],
+          "fallback": "Sora, system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Sora",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Sora",
+          "https://fonts.google.com/specimen/Inter"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Book a detail)",
+          "hero",
+          "packages and prices (wash, interior, ceramic, film — only what they sell)",
+          "what's included in each tier",
+          "before-and-after gallery",
+          "reviews",
+          "the shop or mobile service area",
+          "FAQ (drop-off time, weather, warranties on coatings)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A real, glossy finished vehicle on a dark ground. Large type, package or book button, and the service area on the first screen.",
+        "content": "Detailing in Clarksville, whether they are mobile or shop-based, and a clear way to book or price a package.",
+        "overlay": "Dark panel, cream type. Gold is a trim color."
+      },
+      "photo_style": "Real customer cars, tight before-and-after, and the shop or van. Wet-look photography is fine if the results are honest. No imported stock supercars.",
+      "mobile_patterns": [
+        "Sticky bar: Book a detail + Call or Text.",
+        "Packages compare in a stacked list on a phone, not a tiny six-column table.",
+        "Short form: name, phone, vehicle, package, preferred date.",
+        "Say whether they come to you or you drop the car off."
+      ],
+      "sample_copy": [
+        {
+          "headline": "A clean car that still looks that way a week later.",
+          "subhead": "Auto detailing in Clarksville, TN — interiors, paint, and protection packages with clear prices.",
+          "cta": "See detailing packages"
+        },
+        {
+          "headline": "Your daily driver, looking like you just got it back.",
+          "subhead": "Careful interior and paint work for Clarksville drivers. Book a drop-off or ask about mobile service.",
+          "cta": "Book a detail"
+        },
+        {
+          "headline": "Ceramic coating and honest prep — not just a shiny afternoon.",
+          "subhead": "We'll tell you what the paint actually needs before we talk about a coating.",
+          "cta": "Get a coating quote"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "North Texas Ceramic Coatings",
+          "url": "https://www.northtexasceramiccoatings.com/",
+          "note": "Ceramic coating and detailing shop with clear service categories.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Anderson Auto Show",
+          "url": "https://www.andersonautoshow.com/",
+          "note": "Detailing, ceramic coating, and tint with package-oriented information.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "940 Details",
+          "url": "https://940details.com/",
+          "note": "Mobile detailing site with package selection and a local service-area focus.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#F4F1EC",
+            "bg": "#111418",
+            "ratio": 16.39,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#111418",
+            "bg": "#E8E2D6",
+            "ratio": 14.32,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#E8E2D6",
+            "bg": "#111418",
+            "ratio": 14.32,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Bay Door",
+      "slug": "auto-repair",
+      "niche": "auto-repair",
+      "lead_categories": [
+        "Auto repair",
+        "Auto repair / tires"
+      ],
+      "vibe": "Straightforward and trustworthy. Navy, steel, and a single strong button. Explain what happens after you drop the car off. No cartoon mascots unless the shop already has one.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1B2A4A",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4A5560",
+          "use": "Steel labels and section bands."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A3412",
+          "use": "A restrained rust accent for alerts or highlights. Not body text."
+        },
+        {
+          "role": "background",
+          "hex": "#F4F5F7",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#121826",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#1B2A4A",
+          "use": "Call / Request an estimate. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121721",
+          "text": "#F4F5F7",
+          "primary": "#8AA2D4",
+          "cta": "#3F62AD",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Chivo",
+          "weights": [
+            600,
+            700,
+            800
+          ],
+          "fallback": "Chivo, Arial, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Chivo",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Chivo",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Get an estimate)",
+          "hero",
+          "services (brakes, engines, diagnostics, tires, inspections)",
+          "how a visit works (drop-off, approval, pickup)",
+          "warranty or guarantee if real",
+          "reviews",
+          "the shop / the techs",
+          "service area / towing notes if any",
+          "FAQ (wait times, aftermarket parts, payment)",
+          "final CTA",
+          "footer with hours and address"
+        ]
+      },
+      "hero": {
+        "style": "The real shop bay or a tech at a car the shop actually works on. Headline, estimate/call button, hours, and a trust line.",
+        "content": "What they repair, Clarksville, and the next step. If they specialize (domestic, European, fleet, tires), say it here.",
+        "overlay": "Navy panel. Don't put small type over a dark engine-bay photo."
+      },
+      "photo_style": "The actual bay, sign, techs, and finished work. Avoid stock 'mechanic with clipboard' photos that appear on every franchise template.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Request an estimate.",
+        "Hours and address at the top; tap-to-call and tap-to-maps.",
+        "Short form: name, phone, year/make/model, what's going on.",
+        "Be honest about waiting vs drop-off."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Honest work on the car you drive every day.",
+          "subhead": "Auto repair in Clarksville, TN — brakes, engines, diagnostics, and a shop that will call you before they do extra work.",
+          "cta": "Call the shop"
+        },
+        {
+          "headline": "Tell us what's going on. We'll tell you what we'd check first.",
+          "subhead": "A Clarksville mechanic shop with clear estimates and no surprise add-ons.",
+          "cta": "Request an estimate"
+        },
+        {
+          "headline": "Need tires or a repair before the week gets away from you?",
+          "subhead": "Serving Clarksville and Fort Campbell drivers. Call us and we'll get you on the schedule.",
+          "cta": "See hours and services"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "G&S Auto Care",
+          "url": "https://gsautocare.ca/",
+          "note": "Independent shop site with services, hours, and a quote path.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "NEVCO Automotive",
+          "url": "https://nevcoauto.com/",
+          "note": "Locally owned full-service repair and fleet maintenance site.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "DMW Motor Cars",
+          "url": "https://dmwmotorcars.com/",
+          "note": "Independent European auto repair shop with a clear specialty.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Rennstahl",
+          "url": "https://rennstahl.com/",
+          "note": "Nashville-area European auto care site — useful regional reference.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#121826",
+            "bg": "#F4F5F7",
+            "ratio": 16.25,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1B2A4A",
+            "ratio": 14.22,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1B2A4A",
+            "bg": "#F4F5F7",
+            "ratio": 13.04,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Pole Stripe",
+      "slug": "barbershop",
+      "niche": "barbershop",
+      "lead_categories": [
+        "Barbershop"
+      ],
+      "vibe": "Bold, classic, and a little loud in the best way — black, cream, and a barber-pole red. Walk-in or book, prices on the wall (and on the site), regulars welcome.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#141414",
+          "use": "Headings, header, dark bands."
+        },
+        {
+          "role": "secondary",
+          "hex": "#7A1F2B",
+          "use": "Pole-stripe red for buttons and marks."
+        },
+        {
+          "role": "accent",
+          "hex": "#F3EDE3",
+          "use": "Cream used on dark bands. Not a text color on the light background."
+        },
+        {
+          "role": "background",
+          "hex": "#FAF7F2",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#141414",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#7A1F2B",
+          "use": "Book / Walk-in info / Call. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#211214",
+          "text": "#FAF7F2",
+          "primary": "#A3A3A3",
+          "cta": "#B92F41",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Bebas Neue",
+          "weights": [
+            400
+          ],
+          "fallback": "Bebas Neue, 'Arial Narrow', sans-serif"
+        },
+        "body": {
+          "family": "IBM Plex Sans",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Bebas+Neue",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Bebas+Neue",
+          "https://fonts.google.com/specimen/IBM+Plex+Sans"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Book or Walk-ins)",
+          "hero",
+          "prices (haircut, beard, kids, extras)",
+          "hours and walk-in vs appointment rules",
+          "barbers / the chair",
+          "photos of real cuts and the shop",
+          "reviews",
+          "find us",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Poster-like headline, a real shop or cut photo, prices or 'walk-ins welcome' on the first screen if that's true.",
+        "content": "Barbershop, Clarksville, how to get in the chair (walk-in, book, or both), and the phone number.",
+        "overlay": "Black or cream panels. Red is for buttons and stripes, not paragraphs."
+      },
+      "photo_style": "The actual chairs, pole or sign, and real haircuts (with permission). A photo of a printed price list is fine if the same prices are also on the page as text.",
+      "mobile_patterns": [
+        "Sticky bar: Book (or Walk-ins) + Call.",
+        "Price list as text, large enough to read with a thumb.",
+        "Hours and 'last cut starts at' if they have a cutoff.",
+        "Do not make someone open Instagram just to see if the shop is open."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Sharp cuts. Fair prices. A chair in Clarksville.",
+          "subhead": "Haircuts, beard work, and a shop that still feels like a barbershop. Walk in or book ahead.",
+          "cta": "See prices and hours"
+        },
+        {
+          "headline": "Come in for a cut. Leave looking like yourself, only better.",
+          "subhead": "A Clarksville, TN barbershop for regulars and first-timers. We'll take good care of you.",
+          "cta": "Book a chair"
+        },
+        {
+          "headline": "The kind of shop you can send your son to.",
+          "subhead": "Friendly barbers, honest prices, and a clean chair in Clarksville.",
+          "cta": "Call the shop"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Fellow Barber",
+          "url": "https://www.fellowbarber.com/",
+          "note": "Elevated barbershop brand with clear shops, services, and booking. Multi-city — use for structure, not as a small-shop clone.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Schorem Barbier",
+          "url": "https://schorembarbier.nl/",
+          "note": "Classic barbershop identity, prices, booking, and barber profiles done with a lot of character.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#141414",
+            "bg": "#FAF7F2",
+            "ratio": 17.24,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#7A1F2B",
+            "ratio": 10.2,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#141414",
+            "bg": "#FAF7F2",
+            "ratio": 17.24,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Open Door",
+      "slug": "church",
+      "niche": "church",
+      "lead_categories": [
+        "Church"
+      ],
+      "vibe": "Welcoming and unhurried. Navy, cream, and a little warm gold. The first visit should feel easy: when, where, what to expect, and that you don't have to dress a certain way unless that's truly the culture.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1E3350",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#5C6B60",
+          "use": "Soft supporting tone for ministry sections."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Gold highlights, verse rules, and underlines. Large text only."
+        },
+        {
+          "role": "background",
+          "hex": "#F7F4EE",
+          "use": "Page background. Soft, paper-like white."
+        },
+        {
+          "role": "text",
+          "hex": "#1C1A16",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#1E3350",
+          "use": "Plan your visit / Service times. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121821",
+          "text": "#F7F4EE",
+          "primary": "#85A5D1",
+          "cta": "#3B659F",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Lora",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Lora",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Lora",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, service times, Plan a visit)",
+          "hero",
+          "Sunday times, address, and what to expect",
+          "kids / youth if they have it",
+          "meet the pastor and a few people by name",
+          "this week's message or events",
+          "ministries / ways to get involved",
+          "giving (simple, not the first thing)",
+          "final welcome CTA",
+          "footer with times, address, phone or email"
+        ]
+      },
+      "hero": {
+        "style": "A real photo of the building or people arriving, not a stock sunrise with a watermark. Headline plus service time and Plan a visit on the first screen.",
+        "content": "A welcome, the town, Sunday time(s), and two actions: Plan a visit and Service times (or Watch online if they actually stream).",
+        "overlay": "Navy or cream panel. Gold is trim, not a text color."
+      },
+      "photo_style": "The actual building, the sanctuary or gathering space, and people (with permission). Avoid generic stock congregations and lens-flare crosses.",
+      "mobile_patterns": [
+        "Sticky bar: Service times + Plan a visit (or Get directions).",
+        "First-visit page: where to park, where to enter, how long the service is, what kids do, how people usually dress.",
+        "Address is tappable for maps; times are text, not an image of a bulletin board only."
+      ],
+      "sample_copy": [
+        {
+          "headline": "There is a place for you here.",
+          "subhead": "Sunday worship in Clarksville, TN. Come as you are — we'll save you a seat and help you find your way in.",
+          "cta": "Plan your visit"
+        },
+        {
+          "headline": "A church family in Clarksville, glad you found us.",
+          "subhead": "See what time we meet, what a Sunday feels like, and how to get here.",
+          "cta": "See service times"
+        },
+        {
+          "headline": "New in town, or just looking for a church home?",
+          "subhead": "We'd love to meet you this Sunday in Clarksville. Here's what to expect on a first visit.",
+          "cta": "What to expect"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "First Lutheran Church and Preschool",
+          "url": "https://www.flcconcord.org/",
+          "note": "Service times, preschool, and visitor information are easy to find on the homepage.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Oceanside First Presbyterian Church",
+          "url": "https://www.oceansidechurchandpreschool.org/",
+          "note": "Combines service time, visitor expectations, and children's information.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "The Village Church",
+          "url": "https://www.thevillagechurch.net/",
+          "note": "Clear times, locations, and a first-visit path on a well-known church site.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1C1A16",
+            "bg": "#F7F4EE",
+            "ratio": 15.83,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1E3350",
+            "ratio": 12.77,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1E3350",
+            "bg": "#F7F4EE",
+            "ratio": 11.63,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Open Window",
+      "slug": "cleaning",
+      "niche": "cleaning",
+      "lead_categories": [
+        "Cleaning"
+      ],
+      "vibe": "Fresh, light, and reassuring. Teal and airy neutrals. People are inviting cleaners into their homes, so the site should feel tidy, specific about what's included, and full of real before-and-after and reviews.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#0F5C65",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4E6E62",
+          "use": "Supporting sage for recurring-clean sections."
+        },
+        {
+          "role": "accent",
+          "hex": "#B85A38",
+          "use": "Warm highlight for offers or 'what's included' marks. Not body text."
+        },
+        {
+          "role": "background",
+          "hex": "#F7FBFB",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#1A2A2C",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#0F5C65",
+          "use": "Book a clean / Get a quote. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#122021",
+          "text": "#F7FBFB",
+          "primary": "#1EBACC",
+          "cta": "#137580",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Manrope",
+          "weights": [
+            500,
+            600,
+            700
+          ],
+          "fallback": "Manrope, system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Manrope",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Manrope",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Book a clean)",
+          "hero",
+          "services (standard, deep, move-in/out, office) with what's included",
+          "how booking works",
+          "before-and-after photos",
+          "reviews",
+          "the team (background checks / insured if true)",
+          "service area",
+          "pricing approach or starting packages",
+          "FAQ (products, pets, keys, cancellations)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A real, bright room the crew actually cleaned, or the team. Headline, service area, and Book / Get a quote on the first screen.",
+        "content": "House cleaning in Clarksville, what's offered, and a next step. A one-line trust note (insured, supplies included, or recurring discounts) helps.",
+        "overlay": "White or teal panel. Keep the look airy; don't flood the hero with badges."
+      },
+      "photo_style": "Before-and-after pairs and tidy real rooms. Team photos build trust. Avoid stock 'woman with spray bottle and rubber gloves' clichés.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Book a clean (or Get a quote).",
+        "What's included is a short checklist, not a paragraph.",
+        "Short form: name, phone, home size or bedrooms, frequency, town.",
+        "Place a review snippet next to the booking form."
+      ],
+      "sample_copy": [
+        {
+          "headline": "A clean house, without you having to spend the whole Saturday on it.",
+          "subhead": "House cleaning in Clarksville, TN. Recurring or one-time. We'll tell you exactly what's included.",
+          "cta": "Get a cleaning quote"
+        },
+        {
+          "headline": "Reliable cleaners, careful in your home.",
+          "subhead": "Clarksville families and offices. Insured, on time, and happy to work around pets and kids.",
+          "cta": "Book a clean"
+        },
+        {
+          "headline": "Move-in, move-out, or just a reset.",
+          "subhead": "Tell us the size of the home and the kind of clean you need. We'll get back to you quickly.",
+          "cta": "Request a time"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Domestic Divas",
+          "url": "https://domesticdivas.net/",
+          "note": "Cited by Jobber for putting real customer testimonials where they help people decide.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Home Maid House Cleaning",
+          "url": "https://www.homemaidvancouver.ca/",
+          "note": "Independent house-cleaning company site with a clear local offer.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "St. Pete's Maids",
+          "url": "https://www.stpetesmaids.com/",
+          "note": "Maid-service site with services and a straightforward booking path.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Sophia's Cleaning Service",
+          "url": "https://sophiascleaning.com/",
+          "note": "Independent house-cleaning site for a specific local market.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1A2A2C",
+            "bg": "#F7FBFB",
+            "ratio": 14.27,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#0F5C65",
+            "ratio": 7.67,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#0F5C65",
+            "bg": "#F7FBFB",
+            "ratio": 7.36,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Job Site Solid",
+      "slug": "contractor",
+      "niche": "contractor",
+      "lead_categories": [
+        "Remodeling / general contractor"
+      ],
+      "vibe": "Established and practical. Charcoal, workwear rust, and plenty of finished-job photos. The site should feel like a crew you would let into your house, not a luxury architecture magazine.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1C2321",
+          "use": "Headings, header, body of the brand."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4A5560",
+          "use": "Supporting labels and steel-gray bands."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A3412",
+          "use": "Highlights and can share the CTA family."
+        },
+        {
+          "role": "background",
+          "hex": "#F3F1EC",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#1A1D1A",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#8A3412",
+          "use": "Request a quote. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#171C1B",
+          "text": "#F3F1EC",
+          "primary": "#94AAA3",
+          "cta": "#B34317",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Archivo",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Archivo, 'Arial Black', sans-serif"
+        },
+        "body": {
+          "family": "IBM Plex Sans",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Archivo",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Archivo",
+          "https://fonts.google.com/specimen/IBM+Plex+Sans"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Get a quote)",
+          "hero",
+          "services (additions, remodels, decks, commercial — only what they do)",
+          "project gallery / recent jobs",
+          "process (how a quote and a job actually go)",
+          "credentials (license, insurance, years)",
+          "reviews",
+          "service area",
+          "about the owner or crew",
+          "FAQ",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A real finished exterior or job-site photo. Bold headline, quote button, and a license/insurance line on the first screen.",
+        "content": "What kind of contractor, Clarksville / Montgomery County, and Request a quote plus Call.",
+        "overlay": "Charcoal panel or a strong dark scrim. Rust/orange is for buttons, not for long paragraphs."
+      },
+      "photo_style": "Finished jobs and in-progress work, clearly labeled. Crew and truck photos help. No staged stock hard-hats.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Request a quote.",
+        "License and insurance mentioned early, not only in the footer.",
+        "Short quote form: name, phone, project type, town, a few details.",
+        "Gallery that works with a thumb: large images, simple filters."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Solid work, on a schedule you can plan around.",
+          "subhead": "General contracting and remodels for homes in Clarksville, TN. Licensed, insured, and straight with you about time and cost.",
+          "cta": "Request a quote"
+        },
+        {
+          "headline": "From the first look at the house to the last walk-through.",
+          "subhead": "A Clarksville contractor for remodels, additions, and the jobs that need a real crew.",
+          "cta": "Call the shop"
+        },
+        {
+          "headline": "Tell us about the project. We'll tell you how we'd build it.",
+          "subhead": "Serving Clarksville and Montgomery County. You'll get a clear scope before anyone swings a hammer.",
+          "cta": "Start a quote"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "RS Anderson & Co.",
+          "url": "https://www.rsandersonco.com/",
+          "note": "General contractor site with a large project portfolio.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Schock Construction & Design",
+          "url": "https://schockinc.com/",
+          "note": "Remodeling contractor site with process, services, and case-study style project pages.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Ten Key Remodels",
+          "url": "https://tenkeyremodels.com/",
+          "note": "Home remodeling contractor with a broad, scannable portfolio.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1A1D1A",
+            "bg": "#F3F1EC",
+            "ratio": 15.07,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#8A3412",
+            "ratio": 8.14,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1C2321",
+            "bg": "#F3F1EC",
+            "ratio": 14.18,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Panel & Line",
+      "slug": "electrician",
+      "niche": "electrician",
+      "lead_categories": [
+        "Electrician"
+      ],
+      "vibe": "Safe, licensed, and calm. Navy and off-white, with gold used only as a small signal (not a yellow button with white text). Qualifications and emergency vs scheduled work should be obvious.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1A2744",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4B5563",
+          "use": "Steel labels and supporting bands."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Gold/amber signal for licensed, 24-hour, or highlight marks. Not small body text, and not a yellow fill behind white type."
+        },
+        {
+          "role": "background",
+          "hex": "#F6F7F9",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#121824",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#1A2744",
+          "use": "Call / Request a visit. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121721",
+          "text": "#F6F7F9",
+          "primary": "#8DA3D3",
+          "cta": "#4162AA",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Barlow Condensed",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "'Barlow Condensed', 'Arial Narrow', sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Barlow+Condensed",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Barlow+Condensed",
+          "https://fonts.google.com/specimen/Inter"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Request a visit)",
+          "hero",
+          "services (panels, repairs, lighting, EV chargers, new work)",
+          "emergency vs scheduled, with honest hours",
+          "licenses and qualifications",
+          "reviews",
+          "service area",
+          "about the electrician by name",
+          "FAQ",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "The licensed electrician or the van, plus a headline, call button, and license line on the first screen.",
+        "content": "What they wire and repair, Clarksville, and Call or Request a visit. If they do panels, generators, or EV chargers, say so here.",
+        "overlay": "Navy panel. Do not put white type on bright yellow."
+      },
+      "photo_style": "Real van, real panel work, real people. Avoid stock 'spark at the fingertips' clichés. Show licenses as text, not only as a badge image.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Request a visit.",
+        "License number in text in the header or hero.",
+        "Short form: name, phone, town, the problem or the project.",
+        "Don't advertise 24/7 unless it's true."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Licensed electrical work, done carefully.",
+          "subhead": "Repairs, panels, and new wiring for Clarksville homes and small businesses. We'll explain the job before we start.",
+          "cta": "Call the electrician"
+        },
+        {
+          "headline": "The breaker keeps tripping. Let's find out why.",
+          "subhead": "Friendly, licensed electricians in Clarksville, TN. Same-day visits when we can get there.",
+          "cta": "Request a visit"
+        },
+        {
+          "headline": "From a bad outlet to a new panel.",
+          "subhead": "Serving Clarksville and Montgomery County. Licensed, insured, and straight about the cost.",
+          "cta": "Get an electrical quote"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Willxon Electric",
+          "url": "https://www.willxon.com/",
+          "note": "Cited by Jobber for putting qualifications on the About path; industrial, commercial, and residential work.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Electrical Works LLC",
+          "url": "https://electrical-works.net/",
+          "note": "Tennessee-area electrician (Wilson, Sumner, and Davidson Counties) with services, emergency work, and reviews on the homepage.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#121824",
+            "bg": "#F6F7F9",
+            "ratio": 16.58,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1A2744",
+            "ratio": 14.81,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1A2744",
+            "bg": "#F6F7F9",
+            "ratio": 13.82,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Window Service",
+      "slug": "food-truck",
+      "niche": "food-truck",
+      "lead_categories": [
+        "Food truck",
+        "Food truck / catering"
+      ],
+      "vibe": "Bold, hungry, and easy to find. Saturated 'dopamine' color with huge type, today's location, and a simple way to order or book catering. Personality first, clutter never.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#B42318",
+          "use": "Headings, truck-mark color, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#1A120C",
+          "use": "Dark bands, footer, and high-contrast type blocks."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Mustard highlights. Not small body text."
+        },
+        {
+          "role": "background",
+          "hex": "#FFF8F0",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#1A120C",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#B42318",
+          "use": "Find us / Order / Book catering. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#211312",
+          "text": "#FFF8F0",
+          "primary": "#ED867E",
+          "cta": "#C2261A",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Oswald",
+          "weights": [
+            500,
+            600,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "DM Sans",
+          "weights": [
+            400,
+            500,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Oswald",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Oswald",
+          "https://fonts.google.com/specimen/DM+Sans"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, today's location or closed note, phone or DM)",
+          "hero with today's stop",
+          "where we'll be (schedule or live location)",
+          "menu (typed, with prices if they are stable)",
+          "how to order (window, pre-order, catering)",
+          "photos of the truck and the food",
+          "catering / private events",
+          "reviews",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Big type over a real truck or food photo. Today's location or 'See where we are' is on the first screen, not buried in Instagram.",
+        "content": "What they serve, the Clarksville / Mid-South area, today's stop if known, and a button for the schedule, a call, or catering.",
+        "overlay": "High-contrast red or charcoal panel behind the words. Yellow is an accent, never the only type color."
+      },
+      "photo_style": "The actual truck at the window, close food shots, and customers at a real stop. A chalkboard menu photo can support, but the menu must also be HTML text.",
+      "mobile_patterns": [
+        "Sticky bar: Today's stop (or Call) + Book catering, depending on the business.",
+        "Schedule must be updateable by the owner without a developer.",
+        "Tap-to-maps for the current stop; tap-to-call or text for catering.",
+        "If they post the location on Facebook first, still mirror it on the site."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Hot food. Open window. Find us in Clarksville.",
+          "subhead": "Today's stop, the menu, and catering for offices, weddings, and weekend events.",
+          "cta": "See where we are today"
+        },
+        {
+          "headline": "The truck is out. Come hungry.",
+          "subhead": "Clarksville, TN food on the move — check today's location and grab a plate.",
+          "cta": "View the menu"
+        },
+        {
+          "headline": "Can't make it to the window? We'll bring the truck.",
+          "subhead": "Catering for Clarksville parties, job sites, and family events. We'll help you plan the menu.",
+          "cta": "Book the truck"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Taco Guy",
+          "url": "https://www.tacoguyct.com/",
+          "note": "Independent taco business site used as a food-truck / modern Mexican reference for menu and story.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "The Grilled Cheeserie",
+          "url": "https://grilledcheeserie.com/",
+          "note": "Nashville brand that started as a food truck and still makes location, menu, and visit paths obvious. Note: they now also have brick-and-mortar shops.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1A120C",
+            "bg": "#FFF8F0",
+            "ratio": 17.55,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#B42318",
+            "ratio": 6.57,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#B42318",
+            "bg": "#FFF8F0",
+            "ratio": 6.24,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "All-Season Comfort",
+      "slug": "hvac",
+      "niche": "hvac",
+      "lead_categories": [
+        "HVAC"
+      ],
+      "vibe": "Steady and reassuring — the furnace works, the AC works, someone will show up. Steel blue and off-white, with a warm accent for heating. Emergency vs maintenance should be obvious, and claims about 24/7 must be true.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1C4E6B",
+          "use": "Headings, header, cooling/service buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#3D5A4C",
+          "use": "A calmer supporting green-blue for maintenance plans."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A3412",
+          "use": "Warm rust for heating-related highlights. Not body text."
+        },
+        {
+          "role": "background",
+          "hex": "#F5F7F9",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#1A232B",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#1C4E6B",
+          "use": "Call / Schedule service. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121C21",
+          "text": "#F5F7F9",
+          "primary": "#64ADD7",
+          "cta": "#276C95",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Lexend",
+          "weights": [
+            500,
+            600,
+            700
+          ],
+          "fallback": "Lexend, system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Lexend",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Lexend",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Schedule service)",
+          "hero (repair vs install, honest hours)",
+          "services (AC, heat, tune-ups, replacements, indoor air if offered)",
+          "emergency vs scheduled",
+          "brands or equipment they work on, if helpful",
+          "maintenance plans if they have them",
+          "reviews",
+          "credentials (license, NATE, etc., if true)",
+          "service area",
+          "FAQ (what a visit costs to diagnose, how replacements are quoted)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A real tech or van, or a simple typographic hero. Headline, call button, service area, and hours on the first screen.",
+        "content": "Heating and cooling in Clarksville, repair and install if both are true, and Call or Schedule service. Name common systems if they specialize.",
+        "overlay": "Steel-blue panel. Keep the first screen quiet and readable."
+      },
+      "photo_style": "Real techs, the van, and real equipment rooms. Avoid stock 'family on a couch under an invisible AC vent.'",
+      "mobile_patterns": [
+        "Sticky bar: Call + Schedule service.",
+        "If they offer after-hours emergency service, say the hours honestly; otherwise don't.",
+        "Short form: name, phone, system type if known, the problem, town.",
+        "A short 'what a diagnostic visit includes' note reduces surprise."
+      ],
+      "sample_copy": [
+        {
+          "headline": "When the house is too hot or too cold, call us.",
+          "subhead": "Heating and cooling repair in Clarksville, TN. We'll tell you what we found and what it will cost before we go further.",
+          "cta": "Call for HVAC service"
+        },
+        {
+          "headline": "Tune-ups, repairs, and systems that last.",
+          "subhead": "A Clarksville HVAC team for AC, heat, and replacements. Licensed, on time, and easy to reach.",
+          "cta": "Schedule service"
+        },
+        {
+          "headline": "Don't wait until July to find out the AC is tired.",
+          "subhead": "Serving Clarksville and Montgomery County. Book a check now, or call if it's already out.",
+          "cta": "Request a visit"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Guin Service",
+          "url": "https://www.guinservice.com/",
+          "note": "Cited by Jobber for a trust-and-branding-forward HVAC (and plumbing) homepage.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Jim's Independent Heating and Cooling",
+          "url": "https://www.jimsindependenthvac.com/",
+          "note": "Independent HVAC company site focused on repair, service, and installation.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Independent Cooling and Heating",
+          "url": "https://independentcoolingandheating.com/",
+          "note": "Independent HVAC contractor site with a clear local identity.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Independent HVAC Solutions",
+          "url": "https://www.independent-hvac.com/",
+          "note": "Residential HVAC repair, installation, and maintenance site.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1A232B",
+            "bg": "#F5F7F9",
+            "ratio": 14.82,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1C4E6B",
+            "ratio": 8.93,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1C4E6B",
+            "bg": "#F5F7F9",
+            "ratio": 8.32,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Clarksville Green",
+      "slug": "lawn-care",
+      "niche": "lawn-care",
+      "lead_categories": [
+        "Landscaping / lawn care",
+        "Landscaping"
+      ],
+      "vibe": "Fresh, outdoor, and neighborly. Earthy 'nature distilled' color with a clear weekly-route feeling — not a corporate landscaping brochure.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1B5C38",
+          "use": "Headings, header bar, key icons, service cards."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4A6B52",
+          "use": "Muted supporting color and tinted section bands. Not body text."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Small highlights and seasonal badges. 4.54:1 on the background, so large text only. Do not use as small body text."
+        },
+        {
+          "role": "background",
+          "hex": "#F5F3EC",
+          "use": "Page background. Warm off-white."
+        },
+        {
+          "role": "text",
+          "hex": "#1A1F16",
+          "use": "Body copy and dark UI."
+        },
+        {
+          "role": "cta",
+          "hex": "#1B5C38",
+          "use": "Primary buttons. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#122119",
+          "text": "#F5F3EC",
+          "primary": "#38C075",
+          "cta": "#237749",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Fraunces",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Karla",
+          "weights": [
+            400,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Fraunces",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Fraunces",
+          "https://fonts.google.com/specimen/Karla"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, service area, click-to-call, Get a quote)",
+          "hero",
+          "services (mowing, edging, cleanup, add-ons)",
+          "route or service area (Clarksville neighborhoods / typical day if known)",
+          "pricing context or how a quote works",
+          "photo gallery / before-and-after yards",
+          "reviews",
+          "about the crew",
+          "FAQ (contracts, rain days, pets)",
+          "final CTA",
+          "footer (phone, service area, insurance)"
+        ]
+      },
+      "hero": {
+        "style": "Full-width real yard photo with a solid or high-opacity type panel. No auto-rotating slider.",
+        "content": "Large headline, one-line subhead that names Clarksville or the actual towns, a primary quote or call button, a quieter secondary button, and a short trust line (insured, years, Google rating).",
+        "overlay": "Do not put small gray type on grass. Keep heading contrast on the panel, not on a busy photo."
+      },
+      "photo_style": "Daylight photos of real local yards, the actual mower or trailer, and the crew. Before-and-after pairs beat generic stock lawns. Avoid AI landscapes and handshake stock.",
+      "mobile_patterns": [
+        "Sticky bottom bar after the hero scrolls off: Call and Get a quote (two buttons only).",
+        "Header tel: link with the visible number.",
+        "Tap targets at least 48px high; add env(safe-area-inset-bottom) padding.",
+        "Short quote form: name, phone, address or neighborhood, yard size if useful."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Yard looking rough? We'll have it sharp again.",
+          "subhead": "Weekly mowing, edging, and seasonal cleanup for homes in Clarksville, TN.",
+          "cta": "Get a free yard quote"
+        },
+        {
+          "headline": "Same crew. Same day. A lawn you're proud of.",
+          "subhead": "Reliable mowing for Clarksville and the neighborhoods around Fort Campbell.",
+          "cta": "See my weekly rate"
+        },
+        {
+          "headline": "Clarksville lawns, kept the way they should be.",
+          "subhead": "No confusing contracts. Just honest mowing and a yard that looks cared for.",
+          "cta": "Request this week's visit"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Green Goat Lawn Care",
+          "url": "https://greengoatlawncare.ca/",
+          "note": "Cited by Jobber (Dec 2025) for leading with a clear differentiator on the first screen.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "JT Madison Landscaping",
+          "url": "https://www.jtmadisonlandscaping.com/",
+          "note": "Cited by Jobber for stating seasonal work (lawn care and snow) up front.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Mango Paving & Landscaping",
+          "url": "https://www.mangolandscapes.co.uk/",
+          "note": "Cited by Jobber for professional project photography and a finished-work gallery.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1A1F16",
+            "bg": "#F5F3EC",
+            "ratio": 15.11,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1B5C38",
+            "ratio": 7.97,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1B5C38",
+            "bg": "#F5F3EC",
+            "ratio": 7.18,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Blush Studio",
+      "slug": "nail-salon",
+      "niche": "nail-salon",
+      "lead_categories": [
+        "Nail salon"
+      ],
+      "vibe": "Soft and a little luxe, not glitter overload. Blush paper, berry, and rose-gold trim. The price menu and booking button should be the first things a new client can use.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#6B3A4A",
+          "use": "Headings, header, booking buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#A47C88",
+          "use": "Soft supporting tone and section tints. Not small body text."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Rose-gold / brass highlights. Large text only."
+        },
+        {
+          "role": "background",
+          "hex": "#FBF7F8",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#2A1C22",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#6B3A4A",
+          "use": "Book now. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#211217",
+          "text": "#FBF7F8",
+          "primary": "#C594A4",
+          "cta": "#914F64",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Italiana",
+          "weights": [
+            400
+          ],
+          "fallback": "Italiana, 'Palatino Linotype', serif"
+        },
+        "body": {
+          "family": "Nunito",
+          "weights": [
+            400,
+            600,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:wght@400;600;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Italiana",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Italiana",
+          "https://fonts.google.com/specimen/Nunito"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Book now)",
+          "hero",
+          "services and prices (manicure, pedicure, dips, gels, extras)",
+          "booking / walk-in policy",
+          "gallery of real sets",
+          "technicians if they take their own books",
+          "reviews",
+          "visit info (hours, parking, aftercare)",
+          "FAQ",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Soft studio photo or a real nail set, large refined headline, prices teaser, and Book now on the first screen.",
+        "content": "Nail salon in Clarksville, what's on the menu, and a booking button. Mention lashes or waxing only if they actually offer them.",
+        "overlay": "Blush or berry panel. Don't set light pink type on a pale photo."
+      },
+      "photo_style": "Real sets, the actual table and shop, and technicians (with permission). Avoid generic stock hands with jeweled nails from a catalog.",
+      "mobile_patterns": [
+        "Sticky bar: Book now + Call.",
+        "Full price menu as text, not only an Instagram highlight.",
+        "If techs have individual books, link each one clearly.",
+        "Hours and late-arrival policy in plain words."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Nails you can be proud of — and a chair that's easy to book.",
+          "subhead": "Manicures, pedicures, and gel work in Clarksville, TN. See the menu and pick a time.",
+          "cta": "Book now"
+        },
+        {
+          "headline": "A calm studio, careful work, honest prices.",
+          "subhead": "A Clarksville nail salon for everyday sets and special occasions.",
+          "cta": "See the price menu"
+        },
+        {
+          "headline": "Treat yourself to a little time in the chair.",
+          "subhead": "Friendly techs in Clarksville. New clients are welcome — tell us what you like.",
+          "cta": "Book an appointment"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Cute Nail Studio",
+          "url": "https://www.cutenailstudio.com/",
+          "note": "Nail-salon site with a distinctive voice and a clear service path.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Lilith's Lair",
+          "url": "https://www.lilithslairgr.com/",
+          "note": "Independent shop site (nails, hair, and tattoo under one roof) with artist-led booking. Use for the booking pattern; the brand is mixed-service.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Studio Polished",
+          "url": "https://www.studiopolished.com/",
+          "note": "Small studio with services, prices, booking, and hours in one clear place (hair and nails).",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#2A1C22",
+            "bg": "#FBF7F8",
+            "ratio": 15.35,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#6B3A4A",
+            "ratio": 9.02,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#6B3A4A",
+            "bg": "#FBF7F8",
+            "ratio": 8.48,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "River City Service",
+      "slug": "plumbing",
+      "niche": "plumbing",
+      "lead_categories": [
+        "Plumbing",
+        "Plumbing / home repair"
+      ],
+      "vibe": "Calm and trustworthy, with a clear emergency path. Navy for reliability and a deep red button for 'I need help now.' Nothing cute, nothing flashy.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#0A3D62",
+          "use": "Header, headings, service icons, area section."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4B5C6B",
+          "use": "Muted labels, footer metal tone. Not body text."
+        },
+        {
+          "role": "accent",
+          "hex": "#9B1C1C",
+          "use": "Emergency badges. Same family as the CTA."
+        },
+        {
+          "role": "background",
+          "hex": "#F4F6F8",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#12202C",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#9B1C1C",
+          "use": "Call / emergency buttons. CTA text is #FFFFFF. For non-urgent quotes, #0A3D62 also passes with white."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121B21",
+          "text": "#F4F6F8",
+          "primary": "#5AACE7",
+          "cta": "#C52424",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Barlow",
+          "weights": [
+            500,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Barlow",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Barlow",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, visible phone, Menu)",
+          "hero (problem + town + call button + license/trust line)",
+          "emergency vs planned work with honest hours",
+          "services (drains, leaks, water heaters, sewer, fixtures)",
+          "service area (Clarksville and nearby towns)",
+          "how pricing works (agree before work starts, if true)",
+          "reviews next to a repeated CTA",
+          "about / licensed plumber by name",
+          "FAQ",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Owner or tech with the real truck. Headline first, not a slider. Phone button visible without opening a menu.",
+        "content": "What they fix, the towns they serve, a call button with the number, and a quieter Request a visit option. License line or 'price agreed before work starts' sits under the name.",
+        "overlay": "If the photo is busy, put type on a solid navy or off-white panel."
+      },
+      "photo_style": "Real van, real people, real job photos. Avoid grinning stock plumbers under a sink.",
+      "mobile_patterns": [
+        "Top bar: logo, red Call button with the number, menu.",
+        "Sticky bottom bar after the hero: Call now + Request a visit.",
+        "tel: links with an accessible name that includes the business name and number.",
+        "Do not claim 24/7 unless someone actually answers.",
+        "Short form: name, phone, town, what's going on."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Water where it shouldn't be? We'll come out today.",
+          "subhead": "Licensed plumbing for Clarksville homes — leaks, drains, water heaters, and urgent calls.",
+          "cta": "Call the plumber"
+        },
+        {
+          "headline": "A plumber who shows up and explains the price first.",
+          "subhead": "Serving Clarksville and Montgomery County. You'll know the cost before we start.",
+          "cta": "Call for help"
+        },
+        {
+          "headline": "Clogged drain or no hot water? We can take care of that.",
+          "subhead": "Friendly, licensed plumbers in Clarksville, TN. Same-day visits when we can get there.",
+          "cta": "Request a visit"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "John The Plumber",
+          "url": "https://johntheplumber.ca/",
+          "note": "Cited by Jobber for putting emergency services up front and making the call path obvious.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Mammoth Plumbing",
+          "url": "https://mammothplumbing.com/",
+          "note": "Cited by Jobber as a reliability-forward plumbing homepage.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#12202C",
+            "bg": "#F4F6F8",
+            "ratio": 15.28,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#9B1C1C",
+            "ratio": 8.15,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#0A3D62",
+            "bg": "#F4F6F8",
+            "ratio": 10.44,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Sunny Room",
+      "slug": "preschool",
+      "niche": "preschool",
+      "lead_categories": [
+        "Daycare / preschool"
+      ],
+      "vibe": "Warm, calm, and easy for a tired parent to scan. Friendly without cartoon chaos. Licensing, ages, hours, and a tour request belong near the top.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#1A585E",
+          "use": "Headings, header, tour buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#4F7A4A",
+          "use": "Nature/play accents and section tints. Not small body text."
+        },
+        {
+          "role": "accent",
+          "hex": "#B85A38",
+          "use": "Warm coral highlights. Check contrast before using as type."
+        },
+        {
+          "role": "background",
+          "hex": "#FFF9F2",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#2A2420",
+          "use": "Body copy. Pair with Atkinson Hyperlegible for readability."
+        },
+        {
+          "role": "cta",
+          "hex": "#1A585E",
+          "use": "Request a tour / Apply. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#122021",
+          "text": "#FFF9F2",
+          "primary": "#37B9C6",
+          "cta": "#22757D",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Nunito",
+          "weights": [
+            600,
+            700,
+            800
+          ],
+          "fallback": "Nunito, 'Trebuchet MS', sans-serif"
+        },
+        "body": {
+          "family": "Atkinson Hyperlegible",
+          "weights": [
+            400,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Nunito",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Nunito",
+          "https://fonts.google.com/specimen/Atkinson+Hyperlegible"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Request a tour)",
+          "hero",
+          "ages and programs",
+          "a day in the life",
+          "licensing, safety, and ratios (plain language)",
+          "teachers / staff",
+          "photos of the real rooms and playground",
+          "enrollment / tuition overview and tour CTA",
+          "FAQ for new families",
+          "footer with address, hours, phone"
+        ]
+      },
+      "hero": {
+        "style": "A real classroom or playground photo, children only with parent permission (or rooms and teachers if photos of kids aren't cleared). Headline plus Request a tour on the first screen.",
+        "content": "Ages served, Clarksville location, licensed status, and the tour/enrollment next step.",
+        "overlay": "Cream panel behind type. Keep the feeling warm, not loud."
+      },
+      "photo_style": "Real rooms, playground, teachers, and daily materials. Use child photos only with written permission. No generic stock 'smiling diverse classroom' packs.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Request a tour.",
+        "Tour form is short: parent name, phone, child's age, preferred tour times.",
+        "Hours, ages, and address visible without pinching a flyer image.",
+        "Keep the language parent-plain, not handbook-legal, on the homepage."
+      ],
+      "sample_copy": [
+        {
+          "headline": "A safe, kind place for your little one.",
+          "subhead": "Licensed preschool and daycare in Clarksville, TN. Come tour the rooms, meet the teachers, and see how the day goes.",
+          "cta": "Request a tour"
+        },
+        {
+          "headline": "Days that feel like childhood — and a place you can trust.",
+          "subhead": "Programs by age, a clear daily rhythm, and teachers who know your child's name.",
+          "cta": "See programs by age"
+        },
+        {
+          "headline": "Come walk the classroom with us.",
+          "subhead": "Clarksville families are welcome to tour, ask every question, and take the time they need before enrolling.",
+          "cta": "Schedule a visit"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "First Lutheran Preschool (Concord)",
+          "url": "https://www.flcconcord.org/preschool",
+          "note": "Licensed child care information, ages, and tour/enrollment paths sit with the church campus site.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "First Presbyterian Preschool (Oceanside)",
+          "url": "https://www.oceansidechurchandpreschool.org/preschool",
+          "note": "Ages, schedules, and tour/enrollment information for a church preschool.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Stokes Nature Center Nature Preschool",
+          "url": "https://logannature.org/nature-preschool",
+          "note": "Program page that explains the preschool clearly for new families.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#2A2420",
+            "bg": "#FFF9F2",
+            "ratio": 14.64,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#1A585E",
+            "ratio": 8.07,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#1A585E",
+            "bg": "#FFF9F2",
+            "ratio": 7.72,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Curb Appeal",
+      "slug": "pressure-washing",
+      "niche": "pressure-washing",
+      "lead_categories": [
+        "Pressure washing"
+      ],
+      "vibe": "Clean, outdoor, and satisfying. Deep water-blue and off-white. The before-and-after is the sales pitch — then a simple estimate path.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#0B4F6C",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#2E6B5A",
+          "use": "Fresh supporting green for 'soft wash' or house-wash sections."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A3412",
+          "use": "A warm rust highlight, used sparingly."
+        },
+        {
+          "role": "background",
+          "hex": "#F3F8FB",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#12202A",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#0B4F6C",
+          "use": "Get an estimate / Call. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#121D21",
+          "text": "#F3F8FB",
+          "primary": "#3CB1E3",
+          "cta": "#0F6E97",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Sora",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Sora, system-ui, sans-serif"
+        },
+        "body": {
+          "family": "Source Sans 3",
+          "weights": [
+            400,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Sora",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Sora",
+          "https://fonts.google.com/specimen/Source+Sans+3"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Get an estimate)",
+          "hero",
+          "services (house, driveway, deck, fence, roof/soft wash, commercial)",
+          "before-and-after gallery",
+          "how an estimate works",
+          "reviews",
+          "service area",
+          "about / insurance",
+          "FAQ (plants, water use, what's included)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A strong before-and-after or a mid-job photo of a house or driveway. Headline, estimate button, and towns served on the first screen.",
+        "content": "Pressure washing / house washing in Clarksville, the surfaces they do, and Get an estimate or Call.",
+        "overlay": "Blue or white panel. Don't put thin type over a wet gray driveway."
+      },
+      "photo_style": "Honest before-and-after pairs shot from the same angle. Show the equipment and the person if possible. Avoid stock 'sparkling mansion' photos.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Get an estimate.",
+        "Before-and-after sliders must also work as stacked images if the slider fails or motion is reduced.",
+        "Short form: name, phone, address or neighborhood, what to wash.",
+        "Say if they are licensed/insured and whether they use soft wash on siding."
+      ],
+      "sample_copy": [
+        {
+          "headline": "The driveway, the siding, the curb — looking like new.",
+          "subhead": "Pressure washing in Clarksville, TN. Houses, driveways, decks, and sidewalks. We'll give you a straight estimate.",
+          "cta": "Get an estimate"
+        },
+        {
+          "headline": "See the before. We'll take care of the after.",
+          "subhead": "Careful house washing for Clarksville homes. We look after your plants and your paint.",
+          "cta": "Call for a wash"
+        },
+        {
+          "headline": "A cleaner house without you getting on a ladder.",
+          "subhead": "Serving Clarksville and Montgomery County. Tell us what needs washing and we'll come take a look.",
+          "cta": "Request a visit"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Pressure Wash Carolina",
+          "url": "https://pressurewashcarolina.com/",
+          "note": "Cited by Jobber for a curb-appeal-forward homepage.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Carolina Power Washing",
+          "url": "https://carolinapowerwash.com/",
+          "note": "Regional pressure-washing company site with a clear service offer.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#12202A",
+            "bg": "#F3F8FB",
+            "ratio": 15.51,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#0B4F6C",
+            "ratio": 8.94,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#0B4F6C",
+            "bg": "#F3F8FB",
+            "ratio": 8.36,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Walnut & Light",
+      "slug": "remodeling",
+      "niche": "remodeling",
+      "lead_categories": [
+        "Remodeling / decks",
+        "Remodeling / general contractor"
+      ],
+      "vibe": "Craft-forward and residential. Walnut, cream, and brass. Closer to a design-build studio than a hard-hat billboard, but still clear about quotes, licensing, and local jobs (kitchens, baths, decks, additions).",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#4A2E1F",
+          "use": "Headings, header, primary buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#5C6B60",
+          "use": "Sage supporting tone for process and outdoor/deck sections."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Brass highlights. Large text only."
+        },
+        {
+          "role": "background",
+          "hex": "#F8F3EB",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#1F1814",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#4A2E1F",
+          "use": "Start a project / Get a quote. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#211712",
+          "text": "#F8F3EB",
+          "primary": "#CA9B81",
+          "cta": "#8F593C",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Instrument Serif",
+          "weights": [
+            400
+          ],
+          "fallback": "Instrument Serif, Georgia, serif"
+        },
+        "body": {
+          "family": "Figtree",
+          "weights": [
+            400,
+            500,
+            600,
+            700
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Figtree:wght@400;500;600;700&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Instrument+Serif",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Instrument+Serif",
+          "https://fonts.google.com/specimen/Figtree"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Get a quote)",
+          "hero",
+          "what we remodel (kitchens, baths, decks, whole-home — only what's true)",
+          "project gallery, filterable if there are enough jobs",
+          "process (consult, design, build, walk-through)",
+          "reviews",
+          "credentials",
+          "service area",
+          "about",
+          "FAQ (timelines, living in the house, deposits)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "A finished kitchen, bath, or deck in natural light. Editorial type, quote button, and a short proof line (years, license, 'Clarksville homes').",
+        "content": "The kind of remodel, the town, and a low-friction next step. Before-and-after can follow, not compete with the headline.",
+        "overlay": "Cream or walnut panel. Don't set light type over a pale oak floor."
+      },
+      "photo_style": "Finished rooms and decks, a few honest in-progress shots, and the people who built them. Before-and-after pairs are gold. No stock interiors from another climate.",
+      "mobile_patterns": [
+        "Sticky bar: Call + Get a quote.",
+        "Gallery that pinch-zooms cleanly; label each project.",
+        "Short form: name, phone, project type, timing, a photo upload if easy.",
+        "Mention decks, kitchens, or additions in plain words for local search."
+      ],
+      "sample_copy": [
+        {
+          "headline": "A kitchen, a bath, or a deck you'll actually use.",
+          "subhead": "Remodeling and custom decks for Clarksville homes. We'll walk the space with you and give a clear plan before we start.",
+          "cta": "Get a remodel quote"
+        },
+        {
+          "headline": "Built to live in, not just to photograph.",
+          "subhead": "Clarksville, TN remodels — careful work, honest timelines, and a crew that treats your house like a home.",
+          "cta": "See recent projects"
+        },
+        {
+          "headline": "Let's look at the space together.",
+          "subhead": "From a new deck to a whole-home update in Montgomery County. Tell us what you have in mind.",
+          "cta": "Start a project"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Neil Kelly Company",
+          "url": "https://www.neilkelly.com/",
+          "note": "Established remodeler with strong project photography and clear service paths.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Case Architects & Remodelers",
+          "url": "https://www.casedesign.com/",
+          "note": "Design-build remodeler with a portfolio-forward layout and firm credentials.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Ten Key Remodels",
+          "url": "https://tenkeyremodels.com/",
+          "note": "Home remodeling contractor with a broad, scannable portfolio.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Cascade",
+          "url": "https://www.cascaderc.com/",
+          "note": "Dallas–Fort Worth remodeling contractor with selected projects and clear scope descriptions.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#1F1814",
+            "bg": "#F8F3EB",
+            "ratio": 15.86,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#4A2E1F",
+            "ratio": 12.34,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#4A2E1F",
+            "bg": "#F8F3EB",
+            "ratio": 11.17,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Table & Porch",
+      "slug": "restaurant",
+      "niche": "restaurant",
+      "lead_categories": [
+        "Restaurant",
+        "Restaurant / cafe",
+        "Restaurant / bakery"
+      ],
+      "vibe": "Warm hospitality. Cream, burgundy, and brass — like a well-set table, not a neon delivery app. Big food photos, quiet type, obvious hours and a way to order or reserve.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#6B2A24",
+          "use": "Headings, header, reserve/order buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#8C5A3C",
+          "use": "Secondary headings, borders, cafe accents."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Highlights and stars. Large text only on the cream background."
+        },
+        {
+          "role": "background",
+          "hex": "#FBF6EE",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#241C16",
+          "use": "Body copy and menu text."
+        },
+        {
+          "role": "cta",
+          "hex": "#6B2A24",
+          "use": "Reserve, order, or call buttons. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#211312",
+          "text": "#FBF6EE",
+          "primary": "#D79089",
+          "cta": "#AA4339",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Cormorant Garamond",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Outfit",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Cormorant+Garamond",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Cormorant+Garamond",
+          "https://fonts.google.com/specimen/Outfit"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, hours today, phone, Reserve or Order)",
+          "hero",
+          "hours, location, and how to order or book",
+          "menu highlights (typed text, not only photos) with a link to the full menu",
+          "about the kitchen / family story",
+          "photo gallery",
+          "reviews",
+          "catering or private dining if offered",
+          "map and parking notes",
+          "footer with hours, address, phone"
+        ]
+      },
+      "hero": {
+        "style": "One strong food or dining-room photo, not a slider. Headline names the kind of food. Hours and a reserve/order/call button sit on the first screen.",
+        "content": "What kind of restaurant, where in Clarksville, today's hours if possible, and the next step (reserve, order for pickup, or call).",
+        "overlay": "Type on a cream panel or a dark burgundy scrim. Do not set thin type over a plate of food."
+      },
+      "photo_style": "Natural light on real plates, the dining room, and the people who work there. Menu items should also exist as readable text for search and accessibility.",
+      "mobile_patterns": [
+        "Sticky bar: Call and Reserve or Order (whichever the restaurant actually uses).",
+        "Hours and address near the top; tap-to-call and tap-to-maps.",
+        "Full menu as text on its own page, not a tiny photo of a paper menu.",
+        "Do not hide hours inside an image."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Good food, a full plate, and a table waiting.",
+          "subhead": "A neighborhood restaurant in Clarksville, TN. Come in, call ahead, or order for pickup.",
+          "cta": "See hours and the menu"
+        },
+        {
+          "headline": "Come hungry. We'll take care of the rest.",
+          "subhead": "Home-style cooking in Clarksville — breakfast, lunch, and a menu you can actually read on your phone.",
+          "cta": "Call to order"
+        },
+        {
+          "headline": "Clarksville, pulled up a chair.",
+          "subhead": "Friendly service, honest portions, and a menu that doesn't change every week just to look fancy.",
+          "cta": "Reserve a table"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Loxleys Restaurant",
+          "url": "https://www.loxleysrestaurant.co.uk/",
+          "note": "Warm, photography-led independent restaurant site with booking and menu access kept easy to find.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Hattie B's Hot Chicken",
+          "url": "https://www.hattieb.com/",
+          "note": "Nashville-area restaurant site. Useful regional reference for hours, locations, and a clear food identity.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Prince's Hot Chicken",
+          "url": "https://www.princeshotchicken.com/",
+          "note": "Nashville original. Clear brand, locations, and a straightforward visit path.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Martin's Bar-B-Que Joint",
+          "url": "https://www.martinsbbqjoint.com/",
+          "note": "Regional BBQ brand with a visit-first layout (locations, menus, the food).",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#241C16",
+            "bg": "#FBF6EE",
+            "ratio": 15.58,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#6B2A24",
+            "ratio": 10.6,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#6B2A24",
+            "bg": "#FBF6EE",
+            "ratio": 9.85,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Soft Light",
+      "slug": "salon",
+      "niche": "salon",
+      "lead_categories": [
+        "Salon / barbershop"
+      ],
+      "vibe": "Calm, polished, and grown-up. Warm paper, plum, and a little gold. Boutique without being precious. Prices and booking sit up front.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#4A2C32",
+          "use": "Headings, header, booking buttons."
+        },
+        {
+          "role": "secondary",
+          "hex": "#8C6A72",
+          "use": "Secondary labels and soft section bands. Not small body text."
+        },
+        {
+          "role": "accent",
+          "hex": "#8A6A1F",
+          "use": "Gold highlights and dividers. Large text only."
+        },
+        {
+          "role": "background",
+          "hex": "#F8F4F0",
+          "use": "Page background."
+        },
+        {
+          "role": "text",
+          "hex": "#2A1F24",
+          "use": "Body copy."
+        },
+        {
+          "role": "cta",
+          "hex": "#4A2C32",
+          "use": "Book now. CTA text is #FFFFFF."
+        }
+      ],
+      "cta_text": "#FFFFFF",
+      "color_modes": {
+        "dark": {
+          "background": "#201316",
+          "text": "#F8F4F0",
+          "primary": "#C298A0",
+          "cta": "#8C535F",
+          "cta_text": "#FFFFFF"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Playfair Display",
+          "weights": [
+            600,
+            700
+          ],
+          "fallback": "Georgia, serif"
+        },
+        "body": {
+          "family": "Outfit",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Playfair+Display",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Playfair+Display",
+          "https://fonts.google.com/specimen/Outfit"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, phone, Book now)",
+          "hero",
+          "services and prices (or stylist levels) with a booking button",
+          "stylists / team",
+          "gallery of real hair work (not stock models only)",
+          "reviews",
+          "visit info (hours, parking, new-client notes)",
+          "FAQ (consultations, cancellations)",
+          "final CTA",
+          "footer"
+        ]
+      },
+      "hero": {
+        "style": "Split screen or photo-forward hero: real salon interior or a finished cut/color, plus a large headline and Book now on the first screen.",
+        "content": "What the salon does (cuts, color, etc.), Clarksville location, and a booking button. A short line on consultations or walk-ins if that's how they work.",
+        "overlay": "Type on a paper-colored panel. Don't set thin serif type over a busy hair photo."
+      },
+      "photo_style": "Real clients and stylists, with permission. Interior shots with natural light. Avoid generic stock glamour shots that could belong to any salon.",
+      "mobile_patterns": [
+        "Sticky bar: Book now + Call.",
+        "Prices visible without opening a PDF.",
+        "Online booking or a short request form if they don't use a booking app yet.",
+        "Hours and address tappable."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Hair that looks like you — on a good day.",
+          "subhead": "Cuts, color, and kind service at a Clarksville salon. Book a chair or come in for a consult.",
+          "cta": "Book an appointment"
+        },
+        {
+          "headline": "Color, cuts, and a chair that's actually open.",
+          "subhead": "A Clarksville, TN salon for everyday hair and special occasions. We'll help you pick the right stylist.",
+          "cta": "See services and prices"
+        },
+        {
+          "headline": "Come in as you are. Leave feeling taken care of.",
+          "subhead": "Friendly stylists in Clarksville. New guests are welcome — tell us what you want, and we'll go from there.",
+          "cta": "Book a consult"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "Logan Parlor",
+          "url": "https://loganparlor.com/",
+          "note": "Boutique salon site with services, team, pricing, and booking kept up front.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Studio Polished",
+          "url": "https://www.studiopolished.com/",
+          "note": "Clear service menu, pricing, booking, hours, and a small-studio voice.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "MG Studio",
+          "url": "https://www.mgstudiosalon.com/",
+          "note": "Useful for detailed service cards, timing, and transparent pricing.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Drybar Shops",
+          "url": "https://www.drybarshops.com/",
+          "note": "National blowout brand — include only as a booking-and-service-menu pattern, not a visual clone. Note the scale difference.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#2A1F24",
+            "bg": "#F8F4F0",
+            "ratio": 14.54,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "#4A2C32",
+            "ratio": 12.37,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#4A2C32",
+            "bg": "#F8F4F0",
+            "ratio": 11.3,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    },
+    {
+      "name": "Black Ink",
+      "slug": "tattoo",
+      "niche": "tattoo",
+      "lead_categories": [
+        "Tattoo"
+      ],
+      "vibe": "Dark, confident, and artist-led. Cream type on near-black, almost no chrome. The portfolio belongs to named artists, and 'book' really means inquiry or consult unless they take same-day walk-ins.",
+      "palette": [
+        {
+          "role": "primary",
+          "hex": "#E8E0D4",
+          "use": "Headings and primary marks on the dark background."
+        },
+        {
+          "role": "secondary",
+          "hex": "#8A6A1F",
+          "use": "Muted gold highlights. Use sparingly."
+        },
+        {
+          "role": "accent",
+          "hex": "#7A1F2B",
+          "use": "A deep red used rarely (available, sold-out, or small marks)."
+        },
+        {
+          "role": "background",
+          "hex": "#111111",
+          "use": "Page background. Dark mode is the default."
+        },
+        {
+          "role": "text",
+          "hex": "#F2EDE6",
+          "use": "Body copy on black."
+        },
+        {
+          "role": "cta",
+          "hex": "#E8E0D4",
+          "use": "Inquiry / Meet the artists buttons. CTA text is #111111 (not white)."
+        }
+      ],
+      "cta_text": "#111111",
+      "color_modes": {
+        "light": {
+          "background": "#F2EDE6",
+          "text": "#111111",
+          "primary": "#5D4B32",
+          "cta": "#A28457",
+          "cta_text": "#111111"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "family": "Syne",
+          "weights": [
+            600,
+            700,
+            800
+          ],
+          "fallback": "Syne, 'Futura', sans-serif"
+        },
+        "body": {
+          "family": "Inter",
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "fallback": "system-ui, sans-serif"
+        },
+        "google_fonts_css": "https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap",
+        "google_fonts_url": "https://fonts.google.com/specimen/Syne",
+        "google_fonts_specimens": [
+          "https://fonts.google.com/specimen/Syne",
+          "https://fonts.google.com/specimen/Inter"
+        ],
+        "license": "Free Google Fonts only. Load only the listed weights."
+      },
+      "layout": {
+        "homepage_sections": [
+          "header (logo, Artists, Inquiry or Book, Walk-ins if true)",
+          "hero",
+          "artists with styles and a short portfolio each",
+          "how a custom piece works (inquiry, consult, deposit, appointment)",
+          "walk-in hours and rules, kept separate from custom work",
+          "shop photos and location",
+          "aftercare / FAQ",
+          "final CTA",
+          "footer with address, hours, age policy if they have one"
+        ]
+      },
+      "hero": {
+        "style": "One strong photo of finished work or the shop, huge type, and two actions: Meet our artists and Start an inquiry.",
+        "content": "The shop name, Clarksville, and an honest next step. Don't call a contact form a booking if a consult comes first.",
+        "overlay": "Black scrim. Cream type only. Never thin gold type on a tattoo photo."
+      },
+      "photo_style": "Healed or freshly finished work attributed to the artist, plus the real shop. No stolen flash or unmarked gallery dumps. Get artist and client permission.",
+      "mobile_patterns": [
+        "Sticky bar: Start an inquiry + Call or Text the shop.",
+        "Artist portfolios must be tappable and attributed.",
+        "Walk-in info is specific (hours, how the list works), not just 'walk-ins welcome.'",
+        "Respect reduced-motion; don't autoplay looping tattoo videos with sound."
+      ],
+      "sample_copy": [
+        {
+          "headline": "Custom work, done carefully.",
+          "subhead": "A Clarksville tattoo shop. Meet the artists, send your idea, and we'll walk you through a consult before anything is booked.",
+          "cta": "Meet our artists"
+        },
+        {
+          "headline": "Bring the idea. We'll help you make it ours — and yours.",
+          "subhead": "Clarksville, TN. Tell us the style, size, and placement, and we'll point you to the right artist.",
+          "cta": "Start an inquiry"
+        },
+        {
+          "headline": "Walk-ins when we can, custom work by appointment.",
+          "subhead": "Check today's walk-in hours, or send a request for a larger piece.",
+          "cta": "See walk-in hours"
+        }
+      ],
+      "reference_sites": [
+        {
+          "name": "BANG BANG",
+          "url": "https://www.bangbangforever.com/",
+          "note": "Listed in Website Unpacked's 2026 tattoo studio roundup. Strong identity and artist-forward booking path.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Daredevil Tattoo",
+          "url": "https://www.daredeviltattoo.com/",
+          "note": "Clear 'Schedule Your Tattoo' path alongside the shop's story and location.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Cloak & Dagger London",
+          "url": "https://www.cloakanddaggerlondon.co.uk/",
+          "note": "Booking and artists given equal weight; walk-ins and consult steps explained.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        },
+        {
+          "name": "Black + Blue Tattoo",
+          "url": "https://www.blackandbluetattoo.com/",
+          "note": "Studio example from the same 2026 tattoo-site collection, with work tied to the shop.",
+          "checked": "2026-11-25",
+          "http_status": 200
+        }
+      ],
+      "contrast": {
+        "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+        "checked": "2026-11-25",
+        "timezone": "America/Chicago",
+        "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+        "pairs": [
+          {
+            "fg": "#F2EDE6",
+            "bg": "#111111",
+            "ratio": 16.21,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#111111",
+            "bg": "#E8E0D4",
+            "ratio": 14.43,
+            "min": 4.5,
+            "pass": true,
+            "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+          },
+          {
+            "fg": "#E8E0D4",
+            "bg": "#111111",
+            "ratio": 14.43,
+            "min": 4.5,
+            "pass": true,
+            "usage": "Primary color used as a heading on the page background"
+          }
+        ]
+      },
+      "meta": {
+        "library": "Two Forks Studio style library",
+        "market": "Clarksville, TN",
+        "version": "1.0",
+        "generated": "2026-11-25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Identity lives in _data/site.yml. Keep this file free of a business or agency name.
+title: ""
+description: ""
+url: ""
+baseurl: ""
+lang: en
+markdown: kramdown
+permalink: pretty
+safe: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - scripts
+  - test
+  - design
+  - README.md
+  - AGENTS.md
+  - package.json
+  - package-lock.json
+  - .github
+  - .ruby-version
+  - .pages.yml
+  - images/.gitkeep
+  - self-edit
+  - docs

@@ -1,0 +1,15 @@
+{%- if biz.faqs.size > 0 -%}
+<section class="band" id="questions" aria-labelledby="questions-title">
+  <div class="wrap narrow">
+    <h2 id="questions-title">Questions</h2>
+    <div class="faqs">
+      {%- for item in biz.faqs -%}
+        <details class="faq">
+          <summary>{{ item.question | escape }}</summary>
+          <p>{{ item.answer | escape }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}

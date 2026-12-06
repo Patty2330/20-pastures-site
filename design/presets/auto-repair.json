@@ -1,0 +1,190 @@
+{
+  "name": "Bay Door",
+  "slug": "auto-repair",
+  "niche": "auto-repair",
+  "lead_categories": [
+    "Auto repair",
+    "Auto repair / tires"
+  ],
+  "vibe": "Straightforward and trustworthy. Navy, steel, and a single strong button. Explain what happens after you drop the car off. No cartoon mascots unless the shop already has one.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1B2A4A",
+      "use": "Headings, header, primary buttons."
+    },
+    {
+      "role": "secondary",
+      "hex": "#4A5560",
+      "use": "Steel labels and section bands."
+    },
+    {
+      "role": "accent",
+      "hex": "#8A3412",
+      "use": "A restrained rust accent for alerts or highlights. Not body text."
+    },
+    {
+      "role": "background",
+      "hex": "#F4F5F7",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#121826",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#1B2A4A",
+      "use": "Call / Request an estimate. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#121721",
+      "text": "#F4F5F7",
+      "primary": "#8AA2D4",
+      "cta": "#3F62AD",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Chivo",
+      "weights": [
+        600,
+        700,
+        800
+      ],
+      "fallback": "Chivo, Arial, sans-serif"
+    },
+    "body": {
+      "family": "Source Sans 3",
+      "weights": [
+        400,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Chivo",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Chivo",
+      "https://fonts.google.com/specimen/Source+Sans+3"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Get an estimate)",
+      "hero",
+      "services (brakes, engines, diagnostics, tires, inspections)",
+      "how a visit works (drop-off, approval, pickup)",
+      "warranty or guarantee if real",
+      "reviews",
+      "the shop / the techs",
+      "service area / towing notes if any",
+      "FAQ (wait times, aftermarket parts, payment)",
+      "final CTA",
+      "footer with hours and address"
+    ]
+  },
+  "hero": {
+    "style": "The real shop bay or a tech at a car the shop actually works on. Headline, estimate/call button, hours, and a trust line.",
+    "content": "What they repair, Clarksville, and the next step. If they specialize (domestic, European, fleet, tires), say it here.",
+    "overlay": "Navy panel. Don't put small type over a dark engine-bay photo."
+  },
+  "photo_style": "The actual bay, sign, techs, and finished work. Avoid stock 'mechanic with clipboard' photos that appear on every franchise template.",
+  "mobile_patterns": [
+    "Sticky bar: Call + Request an estimate.",
+    "Hours and address at the top; tap-to-call and tap-to-maps.",
+    "Short form: name, phone, year/make/model, what's going on.",
+    "Be honest about waiting vs drop-off."
+  ],
+  "sample_copy": [
+    {
+      "headline": "Honest work on the car you drive every day.",
+      "subhead": "Auto repair in Clarksville, TN — brakes, engines, diagnostics, and a shop that will call you before they do extra work.",
+      "cta": "Call the shop"
+    },
+    {
+      "headline": "Tell us what's going on. We'll tell you what we'd check first.",
+      "subhead": "A Clarksville mechanic shop with clear estimates and no surprise add-ons.",
+      "cta": "Request an estimate"
+    },
+    {
+      "headline": "Need tires or a repair before the week gets away from you?",
+      "subhead": "Serving Clarksville and Fort Campbell drivers. Call us and we'll get you on the schedule.",
+      "cta": "See hours and services"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "G&S Auto Care",
+      "url": "https://gsautocare.ca/",
+      "note": "Independent shop site with services, hours, and a quote path.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "NEVCO Automotive",
+      "url": "https://nevcoauto.com/",
+      "note": "Locally owned full-service repair and fleet maintenance site.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "DMW Motor Cars",
+      "url": "https://dmwmotorcars.com/",
+      "note": "Independent European auto repair shop with a clear specialty.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Rennstahl",
+      "url": "https://rennstahl.com/",
+      "note": "Nashville-area European auto care site — useful regional reference.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#121826",
+        "bg": "#F4F5F7",
+        "ratio": 16.25,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#1B2A4A",
+        "ratio": 14.22,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1B2A4A",
+        "bg": "#F4F5F7",
+        "ratio": 13.04,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}

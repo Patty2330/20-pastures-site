@@ -1,0 +1,12 @@
+{%- if biz.service_area.size > 0 -%}
+<section class="band" id="area" aria-labelledby="area-title">
+  <div class="wrap">
+    <h2 id="area-title">{{ include.heading | default: "Service area" }}</h2>
+    <ul class="place-list">
+      {%- for place in biz.service_area -%}
+        <li>{{ place | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}

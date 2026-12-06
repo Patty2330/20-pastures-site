@@ -1,0 +1,13 @@
+{
+  "name": "client-site-template",
+  "private": true,
+  "description": "Jekyll starter for a local-business site with niche style presets.",
+  "scripts": {
+    "test": "node --test",
+    "new-site": "node scripts/new-site.js",
+    "self-edit": "node scripts/self-edit.js",
+    "build": "bundle exec jekyll build",
+    "check": "node --test && bundle exec jekyll build && node scripts/check-build.js",
+    "start": "bundle exec jekyll serve --host 0.0.0.0 --port 4000"
+  }
+}

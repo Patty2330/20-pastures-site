@@ -1,0 +1,17 @@
+# Login worker for the optional self-edit page. See docs/SELF-EDIT-HANDOFF.md.
+# No secrets in this file. Set the GitHub OAuth App's client id and client secret
+# with `npx wrangler secret put` (names: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET).
+name = "site-editor-login"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# Request logs would record the one-time code and state in /callback addresses.
+[observability]
+enabled = false
+
+[vars]
+# The site's origin: scheme and host only, lowercase, no path, no trailing slash, never "*".
+# The worker refuses every sign-in until this placeholder is replaced.
+ALLOWED_ORIGIN = "https://CHANGE-ME.example"
+# public_repo for a public site repo, repo for a private one.
+GITHUB_SCOPE = "public_repo"

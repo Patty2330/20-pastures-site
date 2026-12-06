@@ -1,0 +1,21 @@
+{%- comment -%}
+  Light / dark mode, before any CSS paints. Needs resolve.html.
+  The saved choice is localStorage "theme" ("light" or "dark"); with no saved
+  choice the page follows prefers-color-scheme. assets/js/theme.js runs the
+  header button. Keep the key and the logic in step with that file.
+{%- endcomment -%}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="{{ light_bg }}" media="(prefers-color-scheme: light)" data-light="{{ light_bg }}" data-dark="{{ dark_bg }}">
+  <meta name="theme-color" content="{{ dark_bg }}" media="(prefers-color-scheme: dark)" data-light="{{ light_bg }}" data-dark="{{ dark_bg }}">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].setAttribute("content", m[i].getAttribute("data-" + t));
+    })();
+  </script>

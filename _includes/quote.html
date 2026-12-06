@@ -1,0 +1,65 @@
+<section class="band" id="quote" aria-labelledby="quote-title">
+  <div class="wrap narrow">
+    <h2 id="quote-title">{{ quote_label | escape }}</h2>
+    {%- assign form_key = biz.quote_form.access_key -%}
+    {%- if form_key.size > 0 -%}
+      {%- if biz.quote_form.intro.size > 0 -%}
+        <p id="quote-intro">{{ biz.quote_form.intro | escape }}</p>
+      {%- endif -%}
+      <form
+        class="quote-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        {% if biz.quote_form.intro.size > 0 %}aria-describedby="quote-intro"{% endif %}
+      >
+        <input type="hidden" name="access_key" value="{{ form_key | escape }}">
+        <input type="hidden" name="subject" value="{{ biz.quote_form.subject | default: quote_label | escape }}">
+        <input type="hidden" name="from_name" value="{{ biz_name | escape }}">
+        {%- if site.url.size > 0 -%}
+          <input type="hidden" name="redirect" value="{{ "/thanks/" | absolute_url }}">
+        {%- endif -%}
+        <div class="honeypot" aria-hidden="true">
+          <label for="botcheck">Leave this unchecked</label>
+          <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="quote-name">Name <span class="req">(required)</span></label>
+          <input id="quote-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="quote-phone">Phone <span class="req">(required)</span></label>
+          <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40">
+        </div>
+        <div class="field">
+          <label for="quote-email">Email</label>
+          <input id="quote-email" name="email" type="email" autocomplete="email" maxlength="160">
+        </div>
+        <div class="field">
+          <label for="quote-city">City or town</label>
+          <input id="quote-city" name="city" type="text" autocomplete="address-level2" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="quote-message">How can we help <span class="req">(required)</span></label>
+          <textarea id="quote-message" name="message" required maxlength="4000"></textarea>
+        </div>
+        <button class="btn btn--primary" type="submit">{{ quote_label | escape }}</button>
+      </form>
+    {%- else -%}
+      {%- if call_href.size > 0 and biz.email.size > 0 -%}
+        <p>Call or email {{ biz_name | escape }} and tell us what you need.</p>
+      {%- elsif call_href.size > 0 -%}
+        <p>Call {{ biz_name | escape }} and tell us what you need.</p>
+      {%- elsif biz.email.size > 0 -%}
+        <p>Email {{ biz_name | escape }} and tell us what you need.</p>
+      {%- else -%}
+        <p>Contact details are coming soon.</p>
+      {%- endif -%}
+      {%- if call_href.size > 0 -%}
+        <p><a class="btn btn--primary" href="{{ call_href }}">Call {{ biz.phone | escape }}</a></p>
+      {%- endif -%}
+      {%- if biz.email.size > 0 -%}
+        <p><a href="mailto:{{ biz.email | escape }}">{{ biz.email | escape }}</a></p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>

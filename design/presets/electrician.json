@@ -1,0 +1,175 @@
+{
+  "name": "Panel & Line",
+  "slug": "electrician",
+  "niche": "electrician",
+  "lead_categories": [
+    "Electrician"
+  ],
+  "vibe": "Safe, licensed, and calm. Navy and off-white, with gold used only as a small signal (not a yellow button with white text). Qualifications and emergency vs scheduled work should be obvious.",
+  "palette": [
+    {
+      "role": "primary",
+      "hex": "#1A2744",
+      "use": "Headings, header, primary buttons."
+    },
+    {
+      "role": "secondary",
+      "hex": "#4B5563",
+      "use": "Steel labels and supporting bands."
+    },
+    {
+      "role": "accent",
+      "hex": "#8A6A1F",
+      "use": "Gold/amber signal for licensed, 24-hour, or highlight marks. Not small body text, and not a yellow fill behind white type."
+    },
+    {
+      "role": "background",
+      "hex": "#F6F7F9",
+      "use": "Page background."
+    },
+    {
+      "role": "text",
+      "hex": "#121824",
+      "use": "Body copy."
+    },
+    {
+      "role": "cta",
+      "hex": "#1A2744",
+      "use": "Call / Request a visit. CTA text is #FFFFFF."
+    }
+  ],
+  "cta_text": "#FFFFFF",
+  "color_modes": {
+    "dark": {
+      "background": "#121721",
+      "text": "#F6F7F9",
+      "primary": "#8DA3D3",
+      "cta": "#4162AA",
+      "cta_text": "#FFFFFF"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Barlow Condensed",
+      "weights": [
+        600,
+        700
+      ],
+      "fallback": "'Barlow Condensed', 'Arial Narrow', sans-serif"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "fallback": "system-ui, sans-serif"
+    },
+    "google_fonts_css": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap",
+    "google_fonts_url": "https://fonts.google.com/specimen/Barlow+Condensed",
+    "google_fonts_specimens": [
+      "https://fonts.google.com/specimen/Barlow+Condensed",
+      "https://fonts.google.com/specimen/Inter"
+    ],
+    "license": "Free Google Fonts only. Load only the listed weights."
+  },
+  "layout": {
+    "homepage_sections": [
+      "header (logo, phone, Request a visit)",
+      "hero",
+      "services (panels, repairs, lighting, EV chargers, new work)",
+      "emergency vs scheduled, with honest hours",
+      "licenses and qualifications",
+      "reviews",
+      "service area",
+      "about the electrician by name",
+      "FAQ",
+      "final CTA",
+      "footer"
+    ]
+  },
+  "hero": {
+    "style": "The licensed electrician or the van, plus a headline, call button, and license line on the first screen.",
+    "content": "What they wire and repair, Clarksville, and Call or Request a visit. If they do panels, generators, or EV chargers, say so here.",
+    "overlay": "Navy panel. Do not put white type on bright yellow."
+  },
+  "photo_style": "Real van, real panel work, real people. Avoid stock 'spark at the fingertips' clichés. Show licenses as text, not only as a badge image.",
+  "mobile_patterns": [
+    "Sticky bar: Call + Request a visit.",
+    "License number in text in the header or hero.",
+    "Short form: name, phone, town, the problem or the project.",
+    "Don't advertise 24/7 unless it's true."
+  ],
+  "sample_copy": [
+    {
+      "headline": "Licensed electrical work, done carefully.",
+      "subhead": "Repairs, panels, and new wiring for Clarksville homes and small businesses. We'll explain the job before we start.",
+      "cta": "Call the electrician"
+    },
+    {
+      "headline": "The breaker keeps tripping. Let's find out why.",
+      "subhead": "Friendly, licensed electricians in Clarksville, TN. Same-day visits when we can get there.",
+      "cta": "Request a visit"
+    },
+    {
+      "headline": "From a bad outlet to a new panel.",
+      "subhead": "Serving Clarksville and Montgomery County. Licensed, insured, and straight about the cost.",
+      "cta": "Get an electrical quote"
+    }
+  ],
+  "reference_sites": [
+    {
+      "name": "Willxon Electric",
+      "url": "https://www.willxon.com/",
+      "note": "Cited by Jobber for putting qualifications on the About path; industrial, commercial, and residential work.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    },
+    {
+      "name": "Electrical Works LLC",
+      "url": "https://electrical-works.net/",
+      "note": "Tennessee-area electrician (Wilson, Sumner, and Davidson Counties) with services, emergency work, and reviews on the homepage.",
+      "checked": "2026-11-25",
+      "http_status": 200
+    }
+  ],
+  "contrast": {
+    "standard": "WCAG 2.2 Level AA (1.4.3 Contrast Minimum)",
+    "checked": "2026-11-25",
+    "timezone": "America/Chicago",
+    "notes": "Ratios computed from sRGB relative luminance. If Web Dev changes a hex, re-check these pairs before launch. Accent colors are not approved as small body text unless noted in the palette.",
+    "pairs": [
+      {
+        "fg": "#121824",
+        "bg": "#F6F7F9",
+        "ratio": 16.58,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Body text on page background (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#1A2744",
+        "ratio": 14.81,
+        "min": 4.5,
+        "pass": true,
+        "usage": "CTA label on CTA button (WCAG 2.2 AA normal text)"
+      },
+      {
+        "fg": "#1A2744",
+        "bg": "#F6F7F9",
+        "ratio": 13.82,
+        "min": 4.5,
+        "pass": true,
+        "usage": "Primary color used as a heading on the page background"
+      }
+    ]
+  },
+  "meta": {
+    "library": "Two Forks Studio style library",
+    "market": "Clarksville, TN",
+    "version": "1.0",
+    "generated": "2026-11-25"
+  }
+}
