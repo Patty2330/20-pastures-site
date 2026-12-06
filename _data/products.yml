@@ -11,7 +11,7 @@ products:
   - name: "Beef"
     summary: "Ask which cuts are available."
     image: "/images/cattle.jpg"
-    image_alt: "Red and white cattle grazing in tall grass at sunset, with the words This is my Rolex. written across the photo."
+    image_alt: "Red and white cattle grazing on open grassland at sunset."
     status: "ask"
     price: ""
   - name: "Chicken"
