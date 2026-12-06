@@ -1,0 +1,3 @@
+{%- if farm.facebook_url.size > 0 -%}
+<a class="btn {{ include.class | default: 'btn--quiet' }}" href="{{ farm.facebook_url | escape }}" target="_blank" rel="noopener">{% include icon.html name="facebook" px=20 %}{{ include.label | default: "Follow us on Facebook" | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+{%- endif -%}

@@ -1,8 +1,10 @@
-# Identity lives in _data/site.yml. Keep this file free of a business or agency name.
-title: ""
-description: ""
-url: ""
-baseurl: ""
+# Page content lives in _data/. title and description here are the site
+# defaults for this client. url + baseurl are the GitHub Pages project URL;
+# every internal link goes through relative_url so the baseurl is applied.
+title: "20 Pastures"
+description: "Meat and eggs from a Minnesota farm. Text or call to order."
+url: "https://patty2330.github.io"
+baseurl: "/20-pastures-site"
 lang: en
 markdown: kramdown
 permalink: pretty

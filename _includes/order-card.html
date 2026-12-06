@@ -1,0 +1,16 @@
+{%- comment -%}
+  The main way to order: a big text / call card. include.heading_level sets
+  the heading (default h2).
+{%- endcomment -%}
+{%- assign h = include.heading_level | default: 2 -%}
+{%- if call_href.size > 0 -%}
+<section class="order-card" aria-labelledby="order-card-title">
+  <h{{ h }} class="order-card__title" id="order-card-title">{{ farm.order_line | default: "Text or call to order." | escape }}</h{{ h }}>
+  <p class="order-card__number"><a href="{{ call_href }}"><span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a></p>
+  <p class="order-card__note">{{ include.note | default: "Ask what is available and for current prices." | escape }}</p>
+  <div class="btn-row">
+    <a class="btn btn--primary" href="{{ sms_href }}">{% include icon.html name="message" px=20 %}Text to order</a>
+    <a class="btn btn--quiet" href="{{ call_href }}">{% include icon.html name="phone" px=20 %}Call to order</a>
+  </div>
+</section>
+{%- endif -%}

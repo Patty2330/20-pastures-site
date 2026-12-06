@@ -1,0 +1,18 @@
+{%- comment -%}
+  The six tab pages from _data/tabs.yml. A floating pill fixed to the bottom
+  on phones, a sticky pill in the header on wider screens (see site.css).
+  The current page gets aria-current="page".
+{%- endcomment -%}
+<nav class="tabs" aria-label="Main">
+  <ul>
+    {%- for tab in site.data.tabs -%}
+      <li>
+        <a href="{{ tab.url | relative_url }}" aria-label="{{ tab.title | escape }}"{% if page.url == tab.url %} aria-current="page"{% endif %}>
+          <span class="tab__icon">{% include icon.html name=tab.icon %}</span>
+          <span class="tab__full">{{ tab.title | escape }}</span>
+          <span class="tab__short">{{ tab.short | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

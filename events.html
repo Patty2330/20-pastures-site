@@ -1,0 +1,47 @@
+---
+layout: default
+title: Events
+description: "Events at the farm are coming soon. Follow us on Facebook for news."
+permalink: /events/
+---
+{%- include resolve.html -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign all_events = site.data.events.events -%}
+{%- if all_events.size > 0 -%}{%- assign all_events = all_events | sort: "date" -%}{%- endif -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- for ev in all_events -%}
+  {%- assign ev_day = ev.date | date: "%Y-%m-%d" -%}
+  {%- if ev_day >= today -%}{%- assign upcoming = upcoming | push: ev -%}{%- endif -%}
+{%- endfor -%}
+<div class="wrap page-head">
+  <h1>Events</h1>
+</div>
+
+<div class="wrap">
+  {%- if upcoming.size > 0 -%}
+    <section class="band" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Coming up</h2>
+      <ul class="events">
+        {%- for ev in upcoming -%}
+          <li class="event">
+            <p class="event__date"><span>{{ ev.date | date: "%b" }}</span><b>{{ ev.date | date: "%-d" }}</b></p>
+            <div class="event__text">
+              <h3>{{ ev.title | escape }}</h3>
+              <p class="event__meta">{{ ev.date | date: "%A, %B %-d, %Y" }}{% if ev.time.size > 0 %} · {{ ev.time | escape }}{% endif %}{% if ev.place.size > 0 %} · {{ ev.place | escape }}{% endif %}</p>
+              {%- if ev.description.size > 0 -%}<p>{{ ev.description | escape }}</p>{%- endif -%}
+              {%- if ev.link.size > 0 -%}<p><a href="{{ ev.link | escape }}" target="_blank" rel="noopener">Details<span class="visually-hidden"> for {{ ev.title | escape }} (opens in a new tab)</span></a></p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    <p>{% include facebook-button.html %}</p>
+  {%- else -%}
+    <section class="soon on-soft" aria-labelledby="soon-title">
+      <span class="soon__icon">{% include icon.html name="calendar" px=40 %}</span>
+      <h2 id="soon-title">Events coming soon.</h2>
+      <p>Follow us on Facebook for farm news and the first dates.</p>
+      <p>{% include facebook-button.html class="btn--primary" %}</p>
+    </section>
+  {%- endif -%}
+</div>

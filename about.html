@@ -1,0 +1,41 @@
+---
+layout: default
+title: About the Farm
+description: "About the farm: meat and eggs from Minnesota."
+permalink: /about/
+---
+{%- include resolve.html -%}
+<div class="wrap page-head">
+  <h1>About the Farm</h1>
+</div>
+
+<section class="wrap about" aria-label="{{ biz_name | escape }}">
+  {%- if farm.logo.size > 0 -%}
+    <div class="about__logo logo-card">
+      <img src="{{ farm.logo | relative_url }}" alt="{{ farm.logo_alt | escape }}" width="720" height="720" decoding="async">
+    </div>
+  {%- endif -%}
+  <div class="about__text card">
+    {%- if farm.motto.size > 0 -%}<p class="eyebrow">{{ farm.motto | escape }}</p>{%- endif -%}
+    {%- if biz.about.size > 0 -%}
+      <p class="about__lede">{{ biz.about | escape }}</p>
+    {%- endif -%}
+    <div class="btn-row">
+      {%- include facebook-button.html class="btn--primary" -%}
+      <a class="btn btn--quiet" href="{{ '/shop/' | relative_url }}">See the shop</a>
+    </div>
+  </div>
+</section>
+
+{%- if biz.photos.size > 0 -%}
+<section class="wrap band" aria-labelledby="photos-title">
+  <h2 id="photos-title">From the farm</h2>
+  <ul class="gallery">
+    {%- for photo in biz.photos -%}
+      {%- if photo.src -%}
+        <li><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | default: biz_name | escape }}" width="600" height="600" loading="lazy" decoding="async"></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+{%- endif -%}

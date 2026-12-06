@@ -1,56 +1,43 @@
 # Site content. Edit this file or use Pages CMS.
-# quote_form.access_key stays empty until a Web3Forms key is added.
+# Facts only: the owner has not reviewed this preview yet. Do not add hours,
+# prices, claims, an email address, or a street address until the owner gives them.
+# quote_form.access_key stays empty until Jalen OKs a Web3Forms key.
 # footer_credit stays empty unless you want a line under the copyright.
-name: "Your Business Name"
-niche: "contractor"
-phone: "(555) 555-0100"
+name: "20 Pastures"
+niche: "farm"
+phone: "612-405-0476"
 email: ""
 address:
   street: ""
   city: ""
-  region: ""
+  region: "Minnesota"
   postal_code: ""
-service_area:
-  - "Your city"
-hours:
-  - days: "Monday–Friday"
-    time: "8:00 am – 5:00 pm"
-  - days: "Saturday"
-    time: "By appointment"
-  - days: "Sunday"
-    time: "Closed"
+service_area: []
+hours: []
 hero:
-  headline: "The job, explained before it starts."
-  subhead: "Repairs and remodeling for homes nearby. Call or ask for a quote and we will walk the work with you."
+  headline: "Meat & eggs from a Minnesota farm."
+  subhead: "Pork, beef, chicken, and eggs. Text or call to order, and ask for current prices."
   note: ""
-  cta: "Request a quote"
-  image: ""
-  image_alt: ""
-services:
-  - name: "Repairs"
-    summary: "The punch list of things that need a skilled fix."
-    image: ""
-    price: ""
-  - name: "Kitchens"
-    summary: "Updates when a kitchen is part of the work."
-    image: ""
-    price: ""
-  - name: "Baths"
-    summary: "Bath updates and repairs."
-    image: ""
-    price: ""
-  - name: "Decks and exterior"
-    summary: "Outdoor work when that is what you build."
-    image: ""
-    price: ""
-photos: []
-about: "Your Business Name is an independent local business. Add a short note about the owner, the crew, and the kind of work you take."
+  cta: "See the shop"
+  image: "/images/rooster.jpg"
+  image_alt: "A white and brown rooster with a red comb walking across green grass in front of a red barn."
+services: []
+photos:
+  - src: "/images/rooster.jpg"
+    alt: "A white and brown rooster with a red comb walking across green grass in front of a red barn."
+  - src: "/images/eggs.jpg"
+    alt: "Cartons of white and brown eggs and a basket of brown eggs on a patio table, beside a tote bag printed with The 20 Pastures Breakfast Experience."
+  - src: "/images/piglets.jpg"
+    alt: "A litter of striped piglets asleep in a row on dry leaves and dirt."
+  - src: "/images/cattle.jpg"
+    alt: "Red and white cattle grazing in tall grass at sunset, with the words This is my Rolex. written across the photo."
+about: "20 Pastures is a Minnesota farm with meat and eggs: pork, beef, chicken, and eggs. Know Thy Farmer. Text or call 612-405-0476 to order or to ask a question."
 faqs: []
 announcement: ""
 quote_form:
   access_key: ""
   subject: "New message from the website"
-  button_label: "Get a quote"
-  intro: "Tell us what you need and the best number to reach you."
+  button_label: "Send message"
+  intro: "Leave your name, your number, and what you would like to ask."
 footer_credit: ""
 lang: "en"

@@ -1,14 +1,35 @@
 ---
 layout: default
 title: Contact
+description: "Text or call the farm to order or to ask a question."
 permalink: /contact/
 ---
 {%- include resolve.html -%}
-<section class="band">
-  <div class="wrap narrow prose">
-    <h1>Contact {{ biz_name | escape }}</h1>
-    <p>Call, email, or send a note. The hours and address are below.</p>
+<div class="wrap page-head">
+  <h1>Contact</h1>
+  <p class="lede">The best way to reach us is a text or a call.</p>
+</div>
+
+<div class="wrap contact">
+  {%- include order-card.html -%}
+  <div class="contact__side">
+    <section class="card" aria-labelledby="online-title">
+      <h2 id="online-title">Find us</h2>
+      {%- if region.size > 0 -%}<p>{% include icon.html name="pin" %} A farm in {{ region | escape }}.</p>{%- endif -%}
+      <p>News and photos from the farm are on Facebook.</p>
+      <p>{% include facebook-button.html %}</p>
+    </section>
+    {%- if biz.hours.size > 0 -%}
+      <section class="card" aria-labelledby="hours-title">
+        <h2 id="hours-title">Hours</h2>
+        <dl class="hours">
+          {%- for row in biz.hours -%}<div><dt>{{ row.days | escape }}</dt><dd>{{ row.time | escape }}</dd></div>{%- endfor -%}
+        </dl>
+      </section>
+    {%- endif -%}
   </div>
-</section>
-{%- include hours.html -%}
-{%- include quote.html -%}
+</div>
+
+<div class="wrap band">
+  {%- include contact-form.html -%}
+</div>

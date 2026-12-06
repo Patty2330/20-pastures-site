@@ -1,0 +1,65 @@
+---
+layout: default
+title: Pickup & Delivery
+description: "Text or call to order, then ask about pickup or delivery."
+permalink: /pickup-delivery/
+---
+{%- include resolve.html -%}
+<div class="wrap page-head">
+  <h1>Pickup &amp; Delivery</h1>
+  <p class="lede">Text or call us to ask about pickup or delivery. The details are set when you order.</p>
+</div>
+
+<div class="wrap">
+  {%- include order-card.html note="Text or call to ask about pickup or delivery." -%}
+</div>
+
+<section class="wrap band" aria-labelledby="steps-title">
+  <h2 id="steps-title">How ordering works</h2>
+  <ol class="steps">
+    <li class="card"><b>Text or call {{ biz.phone | escape }}.</b> Say what you would like: {% for p in products %}{{ p.name | downcase | escape }}{% unless forloop.last %}{% if forloop.rindex == 2 %}, or {% else %}, {% endif %}{% endunless %}{% endfor %}.</li>
+    <li class="card"><b>Ask what is available.</b> Ask for current prices too.</li>
+    <li class="card"><b>Ask about pickup or delivery.</b> The details are set when you order.</li>
+  </ol>
+</section>
+
+<section class="wrap band details" aria-labelledby="where-title">
+  <h2 id="where-title">Where and when</h2>
+  <div class="details__grid">
+    <div class="card">
+      <h3>{% include icon.html name="pin" %} Where</h3>
+      <p>{% if region.size > 0 %}We are a farm in {{ region | escape }}. {% endif %}Ask for pickup details when you order.</p>
+    </div>
+    <div class="card">
+      <h3>{% include icon.html name="clock" %} When</h3>
+      {%- if biz.hours.size > 0 -%}
+        <dl class="hours">
+          {%- for row in biz.hours -%}
+            <div><dt>{{ row.days | escape }}</dt><dd>{{ row.time | escape }}</dd></div>
+          {%- endfor -%}
+        </dl>
+      {%- else -%}
+        <p>Text or call to ask about pickup times.</p>
+      {%- endif -%}
+    </div>
+    {%- if biz.service_area.size > 0 -%}
+      <div class="card">
+        <h3>{% include icon.html name="truck" %} Delivery areas</h3>
+        <ul class="plain-list">
+          {%- for place in biz.service_area -%}<li>{{ place | escape }}</li>{%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if biz.faqs.size > 0 -%}
+<section class="wrap band" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faqs">
+    {%- for item in biz.faqs -%}
+      <details class="faq card"><summary>{{ item.question | escape }}</summary><p>{{ item.answer | escape }}</p></details>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}

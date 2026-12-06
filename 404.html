@@ -4,10 +4,8 @@ title: Page not found
 permalink: /404.html
 ---
 {%- include resolve.html -%}
-<section class="band">
-  <div class="wrap narrow prose">
-    <h1>Page not found</h1>
-    <p>That page is not on this site.</p>
-    <p><a href="{{ '/' | relative_url }}">Back to the homepage</a></p>
-  </div>
-</section>
+<div class="wrap page-head narrow">
+  <h1>Page not found</h1>
+  <p class="lede">That page is not on this site.</p>
+  <p class="btn-row"><a class="btn btn--primary" href="{{ '/' | relative_url }}">Back to Home</a><a class="btn btn--quiet" href="{{ '/shop/' | relative_url }}">See the shop</a></p>
+</div>
