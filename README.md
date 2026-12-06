@@ -1,5 +1,7 @@
 # Client site template
 
+> **This copy is the 20 Pastures preview site** (design 4a, `farm` preset). It is noindex, the forms are off, and it uses facts only. See the "20 Pastures" section in [`AGENTS.md`](AGENTS.md). The pages are Home, Shop (with the order list at `/shop/#order`), Events, About the Farm, Pickup & Delivery, and Contact, all under the baseurl `/20-pastures-site`. Locally, run `bundle exec jekyll serve` and open `http://localhost:4000/20-pastures-site/`. The template notes below about the sticky Call / quote bar and the second-niche check do not apply to this site.
+
 A mobile-first [Jekyll](https://jekyllrb.com/) site for one local business. Pick a niche preset and you get colors, fonts, a homepage order, and a hero style. Edit the words, hours, and photos in [`_data/site.yml`](_data/site.yml) or in [Pages CMS](https://pagescms.org/).
 
 The design library lives in [`design/`](design/PRESETS-README.md). The site does not ship with a studio name in the footer. `footer_credit` is empty until you set one.
