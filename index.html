@@ -3,34 +3,82 @@ layout: default
 title: Home
 ---
 {%- include resolve.html -%}
-{%- include hero.html -%}
-{%- if layout_variant == "hospitality" -%}
-  {%- include hours.html -%}
-  {%- include services.html heading="What's on offer" -%}
-  {%- include area.html heading="Where we are" -%}
-  {%- include gallery.html -%}
-  {%- include about.html -%}
-  {%- include faqs.html -%}
-{%- elsif layout_variant == "community" -%}
-  {%- include services.html heading="Programs" -%}
-  {%- include about.html -%}
-  {%- include hours.html heading="Visit" -%}
-  {%- include area.html heading="Location" -%}
-  {%- include gallery.html -%}
-  {%- include faqs.html -%}
-{%- elsif layout_variant == "studio" -%}
-  {%- include services.html -%}
-  {%- include gallery.html -%}
-  {%- include about.html -%}
-  {%- include hours.html -%}
-  {%- include area.html -%}
-  {%- include faqs.html -%}
-{%- else -%}
-  {%- include services.html -%}
-  {%- include area.html -%}
-  {%- include about.html -%}
-  {%- include gallery.html -%}
-  {%- include hours.html -%}
-  {%- include faqs.html -%}
+{%- assign headline = biz.hero.headline | default: biz_name -%}
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__block on-cta">
+    <p class="eyebrow">{{ biz_name | escape }}{% if region.size > 0 %} · {{ region | escape }}{% endif %}</p>
+    <h1 id="hero-title">{{ headline | escape }}</h1>
+    {%- if biz.hero.subhead.size > 0 -%}
+      <p class="lede">{{ biz.hero.subhead | escape }}</p>
+    {%- endif -%}
+    {%- if biz.announcement.size > 0 -%}
+      <p class="announcement">{{ biz.announcement | escape }}</p>
+    {%- endif -%}
+    <div class="btn-row">
+      {%- if call_href.size > 0 -%}
+        <a class="btn btn--light" href="{{ sms_href }}">{% include icon.html name="message" px=20 %}Text to order</a>
+        <a class="btn btn--light" href="{{ call_href }}">{% include icon.html name="phone" px=20 %}Call {{ biz.phone | escape }}</a>
+      {%- endif -%}
+      <a class="btn btn--light" href="{{ '/shop/' | relative_url }}">{{ biz.hero.cta | default: "See the shop" | escape }}</a>
+    </div>
+  </div>
+  {%- if biz.hero.image.size > 0 -%}
+    <figure class="hero__photo">
+      <img src="{{ biz.hero.image | relative_url }}" alt="{{ biz.hero.image_alt | default: biz_name | escape }}" width="640" height="960" fetchpriority="high" decoding="async">
+      {%- if farm.motto.size > 0 -%}
+        <span class="sticker" aria-hidden="true">{{ farm.motto | escape }}</span>
+      {%- endif -%}
+    </figure>
+  {%- endif -%}
+</section>
+
+<section class="wrap tiles" aria-label="Quick links">
+  <a class="tile tile--mint" href="{{ '/contact/' | relative_url }}">
+    <span class="tile__icon">{% include icon.html name="phone" px=24 %}</span>
+    <span><small>How to order</small><b>Text or call {{ biz.phone | escape }}</b></span>
+  </a>
+  <a class="tile tile--soft" href="{{ '/events/' | relative_url }}">
+    <span class="tile__icon">{% include icon.html name="calendar" px=24 %}</span>
+    {%- assign next_event = nil -%}
+    {%- assign today = site.time | date: "%Y-%m-%d" -%}
+    {%- assign sorted_events = site.data.events.events -%}
+    {%- if sorted_events.size > 0 -%}{%- assign sorted_events = sorted_events | sort: "date" -%}{%- endif -%}
+    {%- for ev in sorted_events -%}
+      {%- assign ev_day = ev.date | date: "%Y-%m-%d" -%}
+      {%- if ev_day >= today -%}{%- assign next_event = ev -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if next_event -%}
+      <span><small>Next event</small><b>{{ next_event.date | date: "%b %-d" }}, {{ next_event.title | escape }}</b></span>
+    {%- else -%}
+      <span><small>Events</small><b>Coming soon. Follow us on Facebook.</b></span>
+    {%- endif -%}
+  </a>
+  <a class="tile tile--card" href="{{ '/pickup-delivery/' | relative_url }}">
+    <span class="tile__icon">{% include icon.html name="truck" px=24 %}</span>
+    <span><small>Pickup &amp; delivery</small><b>Text or call us to ask</b></span>
+  </a>
+</section>
+
+{%- if products.size > 0 -%}
+<section class="wrap band" aria-labelledby="products-title">
+  <div class="band__head">
+    <h2 id="products-title">{{ farm.tagline | default: "Products" | escape }}</h2>
+    <a class="btn btn--quiet btn--small" href="{{ '/shop/' | relative_url }}">Go to the shop{% include icon.html name="arrow" px=18 %}</a>
+  </div>
+  <ul class="mini-products">
+    {%- for p in products -%}
+      <li>
+        <a class="mini-product" href="{{ '/shop/' | relative_url }}#product-{{ p.name | slugify }}">
+          {%- if p.image.size > 0 -%}
+            <img src="{{ p.image | relative_url }}" alt="" width="144" height="144" loading="lazy" decoding="async">
+          {%- else -%}
+            <img class="is-logo" src="{{ farm.logo | relative_url }}" alt="" width="144" height="144" loading="lazy" decoding="async">
+          {%- endif -%}
+          {%- assign mini_price = p.price | default: "" | append: "" | strip -%}
+          <span class="mini-product__text"><b>{{ p.name | escape }}</b><small>{% if mini_price != "" %}{{ mini_price | escape }}{% else %}Ask for current prices{% endif %}</small></span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
 {%- endif -%}
-{%- include quote.html -%}

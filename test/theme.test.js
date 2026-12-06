@@ -187,13 +187,27 @@ describe("theme templates", () => {
     assert.match(layout, /<script src="\{\{ '\/assets\/js\/theme\.js' \| relative_url \}\}" defer><\/script>/);
   });
 
-  it("styles the button as a 48px target with no motion and no unchecked colors", () => {
-    const rule = css.match(/\.theme-toggle\s*\{([^}]*)\}/)[1];
+  it("styles the button as a 48px target, motion only when allowed, no unchecked colors", () => {
+    const rule = css.match(/\n\.theme-toggle\s*\{([^}]*)\}/)[1];
     assert.match(rule, /width:\s*48px/);
     assert.match(rule, /height:\s*48px/);
-    assert.match(rule, /color:\s*var\(--color-primary\)/);
-    assert.match(rule, /border:\s*2px solid var\(--color-primary\)/);
-    assert.doesNotMatch(css, /transition|animation/);
+    assert.match(rule, /color:\s*var\(--color-text\)/);
+    assert.match(rule, /border:\s*3px solid var\(--ink\)/);
+    assert.match(css, /--ink:\s*var\(--color-text\)/);
+    // Design 4a allows short transitions, only inside the no-preference block.
+    const start = css.indexOf("@media (prefers-reduced-motion: no-preference)");
+    assert.ok(start > 0, "no-preference block");
+    let depth = 0;
+    let end = css.indexOf("{", start);
+    for (let i = end; i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      if (css[i] === "}" && --depth === 0) {
+        end = i;
+        break;
+      }
+    }
+    const outside = css.slice(0, start) + css.slice(end + 1);
+    assert.doesNotMatch(outside, /transition|animation/);
     assert.match(css, /html:not\(\[data-theme\]\) \.theme-toggle/);
   });
 

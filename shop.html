@@ -1,0 +1,68 @@
+---
+layout: default
+title: Shop
+description: "Pork, beef, chicken, and eggs. Text or call to order and ask for current prices."
+permalink: /shop/
+---
+{%- include resolve.html -%}
+<div class="wrap page-head">
+  <h1>Shop</h1>
+  <p class="lede">{{ farm.tagline | default: "Products" | escape }}{% if region.size > 0 %} from a {{ region | escape }} farm{% endif %}. Ask for current prices.</p>
+</div>
+
+<div class="wrap">
+  {%- include order-card.html -%}
+</div>
+
+{%- if products.size > 0 -%}
+<section class="wrap band" aria-labelledby="products-title">
+  <h2 id="products-title" class="visually-hidden">Products</h2>
+  <ul class="products">
+    {%- for p in products -%}
+      {%- include product-card.html product=p actions=true heading_level=3 -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+<section class="wrap band" id="order" aria-labelledby="order-title" tabindex="-1">
+  <div class="card order-list">
+    <h2 id="order-title">Your order list</h2>
+    <p class="order-list__fallback" data-order-fallback>Text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a> with what you would like.</p>
+    <div data-order-builder hidden>
+      <p>Tick what you would like and how many. Your list stays in this browser. <strong>Nothing is sent from this site:</strong> the Text button opens your messages app with the order filled in, and you press send.</p>
+      <form class="order-form" data-order-form data-biz-name="{{ biz_name | escape }}">
+        <fieldset>
+          <legend>Products</legend>
+          <ul class="order-rows">
+            {%- for p in products -%}
+              {%- assign pid = p.name | slugify -%}
+              <li class="order-row">
+                <input type="checkbox" id="order-{{ pid }}" data-order-item="{{ pid }}" data-name="{{ p.name | escape }}">
+                <label for="order-{{ pid }}">{{ p.name | escape }}</label>
+                <label class="order-row__qty-label" for="order-{{ pid }}-qty">How many<span class="visually-hidden"> ({{ p.name | escape }})</span></label>
+                <input class="order-row__qty" type="number" id="order-{{ pid }}-qty" data-order-qty="{{ pid }}" min="1" max="99" step="1" value="1" inputmode="numeric">
+              </li>
+            {%- endfor -%}
+          </ul>
+        </fieldset>
+        <div class="field">
+          <label for="order-note">Notes <span class="req">(cuts, sizes, pickup or delivery questions)</span></label>
+          <textarea id="order-note" data-order-note maxlength="600"></textarea>
+        </div>
+        <div class="field">
+          <label for="order-name">Your name <span class="req">(optional)</span></label>
+          <input id="order-name" type="text" data-order-name autocomplete="name" maxlength="80">
+        </div>
+      </form>
+      <h3 class="order-list__preview-title" id="order-preview-title">Your text message</h3>
+      <pre class="order-list__preview" data-order-preview></pre>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="{{ sms_href }}" data-order-send data-sms="{{ sms_href }}">{% include icon.html name="message" px=20 %}Text this order</a>
+        <a class="btn btn--quiet" href="{{ call_href }}">{% include icon.html name="phone" px=20 %}Call to order</a>
+        <button class="btn btn--quiet" type="button" data-order-clear>Clear list</button>
+      </div>
+      <p class="visually-hidden" role="status" data-order-status></p>
+    </div>
+  </div>
+</section>
+{%- endif -%}

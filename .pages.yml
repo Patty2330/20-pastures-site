@@ -1,4 +1,5 @@
-# Pages CMS. Owners edit business content in _data/site.yml.
+# Pages CMS. Owners edit business content in _data/site.yml, and the farm
+# details, products, and events in _data/farm.yml, products.yml, events.yml.
 # https://pagescms.org
 
 media:
@@ -40,6 +41,8 @@ content:
               label: Contractor (fallback)
             - name: electrician
               label: Electrician
+            - name: farm
+              label: Farm
             - name: food-truck
               label: Food truck
             - name: hvac
@@ -90,7 +93,7 @@ content:
         label: Service area
         type: string
         list: true
-        description: Towns or neighborhoods you serve. One per line.
+        description: Towns you deliver to, shown on Pickup & Delivery. Leave empty until delivery areas are confirmed.
       - name: hours
         label: Hours
         type: object
@@ -130,6 +133,7 @@ content:
             type: string
       - name: services
         label: Services
+        description: Not shown on the farm site. Edit Products instead.
         type: object
         list:
           collapsible:
@@ -210,3 +214,126 @@ content:
         label: Language
         type: string
         description: BCP 47 language tag, such as en.
+  - name: farm
+    label: Farm details
+    type: file
+    path: _data/farm.yml
+    format: yaml
+    fields:
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: motto
+        label: Motto
+        type: string
+        description: Shown on the hero sticker and the About page.
+      - name: order_line
+        label: Order line
+        type: string
+        description: Shown with the phone at the top of every page.
+      - name: facebook_url
+        label: Facebook page link
+        type: string
+      - name: preview
+        label: Preview markers
+        type: object
+        fields:
+          - name: enabled
+            label: Preview site
+            type: boolean
+            description: On hides the site from search engines, switches the message form off, and shows the preview credit. Turn off at launch.
+          - name: credit
+            label: Preview credit
+            type: string
+          - name: credit_link_label
+            label: Credit link text
+            type: string
+          - name: credit_link_url
+            label: Credit link
+            type: string
+      - name: logo
+        label: Logo
+        type: image
+      - name: logo_alt
+        label: Logo description
+        type: string
+        required: true
+  - name: products
+    label: Products
+    type: file
+    path: _data/products.yml
+    format: yaml
+    fields:
+      - name: products
+        label: Products
+        type: object
+        list:
+          collapsible:
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: summary
+            label: Short note
+            type: string
+          - name: image
+            label: Photo
+            type: image
+            description: Use only a photo that shows this product. Leave empty to show the logo.
+          - name: image_alt
+            label: Photo description
+            type: string
+            description: Required when there is a photo. Say what the photo shows.
+          - name: status
+            label: Status
+            type: select
+            options:
+              values:
+                - name: ask
+                  label: Ask us
+                - name: available
+                  label: Available
+                - name: sold_out
+                  label: Sold out
+          - name: price
+            label: Price
+            type: string
+            description: Optional. Leave empty unless the price is real; the card then says "Ask for current prices".
+  - name: events
+    label: Events
+    type: file
+    path: _data/events.yml
+    format: yaml
+    fields:
+      - name: events
+        label: Events
+        type: object
+        description: Add only real events. With no upcoming events the page says "Events coming soon".
+        list:
+          collapsible:
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: time
+            label: Time
+            type: string
+          - name: place
+            label: Place
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: link
+            label: Link (RSVP or details)
+            type: string

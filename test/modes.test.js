@@ -24,8 +24,8 @@ function hueDistance(a, b) {
 }
 
 describe("color modes", () => {
-  it("covers all 18 presets", () => {
-    assert.equal(slugs.length, 18);
+  it("covers all 19 presets", () => {
+    assert.equal(slugs.length, 19);
   });
 
   for (const slug of slugs) {
@@ -56,8 +56,19 @@ describe("color modes", () => {
     }
   });
 
+  // A locked preset (farm) stores a hand-set mode from its design spec. It is
+  // still checked for contrast above; only the derivation checks skip it.
+  const derived = slugs.filter((slug) => !loadPreset(slug).color_modes_locked);
+
+  it("locks only presets that carry a design note", () => {
+    for (const slug of slugs.filter((s) => !derived.includes(s))) {
+      assert.match(loadPreset(slug).color_modes_note || "", /spec/, slug);
+    }
+    assert.ok(derived.length >= 18);
+  });
+
   it("is up to date with the palette (run scripts/derive-modes.js --write)", () => {
-    for (const slug of slugs) {
+    for (const slug of derived) {
       const preset = loadPreset(slug);
       const { scheme, colors } = deriveMode(preset, surfaceOf(slug));
       assert.deepEqual(preset.color_modes[scheme], colors, slug);
@@ -72,7 +83,7 @@ describe("color modes", () => {
   });
 
   it("keeps the brand: dark pages are tinted, not pure black, and primary keeps its hue", () => {
-    for (const slug of slugs) {
+    for (const slug of derived) {
       const preset = loadPreset(slug);
       const pal = paletteMap(preset);
       const surface = surfaceOf(slug);
@@ -90,7 +101,7 @@ describe("color modes", () => {
   });
 
   it("keeps the original button label color where it still reads", () => {
-    for (const slug of slugs) {
+    for (const slug of derived) {
       const preset = loadPreset(slug);
       const { colors } = deriveMode(preset, surfaceOf(slug));
       assert.equal(colors.cta_text, normalizeHex(preset.cta_text), slug);

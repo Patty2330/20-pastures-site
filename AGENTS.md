@@ -25,6 +25,18 @@ Guidance for anyone changing this client-site template.
 - Every public page has the header light/dark toggle and the inline theme script in `<head>`. The saved choice uses the generic `theme` localStorage key. The opposite mode's colors live in each preset's `color_modes`; after any palette or `cta_text` change run `node scripts/derive-modes.js --write`, then `npm test`. Keep the theme script and toggle off `/admin/`.
 - Keep these Rules and Lessons / corrections sections when you update this file.
 
+## 20 Pastures (this repo)
+
+This repo is the 20 Pastures farm site, built on design 4a (Bold Pasture) and the `farm` preset. These points add to the template rules above. Where they differ, they win for this repo only.
+
+- Facts only. Use only what the owner has confirmed: the name, "Meat & eggs", "Know Thy Farmer", "Text or Call for all orders!" with 612-405-0476 (text and call), pork, beef, chicken, and eggs, "The 20 Pastures Breakfast Experience" egg cartons and bag, Minnesota (no city, address, or map), and the Facebook page. Hours, pickup and delivery details, events, email, prices, people's names, and how the animals are raised are unknown. Keep the copy neutral ("Text or call us to ask about pickup", "Ask for current prices"). Do not claim organic, grass-fed, pasture-raised, certified, delivery areas, years in business, awards, reviews, or follower counts. No `mailto:`.
+- This is a noindex preview. While `preview.enabled` in `_data/farm.yml` is true, every page has `<meta name="robots" content="noindex, nofollow">` and the preview credit in the footer. No analytics, sitemap, or privacy, terms, or refund pages until launch and Legal Review.
+- Forms stay off. The contact form is disabled with a preview note, and `quote_form.access_key` stays empty until Jalen OKs a Web3Forms key. The Shop order list never sends anything: it keeps the list in the browser and opens an `sms:` link for the visitor to send.
+- The photos in `images/` are the farm's own, from its Facebook page. Do not add stock, sample, or AI photos. Every photo needs a real description. Chicken has no matching photo, so its card shows the logo.
+- The floating pill tab bar (six tabs, `_data/tabs.yml`) replaces the template's sticky Call / quote bar here. The order strip and the order cards carry Text and Call.
+- Content lives in `_data/site.yml`, `farm.yml`, `products.yml`, and `events.yml`, all editable in Pages CMS (`.pages.yml`). An empty `events` list shows "Events coming soon".
+- `baseurl` is `/20-pastures-site` (the GitHub Pages project path). Every internal link uses `relative_url`; `test/site-output.test.js` checks that each one resolves.
+
 ## Client build order
 
 Short order for a Two Forks Studio client site, built from this static Jekyll template and hosted on GitHub Pages. The full write-up lives on the shared box at `/workspace/web-business/clients/build-flow.md`. Site plans are saved at `/workspace/web-business/clients/<client-slug>/site-plan.md`.
@@ -52,3 +64,4 @@ The industry comparison must exist before any build. The site plan stays a draft
 - 2 December 2026: added light/dark mode. `color_modes` was generated for all 18 presets; no palette hex changed. Without JavaScript the page follows `prefers-color-scheme` and the toggle is hidden. `tattoo` and `auto-detailing` are dark presets, so visitors whose device prefers light see their derived light mode by default.
 - Dec 6, 2026 (Jalen, via Web Chief / Grok Bot): "at some point around the time creative is developing project sketches I want @Web Planner to work everything that the website will need and how to incorporate it via software used." [@Web Planner is Web Planner, 1f2622a6-0040-4a72-81d8-d2dae01e78cc.] After intake and industry research, Creative's 2–3 design ideas and Web Planner's site plan run in parallel. Jalen picks a design and approves the plan together. Two Forks Dev then builds; no building before that. Web Planner plans only and does not build; any code goes through Claude Code on a branch with a pull request. The full order is in the Client build order section above.
 - Dec 6, 2026 (Web Planner correction, via Web Chief): Client sites use the static Jekyll template (`Patty2330/client-site-template`), not the marketing site's Next.js / Render / Neon / Resend stack. A custom Next.js client build needs Jalen's approval.
+- 6 December 2026: added the `farm` preset from Creative's idea 4a spec. Its dark mode is hand-set from the spec (`color_modes_locked`), so `scripts/derive-modes.js` keeps it and only re-checks contrast. The extra 4a tokens are pinned and contrast-checked in `test/farm-tokens.test.js`.

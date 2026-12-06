@@ -1,0 +1,3 @@
+# Events. While the list is empty, the Events page says "Events coming soon".
+# Add only real events. date is YYYY-MM-DD; past dates drop off at the next build.
+events: []

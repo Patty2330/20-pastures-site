@@ -1,0 +1,16 @@
+# Farm details used across the pages. Edit in Pages CMS under "Farm details".
+tagline: "Meat & eggs"
+motto: "Know Thy Farmer"
+order_line: "Text or Call for all orders!"
+facebook_url: "https://www.facebook.com/people/20-Pastures/61577051363147/"
+# Preview markers. Turn enabled off at launch: that removes the noindex tag,
+# the preview form note, and the preview credit line.
+preview:
+  enabled: true
+  credit: "Preview site by Two Forks Studio"
+  credit_link_label: "twoforksstudio.com"
+  credit_link_url: "https://twoforksstudio.com"
+# Logo, shown on a white tile (it has a white background) in the header,
+# on About, and on any product without its own photo.
+logo: "/images/logo.jpg"
+logo_alt: "20 Pastures logo: green silhouettes of a hen, chicks, and a rooster above the words 20 Pastures."

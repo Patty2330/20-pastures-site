@@ -20,12 +20,13 @@
 {%- assign surface = variant.surface | default: "light" -%}
 {%- assign biz_name = biz.name | default: "Home" -%}
 {%- assign call_href = biz.phone | tel_href -%}
-{%- assign quote_label = biz.quote_form.button_label | default: "Get a quote" -%}
-{%- if page.url == "/" or page.url == "/index.html" -%}
-  {%- assign quote_href = "#quote" -%}
-{%- else -%}
-  {%- capture quote_href -%}{{ "/contact/" | relative_url }}#quote{%- endcapture -%}
-{%- endif -%}
+{%- assign sms_href = call_href | replace_first: "tel:", "sms:" -%}
+{%- assign quote_label = biz.quote_form.button_label | default: "Send message" -%}
+{%- assign farm = site.data.farm -%}
+{%- assign preview_on = false -%}
+{%- if farm.preview.enabled == true -%}{%- assign preview_on = true -%}{%- endif -%}
+{%- assign products = site.data.products.products -%}
+{%- assign region = biz.address.region | default: "" -%}
 {%- assign color_bg = "" -%}
 {%- assign color_text = "" -%}
 {%- assign color_primary = "" -%}

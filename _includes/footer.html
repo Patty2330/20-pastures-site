@@ -1,16 +1,21 @@
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-name">{{ biz_name | escape }}</p>
-      {% include address.html %}
-      {%- if call_href.size > 0 -%}
-        <p><a href="{{ call_href }}"><span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a></p>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__main">
+      <p class="site-footer__name">{{ biz_name | escape }}</p>
+      {%- if farm.tagline.size > 0 or region.size > 0 -%}
+        <p>{{ farm.tagline | escape }}{% if farm.tagline.size > 0 and region.size > 0 %} · {% endif %}{{ region | escape }}</p>
       {%- endif -%}
-      {%- if biz.email.size > 0 -%}
-        <p><a href="mailto:{{ biz.email | escape }}">{{ biz.email | escape }}</a></p>
+      {%- if call_href.size > 0 -%}
+        <p>{{ farm.order_line | default: "Text or call to order." | escape }} <a href="{{ call_href }}"><span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a> · <a href="{{ sms_href }}">Text<span class="visually-hidden"> {{ biz.phone | escape }}</span></a></p>
+      {%- endif -%}
+      {%- if farm.facebook_url.size > 0 -%}
+        <p><a href="{{ farm.facebook_url | escape }}" target="_blank" rel="noopener">{{ biz_name | escape }} on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       {%- endif -%}
     </div>
-    <div>
+    <div class="site-footer__meta">
+      {%- if preview_on and farm.preview.credit.size > 0 -%}
+        <p class="preview-credit">{{ farm.preview.credit | escape }}{% if farm.preview.credit_link_url.size > 0 %} · <a href="{{ farm.preview.credit_link_url | escape }}">{{ farm.preview.credit_link_label | default: farm.preview.credit_link_url | escape }}</a>{% endif %}</p>
+      {%- endif -%}
       <p class="copyright">© {{ "now" | date: "%Y" }} {{ biz_name | escape }}</p>
       {%- if biz.footer_credit.size > 0 -%}
         <p class="footer-credit">{{ biz.footer_credit | escape }}</p>

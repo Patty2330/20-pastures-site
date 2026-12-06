@@ -15,7 +15,7 @@ Do not publish, purchase, or contact anyone from this folder. It is an internal 
 | `presets.json` | All presets in one file |
 | `presets/<niche>.json` | One file per niche, same content as the matching entry in `presets.json` |
 
-There are 18 presets, covering the original eight niches plus every additional category in `/workspace/leads/master_leads_v2.csv`.
+There are 19 presets: the original eight niches, every additional category in `/workspace/leads/master_leads_v2.csv`, and `farm` (added 6 December 2026).
 
 ## How Web Dev should use a preset
 
@@ -61,6 +61,7 @@ From `master_leads_v2.csv` (61 leads, 24 category labels):
 | Electrician | `presets/electrician.json` | |
 | Pressure washing | `presets/pressure-washing.json` | |
 | HVAC | `presets/hvac.json` | |
+| Farm / farm shop | `presets/farm.json` | Added 6 Dec 2026 for 20 Pastures (Minnesota), from Creative's idea 4a "Bold Pasture" |
 
 If a future lead sits between two presets (for example a salon that is mostly a barbershop), pick the preset that matches the customer's first job-to-be-done, then borrow one accent from the other. Do not blend two full palettes.
 
@@ -105,3 +106,12 @@ Award galleries are full of 3D, kinetic type, and unusual navigation. Those are 
 ## Questions
 
 If a preset is missing a section the client needs, keep the palette, type, and mobile patterns, and add the section in the same typographic system. If a new lead category appears that is not in the table above, ask Creative for a new preset rather than stretching an unrelated one too far.
+
+### Farm preset (6 December 2026)
+
+`farm` holds the exact hexes from Creative's idea 4a spec (`/workspace/web-business/creative/20-pastures/idea-4a-bold-pasture/spec.md`). Light: page `#F4F7F1`, text `#14231A`, primary (links) `#146240`, CTA `#1B6B47` with `#FFFFFF` labels, secondary `#4A5B50`, accent `#BFE0CB`. Dark: page `#0E1712`, text `#EAF2EA`, primary `#7FD3A3`, CTA `#62C690` with `#06130B` labels.
+
+- The dark mode was taken from the spec, not derived. `"color_modes_locked": true` tells `scripts/derive-modes.js` to keep it and only re-check its contrast. The derivation tests skip locked presets, but every contrast test still covers both modes.
+- The other 4a tokens (card surface, muted text, tab bar, mint pill, chips, focus ring) live in `assets/css/site.css`. `test/farm-tokens.test.js` pins them to the spec and checks every pair the stylesheet paints.
+- Fonts are self-hosted (`fonts.self_hosted`, SIL OFL 1.1): Alfa Slab One 400 and Work Sans 400–700. The preset has no Google Fonts URL, and the contrast test accepts a preset with real font files instead of `google_fonts_css`.
+- Checked ratios, light: text on page 15.11:1, label on CTA 6.48:1, links on page 6.81:1. Dark: 15.99:1, 9.04:1, 10.22:1. Every preset passes `npm test`.

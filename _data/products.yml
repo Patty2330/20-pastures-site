@@ -1,0 +1,28 @@
+# Products on the Shop page and the order list.
+# Leave price empty unless it is real; the card then says "Ask for current prices".
+# status: ask, available, or sold_out. Use only photos that show the product.
+products:
+  - name: "Pork"
+    summary: "Ask which cuts are available."
+    image: "/images/piglets.jpg"
+    image_alt: "A litter of striped piglets asleep in a row on dry leaves and dirt."
+    status: "ask"
+    price: ""
+  - name: "Beef"
+    summary: "Ask which cuts are available."
+    image: "/images/cattle.jpg"
+    image_alt: "Red and white cattle grazing on open grassland at sunset."
+    status: "ask"
+    price: ""
+  - name: "Chicken"
+    summary: "Ask what is available."
+    image: ""
+    image_alt: ""
+    status: "ask"
+    price: ""
+  - name: "Eggs"
+    summary: "In cartons branded The 20 Pastures Breakfast Experience."
+    image: "/images/eggs.jpg"
+    image_alt: "Cartons of white and brown eggs and a basket of brown eggs on a patio table, beside a tote bag printed with The 20 Pastures Breakfast Experience."
+    status: "ask"
+    price: ""

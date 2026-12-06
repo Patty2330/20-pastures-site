@@ -1,0 +1,12 @@
+{%- comment -%} The order line at the top of every page: text or call. {%- endcomment -%}
+{%- if call_href.size > 0 -%}
+<div class="order-strip">
+  <div class="wrap order-strip__inner">
+    <p class="order-strip__line">{{ farm.order_line | default: "Text or call to order." | escape }}</p>
+    <p class="order-strip__links">
+      <a href="{{ sms_href }}">{% include icon.html name="message" px=18 %}Text<span class="visually-hidden"> {{ biz.phone | escape }}</span></a>
+      <a href="{{ call_href }}">{% include icon.html name="phone" px=18 %}<span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a>
+    </p>
+  </div>
+</div>
+{%- endif -%}

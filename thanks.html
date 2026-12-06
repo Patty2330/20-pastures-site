@@ -4,10 +4,8 @@ title: Message sent
 permalink: /thanks/
 ---
 {%- include resolve.html -%}
-<section class="band">
-  <div class="wrap narrow prose">
-    <h1>Message sent</h1>
-    <p>Thanks. If you left a number or an email, we will reply there.</p>
-    <p><a href="{{ '/' | relative_url }}">Back to the homepage</a></p>
-  </div>
-</section>
+<div class="wrap page-head narrow">
+  <h1>Thanks for your message</h1>
+  <p class="lede">The farm replies by text or call. For anything quick, text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.</p>
+  <p class="btn-row"><a class="btn btn--primary" href="{{ '/' | relative_url }}">Back to Home</a><a class="btn btn--quiet" href="{{ '/shop/' | relative_url }}">See the shop</a></p>
+</div>
