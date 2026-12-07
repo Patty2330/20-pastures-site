@@ -35,6 +35,23 @@
     return n > 99 ? 99 : n;
   }
 
+  /* Last valid quantity typed or saved for each product. A number field
+     reports value "" when it is empty or holds text the browser cannot read
+     as a number (letters, a lone "e" or "-"). Such input changes nothing:
+     on leaving the field it goes back to this number (1 before any). */
+  var lastQty = {};
+
+  function blankQty(field) {
+    return field.value === "";
+  }
+
+  function fieldQty(field) {
+    var id = field.getAttribute("data-order-qty");
+    if (blankQty(field)) return lastQty[id] || 1;
+    lastQty[id] = clampQty(field.value);
+    return lastQty[id];
+  }
+
   function count() {
     return Object.keys(state.items).length;
   }
@@ -102,7 +119,11 @@
       var on = Object.prototype.hasOwnProperty.call(state.items, id);
       box.checked = on;
       var qty = form.querySelector('[data-order-qty="' + id + '"]');
-      if (qty && on) qty.value = String(state.items[id]);
+      if (!qty) return;
+      if (on) lastQty[id] = state.items[id];
+      // Leave a field the visitor has just emptied alone so they can type a
+      // new number; leaving it restores the last valid one (see "change").
+      if (on && !(qty === document.activeElement && blankQty(qty))) qty.value = String(state.items[id]);
     });
     var noteField = form.querySelector("[data-order-note]");
     if (noteField && document.activeElement !== noteField) noteField.value = state.note || "";
@@ -134,14 +155,14 @@
         var id = t.getAttribute("data-order-item");
         if (t.checked) {
           var qty = form.querySelector('[data-order-qty="' + id + '"]');
-          state.items[id] = clampQty(qty ? qty.value : 1);
+          state.items[id] = qty ? fieldQty(qty) : 1;
         } else {
           delete state.items[id];
         }
       } else if (t.hasAttribute("data-order-qty")) {
         var qid = t.getAttribute("data-order-qty");
-        if (t.value !== "") {
-          state.items[qid] = clampQty(t.value);
+        if (!blankQty(t)) {
+          state.items[qid] = fieldQty(t);
         }
       } else if (t.hasAttribute("data-order-note")) {
         state.note = t.value.slice(0, 600);
@@ -150,12 +171,15 @@
       render();
     });
 
-    // Typing a number ticks the product too.
+    // Typing a number ticks the product too. An empty or unreadable entry
+    // goes back to the last valid number and leaves the list as it was.
     form.addEventListener("change", function (event) {
       var t = event.target;
       if (t.hasAttribute("data-order-qty")) {
-        t.value = String(clampQty(t.value));
-        state.items[t.getAttribute("data-order-qty")] = clampQty(t.value);
+        var blank = blankQty(t);
+        t.value = String(fieldQty(t));
+        if (blank) return;
+        state.items[t.getAttribute("data-order-qty")] = fieldQty(t);
         save();
         render();
       }
@@ -164,6 +188,7 @@
     each("[data-order-clear]", function (btn) {
       btn.addEventListener("click", function () {
         state = { items: {} };
+        lastQty = {};
         save();
         each("[data-order-qty]", function (q) {
           q.value = "1";

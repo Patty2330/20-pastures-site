@@ -44,8 +44,12 @@
   --ink: var(--color-text);
   --line: 3px solid var(--ink);
   --wrap: 80rem;
-  /* Room under the page for the fixed phone tab bar (56px targets + padding,
-     outline, the 10px float, and the shadow) plus the iPhone home bar. */
+  /* Room under the page for the fixed phone tab bar plus the iPhone home
+     bar. The bar's top edge sits 80px above the screen bottom at 360px and
+     up (56px tabs + 2*4 padding + 2*3 outline + the 10px float; 72px under
+     360px, where the padding goes). 100px leaves 20px above it, enough for
+     the 4px focus ring and its 3px offset. Used for the page padding and for
+     scroll-padding-bottom, so focus never scrolls a control under the bar. */
   --bar-offset: calc(6.25rem + env(safe-area-inset-bottom, 0px));
   color-scheme: light;
 }
@@ -103,6 +107,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Phones: when focus (Tab) or a link scrolls something into view, stop it
+     above the fixed bottom tab bar. Reset to 0 on wider screens. */
+  scroll-padding-bottom: var(--bar-offset);
 }
 
 body {
@@ -1447,6 +1454,10 @@ textarea {
 }
 
 @media (min-width: 48rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
   body {
     padding-bottom: 0;
   }

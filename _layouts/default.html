@@ -74,6 +74,13 @@
     :root[data-theme="dark"] {
       {{- dark_vars }}
     }
+    {%- if page.redirect_to %}
+    /* Forwarding page: the instant meta refresh would abort a view
+       transition (console error), so this page opts out of them. */
+    @view-transition {
+      navigation: none;
+    }
+    {%- endif %}
   </style>
 </head>
 <body>
