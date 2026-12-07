@@ -107,6 +107,51 @@ describe("templates", () => {
     assert.doesNotMatch(css, /var\(--color-accent\)/);
   });
 
+  it("gives each of the seven phone tabs at least 44px of width at 320, 360, and 390px", () => {
+    // Works out the tab width from the CSS: the viewport, less the bar's
+    // left/right inset, its outline and padding, and the six gaps, split seven
+    // ways. Under 22.4rem (358.4px) the narrow-phone block overrides the base.
+    // test/tab-targets.test.js measures the same thing in a real browser.
+    const css = read("assets/css/site.css");
+    const px = (block, prop) => {
+      const m = block.match(new RegExp(`(?:^|[;{\\s])${prop}:\\s*(-?[\\d.]+)(px|rem)?\\s*;`));
+      if (!m) return null;
+      return m[2] === "rem" ? Number(m[1]) * 16 : Number(m[1]);
+    };
+    const rule = (src, selector) => {
+      const m = src.match(new RegExp(`(?:^|\\n)\\s*${selector.replace(/[.*[\]"=]/g, "\\$&")}\\s*\\{([^}]*)\\}`));
+      return m ? m[1] : "";
+    };
+    const border = Number(css.match(/--line:\s*([\d.]+)px solid/)[1]);
+    const narrowAt = css.indexOf("@media (max-width: 22.4rem) {");
+    assert.ok(narrowAt > 0, "narrow-phone tab block");
+    const narrowEnd = css.indexOf("\n}\n", narrowAt);
+    const narrow = css.slice(narrowAt, narrowEnd);
+    const base = {
+      bar: rule(css.slice(0, narrowAt), ".tabs"),
+      ul: rule(css.slice(0, narrowAt), ".tabs ul"),
+      a: rule(css.slice(0, narrowAt), ".tabs a"),
+    };
+    const small = { bar: rule(narrow, ".tabs"), ul: rule(narrow, ".tabs ul"), a: rule(narrow, ".tabs a") };
+    const pick = (useNarrow, part, prop) =>
+      (useNarrow ? px(small[part], prop) : null) ?? px(base[part], prop) ?? 0;
+    for (const vw of [320, 360, 390]) {
+      const n = vw < 22.4 * 16;
+      const inner =
+        vw -
+        pick(n, "bar", "left") -
+        pick(n, "bar", "right") -
+        2 * border -
+        2 * pick(n, "bar", "padding") -
+        6 * pick(n, "ul", "gap");
+      const width = inner / 7;
+      assert.ok(width >= 44, `${vw}px: each tab is ${width.toFixed(2)}px wide, under 44px`);
+      assert.ok(pick(n, "a", "min-height") >= 44, `${vw}px: tab min-height under 44px`);
+    }
+    // Desktop pill targets stay at least 44px tall.
+    assert.match(css, /@media \(min-width: [\d.]+rem\) \{[\s\S]*?\n  \.tabs a \{[^}]*min-height:\s*46px/);
+  });
+
   it("draws an icon for every tab, including Kids Program", () => {
     const icons = read("_includes/icon.html");
     const tabs = require("../scripts/lib/yaml").loadYamlFile(path.join(root, "_data", "tabs.yml"));
