@@ -1,7 +1,7 @@
 /* Order list and preview forms. No framework, no network requests.
    The order list lives only in this browser (localStorage "order-list").
-   Nothing is sent from the site: the Text button opens the visitor's
-   messages app with an sms: link and the order filled in. */
+   Nothing is sent or paid from the site: online ordering is coming soon,
+   so the list is only a plan the visitor keeps for themselves. */
 (function () {
   "use strict";
 
@@ -19,6 +19,7 @@
   }
 
   var state = load();
+  delete state.name;
 
   function save() {
     try {
@@ -73,7 +74,6 @@
   }
 
   function message() {
-    var bizName = form ? form.getAttribute("data-biz-name") : "";
     var label = names();
     var lines = [];
     Object.keys(label).forEach(function (id) {
@@ -81,16 +81,20 @@
         lines.push("- " + label[id] + " x " + state.items[id]);
       }
     });
-    var text = "Hi" + (bizName ? " " + bizName : "") + "! ";
-    text += lines.length ? "I'd like to order:\n" + lines.join("\n") : "I have a question about ordering.";
+    var text = lines.length ? lines.join("\n") : "Nothing ticked yet.";
     var note = (state.note || "").trim();
-    var name = (state.name || "").trim();
     if (note) text += "\nNotes: " + note;
-    if (name) text += "\nName: " + name;
     return text;
   }
 
   function render() {
+    if (form) {
+      // Drop items saved for products that are no longer on the Shop page.
+      var known = names();
+      Object.keys(state.items).forEach(function (id) {
+        if (!Object.prototype.hasOwnProperty.call(known, id)) delete state.items[id];
+      });
+    }
     updateBadges();
     if (!form) return;
     each("[data-order-item]", function (box) {
@@ -101,15 +105,10 @@
       if (qty && on) qty.value = String(state.items[id]);
     });
     var noteField = form.querySelector("[data-order-note]");
-    var nameField = form.querySelector("[data-order-name]");
     if (noteField && document.activeElement !== noteField) noteField.value = state.note || "";
-    if (nameField && document.activeElement !== nameField) nameField.value = state.name || "";
     var text = message();
     each("[data-order-preview]", function (el) {
       el.textContent = text;
-    });
-    each("[data-order-send]", function (el) {
-      el.setAttribute("href", el.getAttribute("data-sms") + "?&body=" + encodeURIComponent(text));
     });
   }
 
@@ -146,8 +145,6 @@
         }
       } else if (t.hasAttribute("data-order-note")) {
         state.note = t.value.slice(0, 600);
-      } else if (t.hasAttribute("data-order-name")) {
-        state.name = t.value.slice(0, 80);
       }
       save();
       render();

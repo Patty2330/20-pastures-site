@@ -64,8 +64,13 @@ const publicPages = [
   "shop/index.html",
   "events/index.html",
   "about/index.html",
+  "kids-program/index.html",
+  "pickup/index.html",
   "pickup-delivery/index.html",
   "contact/index.html",
+  "privacy/index.html",
+  "terms/index.html",
+  "credits/index.html",
   "thanks/index.html",
   "404.html",
 ];
@@ -116,7 +121,9 @@ try {
 
   const data = loadYaml(original.toString("utf8"));
   const name = field(data, "name");
-  const phone = field(data, "phone");
+  // The phone may be empty while the owner has not confirmed it. Then no
+  // call or text link may render anywhere.
+  const phone = String(data.phone || "");
   const niche = field(data, "niche");
   let html = readSite("index.html");
   const preset = JSON.parse(
@@ -128,8 +135,12 @@ try {
   assert.match(html, new RegExp(`data-niche="${niche}"`));
   assert.match(html, new RegExp(`data-layout="${variant.layout}"`));
   assert.match(html, new RegExp(`data-hero="${variant.hero}"`));
-  assert.ok(html.includes(telHref(phone)), "home tel link");
-  assert.ok(html.includes(telHref(phone).replace("tel:", "sms:")), "home sms link");
+  if (phone) {
+    assert.ok(html.includes(telHref(phone)), "home tel link");
+    assert.ok(html.includes(telHref(phone).replace("tel:", "sms:")), "home sms link");
+  } else {
+    assert.ok(!/tel:|sms:/.test(html), "no call or text link without a confirmed phone");
+  }
   assert.ok(html.includes(name));
   assert.ok(!html.includes("sticky-bar"), "no contractor sticky bar");
   assert.ok(!html.includes("Get a quote"), "no quote copy");
@@ -192,7 +203,8 @@ try {
   assert.match(contact, /id="message"/);
   assert.match(contact, /<fieldset class="contact-form__fields" disabled>/);
   assert.match(contact, /This is a preview\./);
-  assert.ok(contact.includes(telHref(phone)));
+  if (phone) assert.ok(contact.includes(telHref(phone)));
+  else assert.ok(!/tel:|sms:/.test(contact), "contact has no call or text link");
   assert.ok(fs.existsSync(path.join(root, "_site", "404.html")));
 
   const css = readSite("assets/css/site.css");

@@ -1,24 +1,45 @@
 ---
 layout: default
 title: Contact
-description: "Text or call the farm to order or to ask a question."
+description: "Phone, email and hours for 20 Pastures are coming soon."
 permalink: /contact/
 ---
 {%- include resolve.html -%}
 <div class="wrap page-head">
   <h1>Contact</h1>
-  <p class="lede">The best way to reach us is a text or a call.</p>
+  {%- if call_href.size > 0 -%}
+    <p class="lede">The best way to reach us is a text or a call.</p>
+  {%- else -%}
+    <p class="lede">{{ farm.contact_placeholder | default: "Contact details coming soon." | escape }}</p>
+  {%- endif -%}
 </div>
 
 <div class="wrap contact">
-  {%- include order-card.html -%}
+  {%- if call_href.size > 0 -%}
+    {%- include order-card.html -%}
+  {%- else -%}
+    <section class="soon on-soft" aria-labelledby="reach-title">
+      <span class="soon__icon">{% include icon.html name="chat" px=40 %}</span>
+      <h2 id="reach-title">How to reach us</h2>
+      <dl class="hours">
+        <div><dt>Phone</dt><dd>Coming soon</dd></div>
+        <div><dt>Email</dt><dd>Coming soon</dd></div>
+        <div><dt>Hours</dt><dd>Coming soon</dd></div>
+      </dl>
+    </section>
+  {%- endif -%}
+  {%- if region.size > 0 or farm.facebook_url.size > 0 or biz.hours.size > 0 -%}
   <div class="contact__side">
+    {%- if region.size > 0 or farm.facebook_url.size > 0 -%}
     <section class="card" aria-labelledby="online-title">
       <h2 id="online-title">Find us</h2>
       {%- if region.size > 0 -%}<p>{% include icon.html name="pin" %} A farm in {{ region | escape }}.</p>{%- endif -%}
-      <p>News and photos from the farm are on Facebook.</p>
-      <p>{% include facebook-button.html %}</p>
+      {%- if farm.facebook_url.size > 0 -%}
+        <p>News and photos from the farm are on Facebook.</p>
+        <p>{% include facebook-button.html %}</p>
+      {%- endif -%}
     </section>
+    {%- endif -%}
     {%- if biz.hours.size > 0 -%}
       <section class="card" aria-labelledby="hours-title">
         <h2 id="hours-title">Hours</h2>
@@ -28,6 +49,7 @@ permalink: /contact/
       </section>
     {%- endif -%}
   </div>
+  {%- endif -%}
 </div>
 
 <div class="wrap band">

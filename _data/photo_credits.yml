@@ -1,0 +1,26 @@
+# Stock photos on the public site, shown on /credits/. Keep in step with
+# IMAGE-CREDITS.md at the repo root (that file is not published).
+# source is the Unsplash photo page (short form of the URL).
+photos:
+  - file: "/images/stock/stock-pork.jpg"
+    shows: "Sliced raw pork on a pale green tray"
+    used: "Shop and Home: Pork placeholder card"
+    photographer: "KWON JUNHO (@juno1412)"
+    source: "https://unsplash.com/photos/RAoX-N4ZcK4"
+  - file: "/images/stock/stock-beef.jpg"
+    shows: "Two raw steaks on a dark board with garlic, rosemary, and a knife"
+    used: "Shop and Home: Beef placeholder card"
+    photographer: "Sergey Kotenev (@sergeykotenev)"
+    source: "https://unsplash.com/photos/sV8Cl0_3UcY"
+  - file: "/images/stock/stock-eggs.jpg"
+    shows: "Rows of brown eggs in a cardboard egg tray"
+    used: "Shop and Home: Eggs placeholder card"
+    photographer: "Erol Ahmed"
+    source: "https://unsplash.com/photos/leOh1CzRZVQ"
+  - file: "/images/stock/stock-kids-goat.jpg"
+    shows: "A hand offering food to a small goat at a wooden fence"
+    used: "Kids Program page"
+    photographer: "@thorai9akira"
+    source: "https://unsplash.com/photos/4pxSWyBQKmg"
+license: "Unsplash License"
+license_url: "https://unsplash.com/license"

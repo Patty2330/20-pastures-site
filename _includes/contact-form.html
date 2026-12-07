@@ -1,7 +1,8 @@
 {%- comment -%}
   Message form. With a Web3Forms key (added only with Jalen's OK) it posts to
   Web3Forms. Without a key, a preview site shows the form switched off with a
-  note; a launched site without a key shows the phone instead.
+  note; a launched site without a key shows the phone (or the contact placeholder)
+  instead.
 {%- endcomment -%}
 <section class="card" id="message" aria-labelledby="message-title">
   <h2 id="message-title">Send a message</h2>
@@ -25,7 +26,7 @@
       <button class="btn btn--primary" type="submit">{{ quote_label | escape }}</button>
     </form>
   {%- elsif preview_on -%}
-    <p class="preview-note" id="message-note"><strong>This is a preview.</strong> Forms go live at launch. For now, text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.</p>
+    <p class="preview-note" id="message-note"><strong>This is a preview.</strong> Forms go live at launch.{% if call_href.size > 0 %} For now, text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.{% elsif farm.contact_placeholder.size > 0 %} {{ farm.contact_placeholder | escape }}{% endif %}</p>
     <form class="contact-form" data-preview-form aria-describedby="message-note">
       <fieldset class="contact-form__fields" disabled>
         <legend class="visually-hidden">Message form (switched off in this preview)</legend>
@@ -34,6 +35,10 @@
       </fieldset>
     </form>
   {%- else -%}
-    <p>Text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.</p>
+    {%- if call_href.size > 0 -%}
+      <p>Text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.</p>
+    {%- else -%}
+      <p>{{ farm.contact_placeholder | default: "Contact details coming soon." | escape }}</p>
+    {%- endif -%}
   {%- endif -%}
 </section>

@@ -2,7 +2,7 @@
 # defaults for this client. url + baseurl are the GitHub Pages project URL;
 # every internal link goes through relative_url so the baseurl is applied.
 title: "20 Pastures"
-description: "Meat and eggs from a Minnesota farm. Text or call to order."
+description: "Meat and eggs from 20 Pastures: pork, beef, and eggs. Products, prices, and pickup times coming soon."
 url: "https://patty2330.github.io"
 baseurl: "/20-pastures-site"
 lang: en
@@ -18,6 +18,7 @@ exclude:
   - test
   - design
   - README.md
+  - IMAGE-CREDITS.md
   - AGENTS.md
   - package.json
   - package-lock.json

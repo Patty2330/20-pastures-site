@@ -1,17 +1,25 @@
 ---
 layout: default
 title: Shop
-description: "Pork, beef, chicken, and eggs. Text or call to order and ask for current prices."
+description: "Pork, beef, and eggs from 20 Pastures. Products and prices coming soon."
 permalink: /shop/
 ---
 {%- include resolve.html -%}
 <div class="wrap page-head">
   <h1>Shop</h1>
-  <p class="lede">{{ farm.tagline | default: "Products" | escape }}{% if region.size > 0 %} from a {{ region | escape }} farm{% endif %}. Ask for current prices.</p>
+  <p class="lede">{% for p in products %}{% if forloop.first %}{{ p.name | escape }}{% else %}{{ p.name | downcase | escape }}{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}{% endfor %}.</p>
 </div>
 
 <div class="wrap">
-  {%- include order-card.html -%}
+  {%- if call_href.size > 0 -%}
+    {%- include order-card.html -%}
+  {%- else -%}
+    <section class="soon on-soft" aria-labelledby="soon-title">
+      <span class="soon__icon">{% include icon.html name="shop" px=40 %}</span>
+      <h2 id="soon-title">Products and prices coming soon.</h2>
+      <p>The cards below are placeholders. Their photos are stock photos, marked "Sample photo", not the farm's own products.</p>
+    </section>
+  {%- endif -%}
 </div>
 
 {%- if products.size > 0 -%}
@@ -27,10 +35,10 @@ permalink: /shop/
 <section class="wrap band" id="order" aria-labelledby="order-title" tabindex="-1">
   <div class="card order-list">
     <h2 id="order-title">Your order list</h2>
-    <p class="order-list__fallback" data-order-fallback>Text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a> with what you would like.</p>
+    <p class="order-list__fallback" data-order-fallback>Online ordering coming soon.</p>
     <div data-order-builder hidden>
-      <p>Tick what you would like and how many. Your list stays in this browser. <strong>Nothing is sent from this site:</strong> the Text button opens your messages app with the order filled in, and you press send.</p>
-      <form class="order-form" data-order-form data-biz-name="{{ biz_name | escape }}">
+      <p>Tick what you would like and how many, to plan ahead. Your list stays in this browser only. <strong>Nothing is sent or paid from this site.</strong></p>
+      <form class="order-form" data-order-form>
         <fieldset>
           <legend>Products</legend>
           <ul class="order-rows">
@@ -46,19 +54,14 @@ permalink: /shop/
           </ul>
         </fieldset>
         <div class="field">
-          <label for="order-note">Notes <span class="req">(cuts, sizes, pickup or delivery questions)</span></label>
+          <label for="order-note">Notes <span class="req">(optional, kept in this browser)</span></label>
           <textarea id="order-note" data-order-note maxlength="600"></textarea>
         </div>
-        <div class="field">
-          <label for="order-name">Your name <span class="req">(optional)</span></label>
-          <input id="order-name" type="text" data-order-name autocomplete="name" maxlength="80">
-        </div>
       </form>
-      <h3 class="order-list__preview-title" id="order-preview-title">Your text message</h3>
-      <pre class="order-list__preview" data-order-preview></pre>
+      <h3 class="order-list__preview-title" id="order-preview-title">Your list</h3>
+      <pre class="order-list__preview" data-order-preview aria-labelledby="order-preview-title"></pre>
       <div class="btn-row">
-        <a class="btn btn--primary" href="{{ sms_href }}" data-order-send data-sms="{{ sms_href }}">{% include icon.html name="message" px=20 %}Text this order</a>
-        <a class="btn btn--quiet" href="{{ call_href }}">{% include icon.html name="phone" px=20 %}Call to order</a>
+        <button class="btn btn--primary" type="button" aria-disabled="true">Online ordering coming soon</button>
         <button class="btn btn--quiet" type="button" data-order-clear>Clear list</button>
       </div>
       <p class="visually-hidden" role="status" data-order-status></p>

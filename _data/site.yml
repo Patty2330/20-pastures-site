@@ -3,20 +3,26 @@
 # prices, claims, an email address, or a street address until the owner gives them.
 # quote_form.access_key stays empty until Jalen OKs a Web3Forms key.
 # footer_credit stays empty unless you want a line under the copyright.
+#
+# Pending owner confirmation (from public listings, not shown on the site):
+#   phone: "612-405-0476" (text and call)
+#   address.region: "Minnesota"
+# Fill these back in only after the owner confirms them in writing. While
+# phone is empty, no call, text, or order-strip links render anywhere.
 name: "20 Pastures"
 niche: "farm"
-phone: "612-405-0476"
+phone: ""
 email: ""
 address:
   street: ""
   city: ""
-  region: "Minnesota"
+  region: ""
   postal_code: ""
 service_area: []
 hours: []
 hero:
-  headline: "Meat & eggs from a Minnesota farm."
-  subhead: "Pork, beef, chicken, and eggs. Text or call to order, and ask for current prices."
+  headline: "Meat & eggs from 20 Pastures."
+  subhead: "Pork, beef, and eggs. Products, prices, and pickup times are coming soon."
   note: ""
   cta: "See the shop"
   image: "/images/rooster.jpg"
@@ -31,7 +37,7 @@ photos:
     alt: "A litter of striped piglets asleep in a row on dry leaves and dirt."
   - src: "/images/cattle.jpg"
     alt: "Red and white cattle grazing on open grassland at sunset."
-about: "20 Pastures is a Minnesota farm with meat and eggs: pork, beef, chicken, and eggs. Know Thy Farmer. Text or call 612-405-0476 to order or to ask a question."
+about: "20 Pastures is a farm with meat and eggs: pork, beef, and eggs. Know Thy Farmer. The farm's story is coming soon."
 faqs: []
 announcement: ""
 quote_form:

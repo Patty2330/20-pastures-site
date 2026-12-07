@@ -1,16 +1,21 @@
 {%- comment -%}
   One product card. include.product is an item from _data/products.yml.
-  include.actions adds the "Text to order" link and the order-list button.
-  include.heading_level defaults to 2. Images below the fold load lazily.
+  include.actions adds the order-list button (browser-only list; nothing is
+  sent). include.heading_level defaults to 2. A stock photo (product.sample)
+  carries a visible "Sample photo" label and the photographer credit.
 {%- endcomment -%}
 {%- assign p = include.product -%}
 {%- assign pid = p.name | slugify -%}
 {%- assign h = include.heading_level | default: 2 -%}
 <li class="product" id="product-{{ pid }}">
   {%- if p.image.size > 0 -%}
-    <div class="product__media">
+    <figure class="product__media">
       <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.name | escape }}" width="800" height="600" loading="lazy" decoding="async">
-    </div>
+      {%- if p.sample -%}
+        <span class="sample-label">Sample photo</span>
+        {%- if p.image_credit.size > 0 -%}<figcaption class="photo-credit">Photo: {{ p.image_credit | escape }} / Unsplash</figcaption>{%- endif -%}
+      {%- endif -%}
+    </figure>
   {%- else -%}
     <div class="product__media product__media--logo">
       <img src="{{ farm.logo | relative_url }}" alt="{{ farm.logo_alt | escape }}" width="600" height="450" loading="lazy" decoding="async">
@@ -25,14 +30,13 @@
       {%- case p.status -%}
         {%- when "available" -%}<span class="chip chip--ok">{% include icon.html name="check" px=16 %}Available</span>
         {%- when "sold_out" -%}<span class="chip chip--sold">{% include icon.html name="x" px=16 %}Sold out</span>
-        {%- else -%}<span class="chip chip--ask">{% include icon.html name="message" px=16 %}Ask us</span>
+        {%- when "ask" -%}<span class="chip chip--ask">{% include icon.html name="message" px=16 %}Ask us</span>
+        {%- else -%}<span class="chip chip--ask">{% include icon.html name="clock" px=16 %}Coming soon</span>
       {%- endcase -%}
     </p>
     {%- include price.html price=p.price -%}
-    {%- if include.actions and sms_href.size > 0 -%}
-      {%- capture sms_body -%}Hi {{ biz_name }}! I'd like to order {{ p.name | downcase }}.{%- endcapture -%}
+    {%- if include.actions -%}
       <div class="product__actions">
-        <a class="btn btn--primary" href="{{ sms_href }}?&amp;body={{ sms_body | url_encode | replace: '+', '%20' }}">{% include icon.html name="message" px=18 %}Text to order<span class="visually-hidden"> {{ p.name | escape }}</span></a>
         <button type="button" class="btn btn--quiet" data-order-add="{{ pid }}" hidden>Add to order list<span class="visually-hidden"> ({{ p.name | escape }})</span></button>
       </div>
     {%- endif -%}

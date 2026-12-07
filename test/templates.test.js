@@ -75,7 +75,9 @@ describe("templates", () => {
     assert.match(live, /name="botcheck"/);
     assert.match(live, /access_key/);
     assert.doesNotMatch(preview, /action=|web3forms|access_key/);
-    assert.match(preview, /This is a preview\.<\/strong> Forms go live at launch\. For now, text or call/);
+    assert.match(preview, /This is a preview\.<\/strong> Forms go live at launch\./);
+    // The phone line shows only once a phone is confirmed.
+    assert.match(preview, /\{% if call_href\.size > 0 %\} For now, text or call/);
     assert.match(preview, /<fieldset[^>]*disabled/);
     assert.match(preview, /data-preview-form/);
   });
@@ -105,10 +107,32 @@ describe("templates", () => {
     assert.doesNotMatch(css, /var\(--color-accent\)/);
   });
 
+  it("draws an icon for every tab, including Kids Program", () => {
+    const icons = read("_includes/icon.html");
+    const tabs = require("../scripts/lib/yaml").loadYamlFile(path.join(root, "_data", "tabs.yml"));
+    assert.equal(tabs.length, 7);
+    for (const tab of tabs) {
+      assert.match(icons, new RegExp(`when "${tab.icon}"`), tab.icon);
+    }
+    assert.equal(tabs.find((t) => t.url === "/kids-program/").icon, "kids");
+    assert.doesNotMatch(icons, /when "truck"/, "no delivery truck icon");
+  });
+
+  it("keeps the order list and donate button from sending or paying", () => {
+    const js = read("assets/js/site.js");
+    assert.doesNotMatch(js, /sms:|tel:|mailto:|fetch\(|XMLHttpRequest|sendBeacon|\.submit\(/);
+    const shop = read("shop.html");
+    assert.doesNotMatch(shop, /sms_href|call_href \}\}|data-order-send/);
+    assert.match(shop, /aria-disabled="true">Online ordering coming soon<\/button>/);
+    const kids = read("kids-program.html");
+    assert.match(kids, /<button[^>]*type="button"[^>]*aria-disabled="true"/);
+    assert.doesNotMatch(kids, /<form|href="[^"]*donat/i);
+  });
+
   it("renders a product price only when one is filled in", () => {
     for (const price of [undefined, null, "", "   "]) {
       const html = renderPrice(price);
-      assert.match(html, /Ask for current prices/, `price ${JSON.stringify(price)}`);
+      assert.match(html, /Price coming soon/, `price ${JSON.stringify(price)}`);
       assert.doesNotMatch(html, /class="product__price">/, `price ${JSON.stringify(price)}`);
     }
     assert.match(renderPrice("From $40"), /<p class="product__price">From \$40<\/p>/);

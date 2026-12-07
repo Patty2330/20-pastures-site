@@ -16,6 +16,9 @@
   </title>
   {%- assign summary = page.description | default: site.description | default: biz.hero.subhead | default: biz_name -%}
   <meta name="description" content="{{ summary | strip_html | truncate: 160 | escape }}">
+  {%- if page.redirect_to %}
+  <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+  {%- endif %}
   {%- include theme-head.html %}
   {%- if site.url.size > 0 and preview_on == false -%}
     <link rel="canonical" href="{{ page.url | absolute_url }}">

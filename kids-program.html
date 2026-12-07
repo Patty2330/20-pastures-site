@@ -1,0 +1,29 @@
+---
+layout: default
+title: Kids Program
+description: "The 20 Pastures kids program. Details coming soon."
+permalink: /kids-program/
+---
+{%- include resolve.html -%}
+{%- assign kids = farm.kids_program -%}
+<div class="wrap page-head">
+  <h1>Kids Program</h1>
+  {%- if kids.intro.size > 0 -%}<p class="lede">{{ kids.intro | escape }}</p>{%- endif -%}
+</div>
+
+<section class="wrap kids" aria-label="About the kids program">
+  {%- if kids.image.size > 0 -%}
+    <figure class="kids__photo">
+      <img src="{{ kids.image | relative_url }}" alt="{{ kids.image_alt | escape }}" width="1200" height="800" decoding="async">
+      <span class="sample-label">Sample photo</span>
+      {%- if kids.image_credit.size > 0 -%}<figcaption class="photo-credit">Photo: {{ kids.image_credit | escape }} / Unsplash</figcaption>{%- endif -%}
+    </figure>
+  {%- endif -%}
+  <div class="kids__text card">
+    <h2>Details coming soon</h2>
+    {%- if kids.body.size > 0 -%}<p>{{ kids.body | escape }}</p>{%- endif -%}
+    <h2 id="donate-title">Support the program</h2>
+    <p id="donate-note">{{ kids.donate_note | default: "Donations are not open yet." | escape }}</p>
+    <p><button class="btn btn--primary" type="button" aria-disabled="true" aria-describedby="donate-note">{{ kids.donate_label | default: "Donations coming soon" | escape }}</button></p>
+  </div>
+</section>

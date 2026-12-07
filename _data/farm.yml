@@ -1,16 +1,41 @@
 # Farm details used across the pages. Edit in Pages CMS under "Farm details".
 tagline: "Meat & eggs"
 motto: "Know Thy Farmer"
+# Shown with the phone (order strip, order cards) only once site.yml has a
+# confirmed phone. While the phone is empty it does not render.
 order_line: "Text or Call for all orders!"
-facebook_url: "https://www.facebook.com/people/20-Pastures/61577051363147/"
+# Pending owner confirmation, not shown: the Facebook page found in public
+# listings was https://www.facebook.com/people/20-Pastures/61577051363147/
+# Put it back only after the owner confirms it.
+facebook_url: ""
+# Shown on Contact (and in the footer) while there is no confirmed phone,
+# email, or hours.
+contact_placeholder: "Phone, email and hours coming soon."
+# Footer credit on every page.
+credit:
+  text: "Built by Two Forks Studio"
+  url: "https://twoforksstudio.com"
 # Preview markers. Turn enabled off at launch: that removes the noindex tag,
-# the preview form note, and the preview credit line.
+# the preview form note, and the preview line in the footer.
 preview:
   enabled: true
-  credit: "Preview site by Two Forks Studio"
-  credit_link_label: "twoforksstudio.com"
-  credit_link_url: "https://twoforksstudio.com"
+  note: "This is a preview site."
 # Logo, shown on a white tile (it has a white background) in the header,
 # on About, and on any product without its own photo.
 logo: "/images/logo.jpg"
-logo_alt: "20 Pastures logo: green silhouettes of a hen, chicks, and a rooster above the words 20 Pastures."
+logo_alt: "20 Pastures logo: green silhouettes of birds above the words 20 Pastures."
+# Kids Program page (/kids-program/). Placeholder words until the owner
+# sends real details. Do not add dates, ages, prices, or counts until then.
+kids_program:
+  intro: "The 20 Pastures kids program. Details are coming soon."
+  body: "We are getting the kids program ready to share. Check back here for what it is, who it is for, and how to join."
+  donate_label: "Donations coming soon"
+  donate_note: "Donations are not open yet. This button does not take payments."
+  image: "/images/stock/stock-kids-goat.jpg"
+  image_alt: "A hand offering food to a small white and brown goat with a red collar at a wooden fence."
+  image_credit: "@thorai9akira"
+# Pickup page (/pickup/). Leave times empty to show "coming soon".
+pickup:
+  line: "Pickups are as scheduled."
+  times_label: "Pickup days and times"
+  times: ""
