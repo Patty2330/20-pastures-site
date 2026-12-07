@@ -20,7 +20,7 @@ bundle exec jekyll serve --host 0.0.0.0 --port 4000
 
 ## Quick start
 
-When the preset already exists, use the commands in New client step 2. Open `http://localhost:4000`. `npm test` runs the contrast, niche, phone, and scaffold tests. `npm run check` also builds the site and checks the HTML.
+When the preset already exists, use the commands in New client step 2. Open `http://localhost:4000`. `npm test` runs the contrast, niche, phone, and scaffold tests. `npm run lint` syntax-checks the JavaScript with `node --check` (no packages). `npm run check` runs the lint and tests, then builds the site and checks the HTML.
 
 Optional flags on `scripts/new-site.js`: `--email`, `--city`, `--service-area "Town A, Town B"`, `--out path.yml`. The default output is `_data/site.yml`. A niche can be a preset slug (`plumbing`) or a lead category from the design notes (`Plumbing / home repair`). An unknown niche is rejected. A blank or unknown niche in `site.yml` itself falls back to the **contractor** preset so the site still builds.
 

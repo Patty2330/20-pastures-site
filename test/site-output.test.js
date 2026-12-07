@@ -234,6 +234,52 @@ describe("built site", () => {
     }
   });
 
+  it("opts in to view transitions inline at the top of <head> and keeps forwarding pages out of them", () => {
+    // From site.css the opt-in lost a race with the stylesheet load on
+    // phones, and Chrome aborted the transition with a page error. Both
+    // pages of a navigation must opt in, so a forwarding page opts out and
+    // every other page skips its transition when leaving for one.
+    // test/view-transition-browser.test.js checks the behavior in Chromium.
+    const css = fs.readFileSync(path.join(dest, "assets", "css", "site.css"), "utf8");
+    assert.ok(!/@view-transition/.test(css), "site.css has a @view-transition rule; keep the opt-in in the layout");
+    const forwards = Object.keys(html).filter((rel) => html[rel].includes('http-equiv="refresh"'));
+    assert.deepEqual(forwards, ["pickup-delivery/index.html"]);
+    const forwardUrls = forwards.map((rel) => `${baseurl}/${rel.slice(0, -"index.html".length)}`);
+    for (const [rel, page] of Object.entries(html)) {
+      const head = page.slice(0, page.indexOf("</head>"));
+      const rules = head.match(/@view-transition \{[^}]*\}/g) || [];
+      if (forwards.includes(rel)) {
+        assert.deepEqual(rules, ["@view-transition { navigation: none; }"], `${rel}: forwarding page opts out`);
+        assert.doesNotMatch(head, /pageswap/, rel);
+        continue;
+      }
+      assert.deepEqual(rules, ["@view-transition { navigation: auto; }"], `${rel}: one opt-in`);
+      const optIn = head.indexOf(
+        "<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>"
+      );
+      assert.ok(optIn > 0, `${rel}: opts in only when motion is allowed`);
+      assert.ok(optIn < head.indexOf('<meta name="viewport"'), `${rel}: opt-in before the viewport meta`);
+      assert.ok(optIn < head.indexOf(`${baseurl}/assets/css/site.css`), `${rel}: opt-in before site.css`);
+      const skip = head.match(/addEventListener\("pageswap"[\s\S]*?skipTransition\(\);[\s\S]*?\}\)\((\[[^\]]*\])\);/);
+      assert.ok(skip, `${rel}: skips the transition when leaving for a forwarding page`);
+      assert.deepEqual(JSON.parse(skip[1]), forwardUrls, `${rel}: forwarding page list`);
+    }
+  });
+
+  it("asks for order-list quantities in text fields the script can read", () => {
+    // A number field hid a typed "." from the script ("1.5" read as 15).
+    // assets/js/site.js accepts only whole numbers; the rest falls back.
+    const shop = html["shop/index.html"];
+    const fields = [...shop.matchAll(/<input[^>]*data-order-qty="([a-z0-9-]+)"[^>]*>/g)];
+    assert.deepEqual(fields.map((m) => m[1]), ["pork", "beef", "eggs"]);
+    for (const [tag] of fields) {
+      assert.match(tag, /type="text"/, tag);
+      assert.match(tag, /inputmode="numeric"/, tag);
+      assert.match(tag, /pattern="\[0-9\]\*"/, tag);
+    }
+    assert.doesNotMatch(shop, /type="number"/);
+  });
+
   it("prefixes every internal link with the baseurl, and each one resolves", () => {
     assert.match(baseurl, /^\/[a-z0-9-]+$/);
     for (const [rel, page] of Object.entries(html)) {

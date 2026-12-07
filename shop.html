@@ -48,7 +48,7 @@ permalink: /shop/
                 <input type="checkbox" id="order-{{ pid }}" data-order-item="{{ pid }}" data-name="{{ p.name | escape }}">
                 <label for="order-{{ pid }}">{{ p.name | escape }}</label>
                 <label class="order-row__qty-label" for="order-{{ pid }}-qty">How many<span class="visually-hidden"> ({{ p.name | escape }})</span></label>
-                <input class="order-row__qty" type="number" id="order-{{ pid }}-qty" data-order-qty="{{ pid }}" min="1" max="99" step="1" value="1" inputmode="numeric">
+                <input class="order-row__qty" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" id="order-{{ pid }}-qty" data-order-qty="{{ pid }}" value="1">
               </li>
             {%- endfor -%}
           </ul>

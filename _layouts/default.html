@@ -3,6 +3,43 @@
 <html lang="{{ biz.lang | default: 'en' }}" data-niche="{{ slug }}" data-layout="{{ layout_variant }}" data-hero="{{ hero_style }}">
 <head>
   <meta charset="utf-8">
+  {%- comment -%}
+    Cross-document view transitions run only when both pages opt in. If one
+    side does not, Chrome aborts with a page error ("Transition was aborted
+    because of invalid state. ViewTransition opt-in disabled").
+    - The opt-in sits here, inline and first in <head>, not in the main
+      stylesheet. There it raced the stylesheet load: a style pass before
+      the stylesheet arrived read the new page as opted out and aborted the
+      transition, on most phone navigations and now and then on others.
+    - A forwarding page (redirect_to) takes no part from either side: it
+      opts out, and every other page skips its transition when leaving for
+      one ("pageswap"), so neither end of that navigation errors.
+  {%- endcomment -%}
+  {%- if page.redirect_to %}
+  <style>@view-transition { navigation: none; }</style>
+  {%- else %}
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {%- assign forward_urls = "" | split: "" -%}
+    {%- for p in site.pages -%}
+      {%- if p.redirect_to -%}
+        {%- assign forward_url = p.url | relative_url -%}
+        {%- assign forward_urls = forward_urls | push: forward_url -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if forward_urls.size > 0 %}
+  <script>
+    (function (forwards) {
+      addEventListener("pageswap", function (event) {
+        var entry = event.activation && event.activation.entry;
+        if (!event.viewTransition || !entry || !entry.url) return;
+        var to = new URL(entry.url).pathname;
+        if (to.slice(-11) === "/index.html") to = to.slice(0, -10);
+        if (forwards.indexOf(to) !== -1) event.viewTransition.skipTransition();
+      });
+    })({{ forward_urls | jsonify }});
+  </script>
+    {%- endif %}
+  {%- endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if preview_on %}
   <meta name="robots" content="noindex, nofollow">
@@ -74,13 +111,6 @@
     :root[data-theme="dark"] {
       {{- dark_vars }}
     }
-    {%- if page.redirect_to %}
-    /* Forwarding page: the instant meta refresh would abort a view
-       transition (console error), so this page opts out of them. */
-    @view-transition {
-      navigation: none;
-    }
-    {%- endif %}
   </style>
 </head>
 <body>

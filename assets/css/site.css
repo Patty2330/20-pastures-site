@@ -1692,9 +1692,9 @@ textarea {
     transform: translate(-1px, -1px);
   }
 
-  @view-transition {
-    navigation: auto;
-  }
+  /* The cross-document view-transition opt-in is inline at the top of
+     <head> in _layouts/default.html, not here: from this file it lost a
+     race with the stylesheet load on phones (see the note there). */
 }
 
 @media (prefers-reduced-motion: reduce) {

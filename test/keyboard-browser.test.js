@@ -7,9 +7,11 @@
 //    order-list quantity, "Clear list", and footer link must end up fully on
 //    screen and fully above `nav.tabs` once the browser has scrolled it into
 //    view (html scroll-padding-bottom: var(--bar-offset) on phones).
-// 2. Order-list quantities: numbers clamp to 1..99, and an empty or
-//    unreadable entry goes back to the last valid number without changing
-//    the list.
+// 2. Order-list quantities: whole numbers clamp to 1..99, and any other
+//    entry (blank, letters, a decimal such as "1.5" or ".5", a ","), typed
+//    or pasted, goes back to the last valid number without changing the
+//    list. A number field silently dropped the "." ("1.5" became 51), so
+//    the field is text with a numeric keypad.
 //
 // Builds the site into a temp folder and serves it on 127.0.0.1 under the
 // baseurl. Needs Playwright with Chromium, which is not a dependency of this
@@ -232,7 +234,7 @@ describe("phone keyboard checks in a browser", { skip }, () => {
       const page = await setup();
       try {
         const qty = page.locator("#order-pork-qty");
-        for (const [typed, want] of [["0", "1"], ["-1", "1"], ["100", "99"], ["12", "12"]]) {
+        for (const [typed, want] of [["0", "1"], ["-1", "1"], ["-3", "1"], ["100", "99"], ["12", "12"]]) {
           await typeInto(page, qty, typed);
           assert.equal(await qty.inputValue(), want, `typed ${typed}`);
           assert.deepEqual(await stored(page), { pork: Number(want) }, `typed ${typed}`);
@@ -249,21 +251,21 @@ describe("phone keyboard checks in a browser", { skip }, () => {
         await typeInto(page, qty, "100");
         assert.equal(await qty.inputValue(), "99");
 
-        // Letters (Chromium does not even let them into a number field).
+        // Letters.
         await typeInto(page, qty, "abc");
         assert.equal(await qty.inputValue(), "99", "letters keep 99");
         assert.deepEqual(await stored(page), { pork: 99 });
 
-        // Text the field cannot read as a number: a lone "-" reports value "".
+        // A lone "-" is not a number.
         await typeInto(page, qty, "-");
         assert.equal(await qty.inputValue(), "99", "- keeps 99");
         assert.deepEqual(await stored(page), { pork: 99 });
 
-        // "5e": the 5 was a valid number when typed, so the field goes back
-        // to 5 once the "e" makes it unreadable.
+        // "5e" is not a whole number either. The "5" on the way does not
+        // count: the whole entry goes back to 99.
         await typeInto(page, qty, "5e");
-        assert.equal(await qty.inputValue(), "5", "5e keeps 5");
-        assert.deepEqual(await stored(page), { pork: 5 });
+        assert.equal(await qty.inputValue(), "99", "5e keeps 99");
+        assert.deepEqual(await stored(page), { pork: 99 });
 
         // An emptied field leaves room to type a new number.
         await qty.click();
@@ -287,7 +289,7 @@ describe("phone keyboard checks in a browser", { skip }, () => {
         assert.equal(await qty.inputValue(), "7", "unticked, empty keeps 7");
         assert.deepEqual(await stored(page), {}, "unticked, empty does not tick");
 
-        // Browsers that let letters in report value "" (as Firefox does).
+        // Letters set in one go (autofill, a script) are read the same way.
         await qty.evaluate((el) => {
           el.focus();
           el.value = "abc";
@@ -302,6 +304,63 @@ describe("phone keyboard checks in a browser", { skip }, () => {
         await typeInto(page, beef, "");
         assert.equal(await beef.inputValue(), "1", "fresh field, empty is 1");
         assert.deepEqual(await stored(page), {});
+      } finally {
+        await page.close();
+      }
+    });
+
+    it("a decimal, typed or pasted, goes back to the last valid number", async () => {
+      const page = await setup();
+      try {
+        const qty = page.locator("#order-pork-qty");
+        await typeInto(page, qty, "5");
+        assert.equal(await qty.inputValue(), "5");
+        assert.deepEqual(await stored(page), { pork: 5 });
+
+        // Clear the field, type, then Tab away. A number field dropped the
+        // "." here ("1.5" became 51, "2.75" 99, ".5" 1).
+        for (const typed of ["1.5", "2.75", ".5", "3.0", "5.", "1,5", ",", "."]) {
+          await qty.click();
+          await qty.evaluate((el) => el.select());
+          await page.keyboard.press("Backspace");
+          await page.keyboard.type(typed);
+          await page.keyboard.press("Tab");
+          assert.equal(await qty.inputValue(), "5", `typed ${typed}`);
+          assert.deepEqual(await stored(page), { pork: 5 }, `typed ${typed}`);
+        }
+
+        // Pasted text (one insert, as a paste does) is read the same way.
+        for (const pasted of ["3.2", "1.5", "12abc"]) {
+          await qty.click();
+          await qty.evaluate((el) => el.select());
+          await page.keyboard.insertText(pasted);
+          await page.keyboard.press("Tab");
+          assert.equal(await qty.inputValue(), "5", `pasted ${pasted}`);
+          assert.deepEqual(await stored(page), { pork: 5 }, `pasted ${pasted}`);
+        }
+
+        // While a bad entry is still being typed, the field keeps the text
+        // and the list already shows the number it will go back to.
+        await qty.click();
+        await qty.evaluate((el) => el.select());
+        await page.keyboard.type("1.");
+        assert.equal(await qty.inputValue(), "1.", "the typed text stays while typing");
+        assert.deepEqual(await stored(page), { pork: 5 }, "list during a bad entry");
+        assert.match(await page.locator("[data-order-preview]").textContent(), /Pork x 5/);
+        await page.keyboard.press("Tab");
+        assert.equal(await qty.inputValue(), "5");
+
+        // A whole number after all that still works.
+        await typeInto(page, qty, "12");
+        assert.equal(await qty.inputValue(), "12");
+        assert.deepEqual(await stored(page), { pork: 12 });
+
+        // An unticked product: a decimal does not tick it.
+        const beef = page.locator("#order-beef-qty");
+        await typeInto(page, beef, "2.5");
+        assert.equal(await beef.inputValue(), "1", "fresh field keeps 1");
+        assert.deepEqual(await stored(page), { pork: 12 }, "beef stays unticked");
+        assert.equal(await page.locator("#order-beef").isChecked(), false);
       } finally {
         await page.close();
       }
