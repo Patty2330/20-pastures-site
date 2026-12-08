@@ -20,6 +20,7 @@ title: Home
         <a class="btn btn--light" href="{{ call_href }}">{% include icon.html name="phone" px=20 %}Call {{ biz.phone | escape }}</a>
       {%- endif -%}
       <a class="btn btn--light" href="{{ '/shop/' | relative_url }}">{{ biz.hero.cta | default: "See the shop" | escape }}</a>
+      <a class="btn btn--light" href="{{ '/pickup/' | relative_url }}">{% include icon.html name="clock" px=20 %}Pickup</a>
     </div>
   </div>
   {%- if biz.hero.image.size > 0 -%}
@@ -33,9 +34,9 @@ title: Home
 </section>
 
 <section class="wrap tiles" aria-label="Quick links">
-  <a class="tile tile--mint" href="{{ '/contact/' | relative_url }}">
-    <span class="tile__icon">{% include icon.html name="phone" px=24 %}</span>
-    <span><small>How to order</small><b>Text or call {{ biz.phone | escape }}</b></span>
+  <a class="tile tile--mint" href="{{ '/pickup/' | relative_url }}">
+    <span class="tile__icon">{% include icon.html name="clock" px=24 %}</span>
+    <span><small>Pickup</small><b>{{ farm.pickup.line | default: "Pickup details coming soon." | escape }}</b></span>
   </a>
   <a class="tile tile--soft" href="{{ '/events/' | relative_url }}">
     <span class="tile__icon">{% include icon.html name="calendar" px=24 %}</span>
@@ -50,12 +51,12 @@ title: Home
     {%- if next_event -%}
       <span><small>Next event</small><b>{{ next_event.date | date: "%b %-d" }}, {{ next_event.title | escape }}</b></span>
     {%- else -%}
-      <span><small>Events</small><b>Coming soon. Follow us on Facebook.</b></span>
+      <span><small>Events</small><b>Coming soon.</b></span>
     {%- endif -%}
   </a>
-  <a class="tile tile--card" href="{{ '/pickup-delivery/' | relative_url }}">
-    <span class="tile__icon">{% include icon.html name="truck" px=24 %}</span>
-    <span><small>Pickup &amp; delivery</small><b>Text or call us to ask</b></span>
+  <a class="tile tile--card" href="{{ '/kids-program/' | relative_url }}">
+    <span class="tile__icon">{% include icon.html name="kids" px=24 %}</span>
+    <span><small>Kids Program</small><b>Details coming soon.</b></span>
   </a>
 </section>
 
@@ -75,7 +76,7 @@ title: Home
             <img class="is-logo" src="{{ farm.logo | relative_url }}" alt="" width="144" height="144" loading="lazy" decoding="async">
           {%- endif -%}
           {%- assign mini_price = p.price | default: "" | append: "" | strip -%}
-          <span class="mini-product__text"><b>{{ p.name | escape }}</b><small>{% if mini_price != "" %}{{ mini_price | escape }}{% else %}Ask for current prices{% endif %}</small></span>
+          <span class="mini-product__text"><b>{{ p.name | escape }}</b><small>{% if mini_price != "" %}{{ mini_price | escape }}{% else %}Coming soon{% endif %}{% if p.sample %} · Sample photo{% endif %}</small></span>
         </a>
       </li>
     {%- endfor -%}

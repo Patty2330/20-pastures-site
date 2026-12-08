@@ -44,8 +44,12 @@
   --ink: var(--color-text);
   --line: 3px solid var(--ink);
   --wrap: 80rem;
-  /* Room under the page for the fixed phone tab bar (56px targets + padding,
-     outline, the 10px float, and the shadow) plus the iPhone home bar. */
+  /* Room under the page for the fixed phone tab bar plus the iPhone home
+     bar. The bar's top edge sits 80px above the screen bottom at 360px and
+     up (56px tabs + 2*4 padding + 2*3 outline + the 10px float; 72px under
+     360px, where the padding goes). 100px leaves 20px above it, enough for
+     the 4px focus ring and its 3px offset. Used for the page padding and for
+     scroll-padding-bottom, so focus never scrolls a control under the bar. */
   --bar-offset: calc(6.25rem + env(safe-area-inset-bottom, 0px));
   color-scheme: light;
 }
@@ -103,6 +107,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Phones: when focus (Tab) or a link scrolls something into view, stop it
+     above the fixed bottom tab bar. Reset to 0 on wider screens. */
+  scroll-padding-bottom: var(--bar-offset);
 }
 
 body {
@@ -420,8 +427,8 @@ html:not([data-theme]) .theme-toggle {
 .tabs {
   position: fixed;
   z-index: 30;
-  left: 10px;
-  right: 10px;
+  left: 6px;
+  right: 6px;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   padding: 4px;
   background: var(--tabbar);
@@ -432,7 +439,7 @@ html:not([data-theme]) .theme-toggle {
 
 .tabs ul {
   display: flex;
-  gap: 2px;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -450,13 +457,13 @@ html:not([data-theme]) .theme-toggle {
   justify-content: center;
   gap: 2px;
   min-height: 56px;
-  padding: 6px 1px;
+  padding: 6px 0;
   border-radius: 16px;
   color: var(--tab-inactive);
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   font-weight: var(--body-bold);
   line-height: 1.1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -464,6 +471,33 @@ html:not([data-theme]) .theme-toggle {
 .tabs a[aria-current="page"] {
   background: var(--pill);
   color: var(--tab-active);
+}
+
+/* Seven tabs on the narrowest phones (under 360px): a touch smaller, and
+   every target at least 44px wide down to 320px. The bar gives up its side
+   inset, padding, and gaps: 320 - 2*2 inset - 2*3 outline = 310px, / 7 =
+   44.29px a tab. The mint pill keeps its gap from the ink outline with an
+   inset ring in the bar color instead of bar padding.
+   test/templates.test.js and test/tab-targets.test.js pin this. */
+@media (max-width: 22.4rem) {
+  .tabs {
+    left: 2px;
+    right: 2px;
+    padding: 0;
+  }
+
+  .tabs ul {
+    gap: 0;
+  }
+
+  .tabs a {
+    font-size: 0.54rem;
+    letter-spacing: -0.01em;
+  }
+
+  .tabs a[aria-current="page"] {
+    box-shadow: inset 0 0 0 2px var(--tabbar);
+  }
 }
 
 .tabs a:focus-visible {
@@ -534,11 +568,16 @@ html:not([data-theme]) .theme-toggle {
 }
 
 .btn:disabled,
+.btn[aria-disabled="true"],
 fieldset:disabled .btn {
   background: var(--sold-bg);
   color: var(--sold-text);
   box-shadow: none;
   cursor: not-allowed;
+}
+
+.btn[aria-disabled="true"]:active {
+  transform: none;
 }
 
 .chip {
@@ -873,8 +912,37 @@ fieldset:disabled .btn {
 }
 
 .product__media {
+  position: relative;
+  margin: 0;
   border-bottom: var(--line);
   background: var(--surface);
+}
+
+/* "Sample photo" label on stock photos, so nobody takes them for the farm's
+   own products. Body text on the card surface (16.34:1 light, 14.25:1 dark). */
+.sample-label {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  background: var(--surface);
+  color: var(--color-text);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: var(--body-bold);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.photo-credit {
+  padding: 0.3rem 0.75rem;
+  border-top: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
 }
 
 .product__media img {
@@ -1219,6 +1287,7 @@ textarea {
   gap: 1rem;
 }
 
+.details h2,
 .details h3 {
   display: flex;
   align-items: center;
@@ -1260,6 +1329,69 @@ textarea {
   cursor: pointer;
 }
 
+.kids {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.kids__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--line);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.kids__photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.kids__text h2 + p {
+  margin-top: 0;
+}
+
+.kids__text h2:not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+.draft-note {
+  padding: 0.75rem 0.9rem;
+  background: var(--ask-bg);
+  color: var(--ask-text);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.legal ul {
+  padding-left: 1.2rem;
+}
+
+.legal .band:first-child {
+  margin-top: 0;
+}
+
+.credit-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit-list p {
+  margin: 0 0 0.25rem;
+}
+
+.credit-list a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
 .contact {
   display: grid;
   gap: 1.25rem;
@@ -1299,8 +1431,18 @@ textarea {
   text-transform: uppercase;
 }
 
-.preview-credit {
+.preview-credit,
+.photo-note {
   font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* ---------- Wider screens ---------- */
@@ -1312,6 +1454,10 @@ textarea {
 }
 
 @media (min-width: 48rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
   body {
     padding-bottom: 0;
   }
@@ -1366,6 +1512,7 @@ textarea {
     color: var(--color-text);
     font-size: 0.82rem;
     letter-spacing: 0.04em;
+    white-space: nowrap;
   }
 
   .tabs a[aria-current="page"] {
@@ -1411,6 +1558,15 @@ textarea {
   .about {
     grid-template-columns: minmax(12rem, 20rem) 1fr;
     gap: 2rem;
+  }
+
+  .kids {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+  }
+
+  .site-footer__meta .footer-links {
+    justify-content: flex-end;
   }
 
   .details__grid {
@@ -1479,7 +1635,7 @@ textarea {
   }
 
   .products {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
@@ -1536,9 +1692,9 @@ textarea {
     transform: translate(-1px, -1px);
   }
 
-  @view-transition {
-    navigation: auto;
-  }
+  /* The cross-document view-transition opt-in is inline at the top of
+     <head> in _layouts/default.html, not here: from this file it lost a
+     race with the stylesheet load on phones (see the note there). */
 }
 
 @media (prefers-reduced-motion: reduce) {

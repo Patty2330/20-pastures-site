@@ -1,0 +1,36 @@
+---
+layout: default
+title: Credits
+description: "Photo and font credits for this site."
+permalink: /credits/
+---
+{%- include resolve.html -%}
+{%- assign credits = site.data.photo_credits -%}
+<div class="wrap page-head narrow">
+  <h1>Credits</h1>
+  <p class="lede">Photos marked "Sample photo" are free stock photos from Unsplash. They are not photos of the farm's own products.</p>
+</div>
+
+<section class="wrap narrow band" aria-labelledby="stock-title">
+  <h2 id="stock-title">Stock photos</h2>
+  <ul class="credit-list">
+    {%- for c in credits.photos -%}
+      <li class="card">
+        <p><b>{{ c.shows | escape }}</b></p>
+        <p>Used on: {{ c.used | escape }}</p>
+        <p>Photo: {{ c.photographer | escape }} / <a href="{{ c.source | escape }}">Unsplash<span class="visually-hidden"> photo page for {{ c.shows | escape }}</span></a></p>
+        <p>License: <a href="{{ credits.license_url | escape }}">{{ credits.license | escape }}</a></p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+<section class="wrap narrow band" aria-labelledby="farm-photos-title">
+  <h2 id="farm-photos-title">Farm photos</h2>
+  <p>The other photos on this site, and the logo, are the farm's own.</p>
+</section>
+
+<section class="wrap narrow band" aria-labelledby="fonts-title">
+  <h2 id="fonts-title">Fonts</h2>
+  <p>Alfa Slab One and Work Sans, both under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>. The font files are served from this site.</p>
+</section>

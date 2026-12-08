@@ -1,5 +1,7 @@
 # Pages CMS. Owners edit business content in _data/site.yml, and the farm
-# details, products, and events in _data/farm.yml, products.yml, events.yml.
+# details (including the Kids Program and Pickup page words), products,
+# events, and stock-photo credits in _data/farm.yml, products.yml,
+# events.yml, and photo_credits.yml.
 # https://pagescms.org
 
 media:
@@ -68,8 +70,7 @@ content:
       - name: phone
         label: Phone
         type: string
-        required: true
-        description: Displayed as typed. The call link uses digits only.
+        description: Leave empty until the owner confirms the number. While it is empty, no call or text links show. Displayed as typed; the call link uses digits only.
       - name: email
         label: Email
         type: string
@@ -86,6 +87,7 @@ content:
           - name: region
             label: State or region
             type: string
+            description: Leave empty until the owner confirms where the farm is.
           - name: postal_code
             label: Postal code
             type: string
@@ -93,7 +95,7 @@ content:
         label: Service area
         type: string
         list: true
-        description: Towns you deliver to, shown on Pickup & Delivery. Leave empty until delivery areas are confirmed.
+        description: Not shown on this site. Leave empty.
       - name: hours
         label: Hours
         type: object
@@ -230,10 +232,25 @@ content:
       - name: order_line
         label: Order line
         type: string
-        description: Shown with the phone at the top of every page.
+        description: Shown with the phone at the top of every page, only once a confirmed phone is filled in.
       - name: facebook_url
         label: Facebook page link
         type: string
+        description: Leave empty until the owner confirms the page. While it is empty, no Facebook links show.
+      - name: contact_placeholder
+        label: Contact placeholder
+        type: string
+        description: Shown on Contact and in the footer while there is no confirmed phone.
+      - name: credit
+        label: Footer credit
+        type: object
+        fields:
+          - name: text
+            label: Credit text
+            type: string
+          - name: url
+            label: Credit link
+            type: string
       - name: preview
         label: Preview markers
         type: object
@@ -241,15 +258,9 @@ content:
           - name: enabled
             label: Preview site
             type: boolean
-            description: On hides the site from search engines, switches the message form off, and shows the preview credit. Turn off at launch.
-          - name: credit
-            label: Preview credit
-            type: string
-          - name: credit_link_label
-            label: Credit link text
-            type: string
-          - name: credit_link_url
-            label: Credit link
+            description: On hides the site from search engines, switches the message form off, and shows the preview note. Turn off at launch.
+          - name: note
+            label: Preview note
             type: string
       - name: logo
         label: Logo
@@ -258,6 +269,49 @@ content:
         label: Logo description
         type: string
         required: true
+      - name: kids_program
+        label: Kids Program page
+        type: object
+        description: Use only real details. Do not add dates, ages, prices, or counts until the owner gives them.
+        fields:
+          - name: intro
+            label: Intro line
+            type: string
+          - name: body
+            label: Page text
+            type: text
+          - name: donate_label
+            label: Donate button label
+            type: string
+            description: The button is a placeholder and cannot take money.
+          - name: donate_note
+            label: Donate note
+            type: string
+          - name: image
+            label: Photo
+            type: image
+          - name: image_alt
+            label: Photo description
+            type: string
+            required: true
+          - name: image_credit
+            label: Photographer (stock photos only)
+            type: string
+            description: Leave empty for the farm's own photo.
+      - name: pickup
+        label: Pickup page
+        type: object
+        fields:
+          - name: line
+            label: Pickup line
+            type: string
+          - name: times_label
+            label: Days and times label
+            type: string
+          - name: times
+            label: Pickup days and times
+            type: string
+            description: Leave empty to show "coming soon".
   - name: products
     label: Products
     type: file
@@ -286,11 +340,21 @@ content:
             label: Photo description
             type: string
             description: Required when there is a photo. Say what the photo shows.
+          - name: sample
+            label: Stock photo
+            type: boolean
+            description: On shows a "Sample photo" label and the credit. Turn off for the farm's own photo.
+          - name: image_credit
+            label: Photographer (stock photos only)
+            type: string
+            description: Shown under the photo with "/ Unsplash". Also list the photo in IMAGE-CREDITS.md and in Photo credits.
           - name: status
             label: Status
             type: select
             options:
               values:
+                - name: soon
+                  label: Coming soon
                 - name: ask
                   label: Ask us
                 - name: available
@@ -300,7 +364,7 @@ content:
           - name: price
             label: Price
             type: string
-            description: Optional. Leave empty unless the price is real; the card then says "Ask for current prices".
+            description: Optional. Leave empty unless the price is real; the card then says "Price coming soon".
   - name: events
     label: Events
     type: file
@@ -337,3 +401,42 @@ content:
           - name: link
             label: Link (RSVP or details)
             type: string
+  - name: photo_credits
+    label: Photo credits
+    type: file
+    path: _data/photo_credits.yml
+    format: yaml
+    fields:
+      - name: photos
+        label: Stock photos
+        type: object
+        description: Every stock photo on the site, shown on the Credits page. Keep IMAGE-CREDITS.md in step.
+        list:
+          collapsible:
+            summary: "{shows}"
+        fields:
+          - name: file
+            label: Photo
+            type: image
+            required: true
+          - name: shows
+            label: What it shows
+            type: string
+            required: true
+          - name: used
+            label: Where it is used
+            type: string
+          - name: photographer
+            label: Photographer
+            type: string
+            required: true
+          - name: source
+            label: Source page link
+            type: string
+            required: true
+      - name: license
+        label: License
+        type: string
+      - name: license_url
+        label: License link
+        type: string

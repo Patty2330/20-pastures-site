@@ -1,0 +1,46 @@
+---
+layout: default
+title: Pickup
+description: "Pickups are as scheduled. Pickup days and times coming soon."
+permalink: /pickup/
+---
+{%- include resolve.html -%}
+{%- assign pickup = farm.pickup -%}
+<div class="wrap page-head">
+  <h1>Pickup</h1>
+  <p class="lede">{{ pickup.line | default: "Pickups are as scheduled." | escape }}</p>
+</div>
+
+<div class="wrap">
+  {%- include order-card.html -%}
+</div>
+
+<section class="wrap band details" aria-labelledby="when-title">
+  <div class="details__grid">
+    <div class="card">
+      <h2 id="when-title">{% include icon.html name="clock" %} When to pick up</h2>
+      {%- if pickup.times.size > 0 -%}
+        <p><strong>{{ pickup.times_label | default: "Pickup days and times" | escape }}:</strong> {{ pickup.times | escape }}</p>
+      {%- elsif biz.hours.size > 0 -%}
+        <dl class="hours">
+          {%- for row in biz.hours -%}
+            <div><dt>{{ row.days | escape }}</dt><dd>{{ row.time | escape }}</dd></div>
+          {%- endfor -%}
+        </dl>
+      {%- else -%}
+        <p><strong>{{ pickup.times_label | default: "Pickup days and times" | escape }}:</strong> coming soon.</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if biz.faqs.size > 0 -%}
+<section class="wrap band" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faqs">
+    {%- for item in biz.faqs -%}
+      <details class="faq card"><summary>{{ item.question | escape }}</summary><p>{{ item.answer | escape }}</p></details>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}

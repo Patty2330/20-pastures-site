@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Events
-description: "Events at the farm are coming soon. Follow us on Facebook for news."
+description: "Events at 20 Pastures are coming soon."
 permalink: /events/
 ---
 {%- include resolve.html -%}
@@ -35,13 +35,13 @@ permalink: /events/
         {%- endfor -%}
       </ul>
     </section>
-    <p>{% include facebook-button.html %}</p>
+    {%- if farm.facebook_url.size > 0 -%}<p>{% include facebook-button.html %}</p>{%- endif -%}
   {%- else -%}
     <section class="soon on-soft" aria-labelledby="soon-title">
       <span class="soon__icon">{% include icon.html name="calendar" px=40 %}</span>
       <h2 id="soon-title">Events coming soon.</h2>
-      <p>Follow us on Facebook for farm news and the first dates.</p>
-      <p>{% include facebook-button.html class="btn--primary" %}</p>
+      <p>Check back here for the first dates.</p>
+      {%- if farm.facebook_url.size > 0 -%}<p>{% include facebook-button.html class="btn--primary" %}</p>{%- endif -%}
     </section>
   {%- endif -%}
 </div>

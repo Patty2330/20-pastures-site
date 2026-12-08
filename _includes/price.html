@@ -1,10 +1,10 @@
 {%- comment -%}
   A product price only when the owner typed a real one. Otherwise the card
-  asks the visitor to ask. Never show an invented number.
+  says the price is coming soon. Never show an invented number.
 {%- endcomment -%}
 {%- assign price = include.price | default: "" | append: "" | strip -%}
 {%- if price != "" -%}
 <p class="product__price">{{ price | escape }}</p>
 {%- else -%}
-<p class="product__price product__price--ask">Ask for current prices</p>
+<p class="product__price product__price--ask">Price coming soon</p>
 {%- endif -%}

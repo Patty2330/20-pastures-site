@@ -1,7 +1,7 @@
 /* Order list and preview forms. No framework, no network requests.
    The order list lives only in this browser (localStorage "order-list").
-   Nothing is sent from the site: the Text button opens the visitor's
-   messages app with an sms: link and the order filled in. */
+   Nothing is sent or paid from the site: online ordering is coming soon,
+   so the list is only a plan the visitor keeps for themselves. */
 (function () {
   "use strict";
 
@@ -19,6 +19,7 @@
   }
 
   var state = load();
+  delete state.name;
 
   function save() {
     try {
@@ -28,10 +29,46 @@
     }
   }
 
-  function clampQty(value) {
-    var n = parseInt(value, 10);
-    if (!isFinite(n) || n < 1) return 1;
-    return n > 99 ? 99 : n;
+  /* Quantities are whole numbers from 1 to 99. The field is type="text"
+     (inputmode="numeric") so the script sees exactly what was typed: a
+     number field hides a typed "." and reads "1.5" as 15. A whole number
+     (with or without a sign) is clamped to 1..99. Anything else is not a
+     quantity: a decimal, "," or ".", letters, a lone "-", or blank. */
+  function parseQty(value) {
+    var text = String(value).trim();
+    if (!/^[-+]?[0-9]+$/.test(text)) return null;
+    var n = parseInt(text, 10);
+    return n < 1 ? 1 : n > 99 ? 99 : n;
+  }
+
+  /* An entry runs from the first keystroke in a quantity field until the
+     visitor leaves the field. While it runs, a whole number updates the list
+     and ticks the product; anything else shows the list as it was when the
+     entry began. Leaving the field keeps the number, or puts the last valid
+     one back (1 before any), so a bad entry never changes the list. */
+  var lastQty = {}; // last kept number for each product
+  var entry = {}; // product -> { on, qty } as the current entry began
+
+  function typedQty(field) {
+    var id = field.getAttribute("data-order-qty");
+    if (!entry[id]) {
+      entry[id] = { on: Object.prototype.hasOwnProperty.call(state.items, id), qty: lastQty[id] || 1 };
+    }
+    var n = parseQty(field.value);
+    if (n !== null) state.items[id] = n;
+    else if (entry[id].on) state.items[id] = entry[id].qty;
+    else delete state.items[id];
+    return n;
+  }
+
+  function leaveQty(field) {
+    var id = field.getAttribute("data-order-qty");
+    var n = typedQty(field);
+    lastQty[id] = n !== null ? n : entry[id].qty;
+    delete entry[id];
+    field.value = String(lastQty[id]);
+    save();
+    render();
   }
 
   function count() {
@@ -73,7 +110,6 @@
   }
 
   function message() {
-    var bizName = form ? form.getAttribute("data-biz-name") : "";
     var label = names();
     var lines = [];
     Object.keys(label).forEach(function (id) {
@@ -81,16 +117,22 @@
         lines.push("- " + label[id] + " x " + state.items[id]);
       }
     });
-    var text = "Hi" + (bizName ? " " + bizName : "") + "! ";
-    text += lines.length ? "I'd like to order:\n" + lines.join("\n") : "I have a question about ordering.";
+    var text = lines.length ? lines.join("\n") : "Nothing ticked yet.";
     var note = (state.note || "").trim();
-    var name = (state.name || "").trim();
     if (note) text += "\nNotes: " + note;
-    if (name) text += "\nName: " + name;
     return text;
   }
 
   function render() {
+    if (form) {
+      // Drop items saved for products that are no longer on the Shop page,
+      // and keep saved quantities whole numbers from 1 to 99.
+      var known = names();
+      Object.keys(state.items).forEach(function (id) {
+        if (!Object.prototype.hasOwnProperty.call(known, id)) delete state.items[id];
+        else state.items[id] = parseQty(state.items[id]) || 1;
+      });
+    }
     updateBadges();
     if (!form) return;
     each("[data-order-item]", function (box) {
@@ -98,18 +140,19 @@
       var on = Object.prototype.hasOwnProperty.call(state.items, id);
       box.checked = on;
       var qty = form.querySelector('[data-order-qty="' + id + '"]');
-      if (qty && on) qty.value = String(state.items[id]);
+      // Mid-entry, leave the visitor's text alone; leaving the field
+      // settles it (see leaveQty).
+      if (!qty || entry[id]) return;
+      if (on) {
+        lastQty[id] = state.items[id];
+        qty.value = String(state.items[id]);
+      }
     });
     var noteField = form.querySelector("[data-order-note]");
-    var nameField = form.querySelector("[data-order-name]");
     if (noteField && document.activeElement !== noteField) noteField.value = state.note || "";
-    if (nameField && document.activeElement !== nameField) nameField.value = state.name || "";
     var text = message();
     each("[data-order-preview]", function (el) {
       el.textContent = text;
-    });
-    each("[data-order-send]", function (el) {
-      el.setAttribute("href", el.getAttribute("data-sms") + "?&body=" + encodeURIComponent(text));
     });
   }
 
@@ -135,38 +178,38 @@
         var id = t.getAttribute("data-order-item");
         if (t.checked) {
           var qty = form.querySelector('[data-order-qty="' + id + '"]');
-          state.items[id] = clampQty(qty ? qty.value : 1);
+          var n = qty ? parseQty(qty.value) : null;
+          state.items[id] = n !== null ? n : (lastQty[id] || 1);
         } else {
           delete state.items[id];
         }
       } else if (t.hasAttribute("data-order-qty")) {
-        var qid = t.getAttribute("data-order-qty");
-        if (t.value !== "") {
-          state.items[qid] = clampQty(t.value);
-        }
+        // Typing a number ticks the product too.
+        typedQty(t);
       } else if (t.hasAttribute("data-order-note")) {
         state.note = t.value.slice(0, 600);
-      } else if (t.hasAttribute("data-order-name")) {
-        state.name = t.value.slice(0, 80);
       }
       save();
       render();
     });
 
-    // Typing a number ticks the product too.
+    // Leaving a quantity field keeps a whole number (clamped to 1..99) or
+    // puts the last valid number back and leaves the list as it was.
     form.addEventListener("change", function (event) {
+      if (event.target.hasAttribute("data-order-qty")) leaveQty(event.target);
+    });
+
+    // No "change" fires when the text ends as it began (typed, then undone).
+    form.addEventListener("focusout", function (event) {
       var t = event.target;
-      if (t.hasAttribute("data-order-qty")) {
-        t.value = String(clampQty(t.value));
-        state.items[t.getAttribute("data-order-qty")] = clampQty(t.value);
-        save();
-        render();
-      }
+      if (t.hasAttribute("data-order-qty") && entry[t.getAttribute("data-order-qty")]) leaveQty(t);
     });
 
     each("[data-order-clear]", function (btn) {
       btn.addEventListener("click", function () {
         state = { items: {} };
+        lastQty = {};
+        entry = {};
         save();
         each("[data-order-qty]", function (q) {
           q.value = "1";

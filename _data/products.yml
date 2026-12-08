@@ -1,28 +1,33 @@
 # Products on the Shop page and the order list.
-# Leave price empty unless it is real; the card then says "Ask for current prices".
-# status: ask, available, or sold_out. Use only photos that show the product.
+# Products and prices are coming later. Leave price empty unless it is real;
+# the card then says "Price coming soon".
+# status: soon, ask, available, or sold_out.
+# The farm has no product photos yet, so the cards use free stock photos from
+# Unsplash (credits in IMAGE-CREDITS.md and on /credits/). sample: true shows
+# the "Sample photo" label. Swap in the farm's own photo and set sample to
+# false once the owner sends one.
 products:
   - name: "Pork"
-    summary: "Ask which cuts are available."
-    image: "/images/piglets.jpg"
-    image_alt: "A litter of striped piglets asleep in a row on dry leaves and dirt."
-    status: "ask"
+    summary: ""
+    image: "/images/stock/stock-pork.jpg"
+    image_alt: "Sliced raw pork on a pale green tray."
+    sample: true
+    image_credit: "KWON JUNHO"
+    status: "soon"
     price: ""
   - name: "Beef"
-    summary: "Ask which cuts are available."
-    image: "/images/cattle.jpg"
-    image_alt: "Red and white cattle grazing on open grassland at sunset."
-    status: "ask"
-    price: ""
-  - name: "Chicken"
-    summary: "Ask what is available."
-    image: ""
-    image_alt: ""
-    status: "ask"
+    summary: ""
+    image: "/images/stock/stock-beef.jpg"
+    image_alt: "Two raw steaks on a dark board with garlic, rosemary, and a knife."
+    sample: true
+    image_credit: "Sergey Kotenev"
+    status: "soon"
     price: ""
   - name: "Eggs"
     summary: "In cartons branded The 20 Pastures Breakfast Experience."
-    image: "/images/eggs.jpg"
-    image_alt: "Cartons of white and brown eggs and a basket of brown eggs on a patio table, beside a tote bag printed with The 20 Pastures Breakfast Experience."
-    status: "ask"
+    image: "/images/stock/stock-eggs.jpg"
+    image_alt: "Rows of brown eggs in a cardboard egg tray."
+    sample: true
+    image_credit: "Erol Ahmed"
+    status: "soon"
     price: ""

@@ -6,6 +6,6 @@ permalink: /thanks/
 {%- include resolve.html -%}
 <div class="wrap page-head narrow">
   <h1>Thanks for your message</h1>
-  <p class="lede">The farm replies by text or call. For anything quick, text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.</p>
+  <p class="lede">The farm will get back to you.{% if call_href.size > 0 %} For anything quick, text or call <a href="{{ call_href }}">{{ biz.phone | escape }}</a>.{% endif %}</p>
   <p class="btn-row"><a class="btn btn--primary" href="{{ '/' | relative_url }}">Back to Home</a><a class="btn btn--quiet" href="{{ '/shop/' | relative_url }}">See the shop</a></p>
 </div>
