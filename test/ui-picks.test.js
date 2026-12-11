@@ -1,7 +1,8 @@
 "use strict";
 
 // The five UI picks (plain HTML and CSS, no new library):
-// 1. "How ordering works" steps on Pickup and Shop (_includes/order-steps.html)
+// 1. "How ordering works" steps on Pickup and Shop (_includes/order-steps.html),
+//    only once a confirmed phone is set (like the order card)
 // 2. Hero underline swash under one headline phrase (_includes/hero-headline.html)
 // 3. Kids Program photo-plus-text split with the placeholder donate button
 // 4. Decorative squiggle arrow beside the Shop order list (wide screens only)
@@ -76,6 +77,23 @@ function renderHeadline(text, highlight) {
   return execFileSync("bundle", ["exec", "ruby", "-e", script], {
     cwd: root,
     input: JSON.stringify({ include }),
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "ignore"],
+  });
+}
+
+/** Render an include on its own with real Liquid and the given variables. */
+function renderInclude(name, vars) {
+  const script = [
+    'require "liquid"',
+    'require "json"',
+    `source = File.read("_includes/${name}", encoding: "UTF-8")`,
+    'data = JSON.parse(STDIN.read.force_encoding("UTF-8"))',
+    "print Liquid::Template.parse(source).render!(data)",
+  ].join("\n");
+  return execFileSync("bundle", ["exec", "ruby", "-e", script], {
+    cwd: root,
+    input: JSON.stringify(vars),
     encoding: "utf8",
     stdio: ["pipe", "pipe", "ignore"],
   });
@@ -158,53 +176,75 @@ after(() => {
 });
 
 describe("pick 1: how ordering works", () => {
-  it("renders three numbered steps on Pickup and Shop while the phone is empty", () => {
+  it("shows no steps on Pickup or Shop while the phone is empty, like the order card", () => {
     assert.equal(site.phone, "", "the repo's phone stays empty");
     for (const rel of ["pickup/index.html", "shop/index.html"]) {
-      const steps = stepsOf(plain[rel]);
+      const page = plain[rel];
+      assert.equal(stepsOf(page), null, `${rel}: no steps block`);
+      assert.doesNotMatch(page, /order-steps|How ordering works|class="steps"|class="step"/, `${rel}: no steps markup`);
+      assert.doesNotMatch(page, /Get in touch to order/, `${rel}: no contact invitation`);
+      assert.doesNotMatch(page, /class="order-card"/, `${rel}: no order card either`);
+    }
+  });
+
+  it("keeps no no-phone branch in the include: it renders nothing without a phone", () => {
+    const source = fs.readFileSync(path.join(root, "_includes", "order-steps.html"), "utf8");
+    assert.doesNotMatch(source, /Get in touch|contact_placeholder/, "no fallback wording");
+    assert.match(source, /^\{%- comment -%\}[\s\S]*?\{%- endcomment -%\}\n\{%- if call_href\.size > 0 -%\}/, "guarded first");
+    assert.match(source, /\{%- endif -%\}\n$/, "guard closes the file");
+    for (const call_href of ["", null]) {
+      assert.equal(renderInclude("order-steps.html", { call_href, farm }), "", `call_href ${JSON.stringify(call_href)}`);
+    }
+    for (const rel of ["pickup.html", "shop.html"]) {
+      const page = fs.readFileSync(path.join(root, rel), "utf8");
+      assert.match(page, /\{%- if call_href\.size > 0 -%\}\s*\{%- include order-steps\.html/, `${rel}: guarded include`);
+    }
+  });
+
+  it("renders three numbered steps on Pickup and Shop once a phone is set", () => {
+    for (const rel of ["pickup/index.html", "shop/index.html"]) {
+      const steps = stepsOf(phoned[rel]);
       assert.ok(steps, `${rel}: steps block`);
       assert.match(steps, /<h2 id="[a-z-]+-title">How ordering works<\/h2>/, rel);
       assert.match(steps, /<ol class="steps">/, `${rel}: an ordered list`);
       assert.equal((steps.match(/<li class="step">/g) || []).length, 3, `${rel}: three steps`);
-      assert.ok(steps.includes(farm.contact_placeholder), `${rel}: contact placeholder in step 1`);
       assert.ok(steps.includes("Ask what is available and for current prices."), `${rel}: step 2`);
       assert.ok(steps.includes(farm.pickup.line), `${rel}: step 3 pickup line`);
-      // Numbers come from CSS counters, so the copy itself carries no digits.
-      assert.doesNotMatch(textOf(steps), /\d/, `${rel}: no numbers in the step copy`);
-    }
-  });
-
-  it("has no call or text link, empty link, order line, or undefined without a phone", () => {
-    for (const rel of ["pickup/index.html", "shop/index.html"]) {
-      const steps = stepsOf(plain[rel]);
-      assert.doesNotMatch(steps, /tel:|sms:/i, `${rel}: no tel/sms`);
-      assert.doesNotMatch(steps, /undefined|null|NaN/, `${rel}: no undefined`);
-      assert.doesNotMatch(steps, /href=""|href="#"|<a\b[^>]*>\s*<\/a>/, `${rel}: no empty link`);
-      assert.ok(!steps.includes(farm.order_line), `${rel}: order line waits for a confirmed phone`);
-      assert.doesNotMatch(steps, /btn--small/, `${rel}: no Text/Call buttons`);
+      assert.doesNotMatch(steps, /Get in touch|undefined|null|NaN|href=""|href="#"|<a\b[^>]*>\s*<\/a>/, rel);
+      // Numbers come from CSS counters, so the copy (less the phone) has no digits.
+      assert.doesNotMatch(textOf(steps).split(TEST_PHONE).join(" "), /\d/, `${rel}: no numbers in the step copy`);
       for (const [, href] of steps.matchAll(/href="([^"]*)"/g)) {
-        assert.ok(href.startsWith(`${baseurl}/`), `${rel}: ${href}`);
+        assert.ok(/^(tel|sms):\d+$/.test(href) || href.startsWith(`${baseurl}/`), `${rel}: ${href}`);
       }
     }
     // The Shop version links to the Pickup page with a 44px target.
-    assert.ok(stepsOf(plain["shop/index.html"]).includes(`<a class="step__more" href="${baseurl}/pickup/">`));
-    assert.doesNotMatch(stepsOf(plain["pickup/index.html"]), /step__more/);
+    assert.ok(stepsOf(phoned["shop/index.html"]).includes(`<a class="step__more" href="${baseurl}/pickup/">`));
+    assert.doesNotMatch(stepsOf(phoned["pickup/index.html"]), /step__more/);
     assert.match(rule(css, ".step__more"), /min-height:\s*44px/);
   });
 
-  it("adds Text and Call links built from the phone once one is set", () => {
+  it("adds Text and Call links to step 1 on Shop, but not on Pickup under its order card", () => {
     const tel = telHref(TEST_PHONE);
     assert.equal(tel, "tel:5555550100");
     const sms = tel.replace("tel:", "sms:");
     for (const rel of ["pickup/index.html", "shop/index.html"]) {
       const steps = stepsOf(phoned[rel]);
-      assert.ok(steps, `${rel}: steps block`);
-      assert.ok(steps.includes(farm.order_line.replace(/&/g, "&amp;")), `${rel}: order line`);
-      assert.ok(!steps.includes(farm.contact_placeholder), `${rel}: placeholder gone`);
+      const first = steps.match(/<li class="step">([\s\S]*?)<\/li>/)[1];
+      assert.ok(first.includes(farm.order_line.replace(/&/g, "&amp;")), `${rel}: order line in step 1`);
       const hrefs = [...steps.matchAll(/href="((?:tel|sms):[^"]*)"/g)].map((m) => m[1]);
-      assert.deepEqual(hrefs, [sms, tel], `${rel}: text then call, digits only`);
-      assert.ok(steps.includes(TEST_PHONE), `${rel}: the number is shown`);
-      assert.doesNotMatch(steps, /undefined|href=""/, rel);
+      if (rel === "shop/index.html") {
+        assert.deepEqual(hrefs, [sms, tel], `${rel}: text then call, digits only`);
+        assert.ok(first.includes(TEST_PHONE), `${rel}: the number is shown`);
+        assert.match(first, /class="step__links"/, rel);
+      } else {
+        assert.deepEqual(hrefs, [], `${rel}: no repeat of the order card links`);
+        assert.doesNotMatch(first, /step__links|btn/, rel);
+        // The order card right above still has them.
+        const card = phoned[rel].match(/<section class="order-card"[\s\S]*?<\/section>/);
+        assert.ok(card, `${rel}: order card`);
+        assert.ok(card[0].includes(`href="${sms}"`) && card[0].includes(`href="${tel}"`), `${rel}: card links`);
+        assert.ok(phoned[rel].indexOf("order-card") < phoned[rel].indexOf("order-steps"), `${rel}: card above steps`);
+      }
     }
   });
 

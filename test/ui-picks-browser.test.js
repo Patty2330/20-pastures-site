@@ -1,7 +1,8 @@
 "use strict";
 
 // The UI picks in a real browser (see test/ui-picks.test.js for the markup):
-// - Steps stack on phones and sit in one row on desktop.
+// - No steps while the phone is empty; with a test phone (a temp copy of
+//   the site), the steps stack on phones and sit in one row on desktop.
 // - The squiggle arrow shows only at 64rem and up, stays inside the
 //   viewport, and overlaps no text, link, button, or field.
 // - The hero swash stroke has at least 3:1 against the hero block in light
@@ -57,9 +58,17 @@ const TYPES = {
 };
 
 let dest;
-let server;
+const servers = [];
 let browser;
 let origin;
+let phoneSrc;
+let phoneDest;
+let phoneOrigin;
+
+// A test-only number in the 555 range (as in test/phone.test.js), written
+// only into a temp copy of the site.
+const TEST_PHONE = "(555) 555-0100";
+const SKIP_COPY = new Set([".git", "vendor", "node_modules", "_site", ".jekyll-cache", ".bundle"]);
 
 function hex(rgb) {
   const m = rgb.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
@@ -67,21 +76,24 @@ function hex(rgb) {
 }
 
 describe("UI picks in a browser", { skip }, () => {
-  before(async () => {
-    dest = fs.mkdtempSync(path.join(os.tmpdir(), "ui-picks-browser-"));
+  function build(source, out) {
     execFileSync(
       "bundle",
-      ["exec", "jekyll", "build", "--quiet", "--disable-disk-cache", "--destination", dest],
+      ["exec", "jekyll", "build", "--quiet", "--disable-disk-cache", "--source", source, "--destination", out],
       { cwd: root, env: { ...process.env, JEKYLL_ENV: "production" }, stdio: ["ignore", "ignore", "inherit"] },
     );
-    server = http.createServer((req, res) => {
+  }
+
+  /** Serve a built folder on 127.0.0.1 under the baseurl; resolves to its origin. */
+  async function serve(dir) {
+    const srv = http.createServer((req, res) => {
       const rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
       if (!rel.startsWith(`${baseurl}/`)) {
         res.writeHead(404);
         return res.end();
       }
-      let file = path.join(dest, rel.slice(baseurl.length));
-      if (!file.startsWith(dest)) {
+      let file = path.join(dir, rel.slice(baseurl.length));
+      if (!file.startsWith(dir)) {
         res.writeHead(403);
         return res.end();
       }
@@ -93,19 +105,38 @@ describe("UI picks in a browser", { skip }, () => {
       res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
       fs.createReadStream(file).pipe(res);
     });
-    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-    origin = `http://127.0.0.1:${server.address().port}`;
+    servers.push(srv);
+    await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+    return `http://127.0.0.1:${srv.address().port}`;
+  }
+
+  before(async () => {
+    dest = fs.mkdtempSync(path.join(os.tmpdir(), "ui-picks-browser-"));
+    build(root, dest);
+    origin = await serve(dest);
+    // A temp copy with a test phone, so the steps (phone only) really render.
+    // The repo's _data is never touched.
+    phoneSrc = fs.mkdtempSync(path.join(os.tmpdir(), "ui-picks-browser-src-"));
+    fs.cpSync(root, phoneSrc, { recursive: true, filter: (from) => !SKIP_COPY.has(path.basename(from)) });
+    const sitePath = path.join(phoneSrc, "_data", "site.yml");
+    const yml = fs.readFileSync(sitePath, "utf8");
+    const withPhone = yml.replace(/^phone: ""$/m, `phone: "${TEST_PHONE}"`);
+    assert.notEqual(withPhone, yml, "site.yml has an empty phone line");
+    fs.writeFileSync(sitePath, withPhone);
+    phoneDest = fs.mkdtempSync(path.join(os.tmpdir(), "ui-picks-browser-phone-"));
+    build(phoneSrc, phoneDest);
+    phoneOrigin = await serve(phoneDest);
     const chrome = process.env.PLAYWRIGHT_CHROMIUM_PATH;
     browser = await playwright.chromium.launch(chrome ? { executablePath: chrome, args: ["--no-sandbox"] } : {});
   });
 
   after(async () => {
     if (browser) await browser.close();
-    if (server) await new Promise((resolve) => server.close(resolve));
-    if (dest) fs.rmSync(dest, { recursive: true, force: true });
+    for (const srv of servers) await new Promise((resolve) => srv.close(resolve));
+    for (const dir of [dest, phoneSrc, phoneDest]) if (dir) fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  async function open(url, { width, height = 900, theme = "light", motion = "reduce" }) {
+  async function open(url, { width, height = 900, theme = "light", motion = "reduce", at = origin }) {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: motion });
     await context.addInitScript((t) => {
       try {
@@ -117,7 +148,7 @@ describe("UI picks in a browser", { skip }, () => {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    const response = await page.goto(origin + baseurl + url);
+    const response = await page.goto(at + baseurl + url);
     assert.equal(response.status(), 200, url);
     return { page, context, errors };
   }
@@ -137,13 +168,33 @@ describe("UI picks in a browser", { skip }, () => {
     }
   });
 
-  it("stacks the steps on phones and lines them up in a row on desktop", async () => {
+  it("shows no steps on Pickup or Shop while the phone is empty", async () => {
+    for (const url of ["/pickup/", "/shop/"]) {
+      for (const width of [390, 1280]) {
+        const { page, context } = await open(url, { width });
+        const found = await page.evaluate(() => ({
+          steps: document.querySelectorAll(".order-steps, .steps, .step").length,
+          text: document.body.innerText,
+        }));
+        assert.equal(found.steps, 0, `${url} ${width}: steps rendered`);
+        assert.doesNotMatch(found.text, /How ordering works|Get in touch to order/i, `${url} ${width}`);
+        await context.close();
+      }
+    }
+  });
+
+  it("stacks the steps on phones and lines them up in a row on desktop (test phone set)", async () => {
     for (const url of ["/pickup/", "/shop/"]) {
       for (const [width, row] of [
         [390, false],
         [1280, true],
       ]) {
-        const { page, context } = await open(url, { width });
+        const { page, context } = await open(url, { width, at: phoneOrigin });
+        const [sw, cw] = await page.evaluate(() => [
+          document.documentElement.scrollWidth,
+          document.documentElement.clientWidth,
+        ]);
+        assert.ok(sw <= cw, `${url} ${width}: no horizontal overflow`);
         const boxes = await page.$$eval(".order-steps .step", (els) =>
           els.map((el) => {
             const r = el.getBoundingClientRect();
