@@ -1,0 +1,20 @@
+{%- comment -%}
+  Hero headline text with an optional hand-drawn underline under one phrase.
+  include.text is the headline; include.highlight (site.yml hero.highlight) is
+  an exact, case-sensitive part of it. The first match gets the swash. When
+  the phrase is empty or not in the headline, the headline prints unchanged.
+  Both halves and the phrase are escaped. The SVG stroke is decorative
+  (aria-hidden), so the heading reads as plain text. Styles: .swash in site.css.
+{%- endcomment -%}
+{%- assign hl_text = include.text | default: "" | append: "" -%}
+{%- assign hl_phrase = include.highlight | default: "" | append: "" | strip -%}
+{%- if hl_phrase != "" and hl_text contains hl_phrase -%}
+  {%- assign hl_before = hl_text | split: hl_phrase | first | default: "" -%}
+  {%- assign hl_rest = hl_text | remove_first: hl_before -%}
+  {%- assign hl_after = hl_rest | remove_first: hl_phrase -%}
+  {{- hl_before | escape -}}
+  <span class="swash">{{ hl_phrase | escape }}<svg class="swash__line" aria-hidden="true" focusable="false" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 11.5C40 6 82 5.5 120 7.5s58 2.5 77-1" pathLength="1"/></svg></span>
+  {{- hl_after | escape -}}
+{%- else -%}
+  {{- hl_text | escape -}}
+{%- endif -%}

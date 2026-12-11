@@ -11,19 +11,28 @@ permalink: /kids-program/
   {%- if kids.intro.size > 0 -%}<p class="lede">{{ kids.intro | escape }}</p>{%- endif -%}
 </div>
 
+{%- comment -%}
+  Photo-plus-text split: one chunky card, text and the button on the left and
+  the photo on the right on wider screens; photo first on phones. The donate
+  button is a placeholder only: no form, link, or payment.
+{%- endcomment %}
 <section class="wrap kids" aria-label="About the kids program">
-  {%- if kids.image.size > 0 -%}
-    <figure class="kids__photo">
-      <img src="{{ kids.image | relative_url }}" alt="{{ kids.image_alt | escape }}" width="1200" height="800" decoding="async">
-      <span class="sample-label">Sample photo</span>
-      {%- if kids.image_credit.size > 0 -%}<figcaption class="photo-credit">Photo: {{ kids.image_credit | escape }} / Unsplash</figcaption>{%- endif -%}
-    </figure>
-  {%- endif -%}
-  <div class="kids__text card">
-    <h2>Details coming soon</h2>
-    {%- if kids.body.size > 0 -%}<p>{{ kids.body | escape }}</p>{%- endif -%}
-    <h2 id="donate-title">Support the program</h2>
-    <p id="donate-note">{{ kids.donate_note | default: "Donations are not open yet." | escape }}</p>
-    <p><button class="btn btn--primary" type="button" aria-disabled="true" aria-describedby="donate-note">{{ kids.donate_label | default: "Donations coming soon" | escape }}</button></p>
+  <div class="split{% if kids.image.size > 0 %} split--photo{% endif %}">
+    <div class="split__text">
+      <h2>Details coming soon</h2>
+      {%- if kids.body.size > 0 -%}<p>{{ kids.body | escape }}</p>{%- endif -%}
+      <div class="split__cta">
+        <h2 id="donate-title">Support the program</h2>
+        <p id="donate-note">{{ kids.donate_note | default: "Donations are not open yet." | escape }}</p>
+        <p><button class="btn btn--primary" type="button" aria-disabled="true" aria-describedby="donate-note">{{ kids.donate_label | default: "Donations coming soon" | escape }}</button></p>
+      </div>
+    </div>
+    {%- if kids.image.size > 0 -%}
+      <figure class="split__photo">
+        <img src="{{ kids.image | relative_url }}" alt="{{ kids.image_alt | escape }}" width="1200" height="800" decoding="async">
+        <span class="sample-label">Sample photo</span>
+        {%- if kids.image_credit.size > 0 -%}<figcaption class="photo-credit">Photo: {{ kids.image_credit | escape }} / Unsplash</figcaption>{%- endif -%}
+      </figure>
+    {%- endif -%}
   </div>
 </section>

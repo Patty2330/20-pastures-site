@@ -47,6 +47,7 @@ function createSite(options) {
     hours: HOURS,
     hero: {
       headline: seed.headline,
+      highlight: "",
       subhead: seed.subhead,
       note: "",
       cta: seed.cta,
@@ -99,6 +100,7 @@ function toYaml(site) {
 
   lines.push("hero:");
   lines.push(`  headline: ${quote(site.hero.headline)}`);
+  lines.push(`  highlight: ${quote(site.hero.highlight)}`);
   lines.push(`  subhead: ${quote(site.hero.subhead)}`);
   lines.push(`  note: ${quote(site.hero.note)}`);
   lines.push(`  cta: ${quote(site.hero.cta)}`);

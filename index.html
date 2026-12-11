@@ -7,7 +7,7 @@ title: Home
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero__block on-cta">
     <p class="eyebrow">{{ biz_name | escape }}{% if region.size > 0 %} · {{ region | escape }}{% endif %}</p>
-    <h1 id="hero-title">{{ headline | escape }}</h1>
+    <h1 id="hero-title">{% include hero-headline.html text=headline highlight=biz.hero.highlight %}</h1>
     {%- if biz.hero.subhead.size > 0 -%}
       <p class="lede">{{ biz.hero.subhead | escape }}</p>
     {%- endif -%}

@@ -97,6 +97,11 @@ collections:
                 label: "Headline"
                 widget: string
                 required: false
+              - name: "highlight"
+                label: "Underlined phrase"
+                widget: string
+                required: false
+                hint: "Optional. A few words copied exactly from the headline get a hand-drawn underline. Leave empty for none."
               - name: "subhead"
                 label: "Supporting text"
                 widget: text
