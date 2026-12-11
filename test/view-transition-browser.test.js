@@ -146,7 +146,10 @@ describe("view transitions in a browser", { skip }, () => {
     });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     origin = `http://127.0.0.1:${server.address().port}`;
-    browser = await playwright.chromium.launch();
+    // Optional: PLAYWRIGHT_CHROMIUM_PATH points at an installed Chrome when
+    // the playwright package has no browser download of its own.
+    const chrome = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+    browser = await playwright.chromium.launch(chrome ? { executablePath: chrome, args: ["--no-sandbox"] } : {});
   });
 
   after(async () => {
