@@ -32,7 +32,9 @@ permalink: /shop/
   </ul>
 </section>
 
-{%- include order-steps.html id="shop-steps" pickup_link=true -%}
+{%- if call_href.size > 0 -%}
+  {%- include order-steps.html id="shop-steps" pickup_link=true -%}
+{%- endif -%}
 
 <section class="wrap band order-band" id="order" aria-labelledby="order-title" tabindex="-1">
   <div class="card order-list">

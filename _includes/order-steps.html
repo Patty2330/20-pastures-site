@@ -1,32 +1,30 @@
 {%- comment -%}
   "How ordering works": three numbered steps (an <ol>; the numbers are CSS
-  counters). Needs resolve.html. Facts only, reusing words already on the
-  site: the order line, "Ask what is available and for current prices." (the
-  order card note), and the pickup line from _data/farm.yml.
-  - With a confirmed phone (site.yml phone), step 1 is the order line with
-    Text and Call links built by the tel_href filter (tel: plus digits).
-  - While the phone is empty (texting and the number are not confirmed),
-    step 1 shows the contact placeholder instead, and no call or text link,
-    order line, or number renders.
-  include.id sets the heading id. include.pickup_link (Shop page) adds the
-  pickup times line and a link to /pickup/ under step 3; the Pickup page
-  shows those times in its own card.
+  counters). Needs resolve.html. Like the order card, it renders only once a
+  confirmed phone is set (site.yml phone, so call_href is not empty); with
+  the phone empty it outputs nothing. Facts only, reusing words already on
+  the site: the order line, "Ask what is available and for current prices."
+  (the order card note), and the pickup line from _data/farm.yml.
+  - Step 1 is the order line with Text and Call links built by the tel_href
+    filter (tel: plus digits). include.links=false drops the links (Pickup,
+    where the order card right above already has them).
+  - include.id sets the heading id. include.pickup_link (Shop page) adds the
+    pickup times line and a link to /pickup/ under step 3; the Pickup page
+    shows those times in its own card.
 {%- endcomment -%}
+{%- if call_href.size > 0 -%}
 {%- assign steps_id = include.id | default: "order-steps" -%}
 <section class="wrap band order-steps" aria-labelledby="{{ steps_id }}-title">
   <h2 id="{{ steps_id }}-title">How ordering works</h2>
   <ol class="steps">
     <li class="step">
-      {%- if call_href.size > 0 -%}
-        <h3 class="step__title">{{ farm.order_line | default: "Text or call to order." | escape }}</h3>
+      <h3 class="step__title">{{ farm.order_line | default: "Text or call to order." | escape }}</h3>
+      {%- unless include.links == false -%}
         <p class="step__links">
           <a class="btn btn--small btn--quiet" href="{{ sms_href }}">{% include icon.html name="message" px=18 %}Text<span class="visually-hidden"> {{ biz.phone | escape }}</span></a>
           <a class="btn btn--small btn--quiet" href="{{ call_href }}">{% include icon.html name="phone" px=18 %}<span class="visually-hidden">Call </span>{{ biz.phone | escape }}</a>
         </p>
-      {%- else -%}
-        <h3 class="step__title">Get in touch to order.</h3>
-        <p>{{ farm.contact_placeholder | default: "Contact details coming soon." | escape }}</p>
-      {%- endif -%}
+      {%- endunless -%}
     </li>
     <li class="step">
       <h3 class="step__title">Ask what is available and for current prices.</h3>
@@ -40,3 +38,4 @@
     </li>
   </ol>
 </section>
+{%- endif -%}
