@@ -32,7 +32,11 @@ permalink: /shop/
   </ul>
 </section>
 
-<section class="wrap band" id="order" aria-labelledby="order-title" tabindex="-1">
+{%- if call_href.size > 0 -%}
+  {%- include order-steps.html id="shop-steps" pickup_link=true -%}
+{%- endif -%}
+
+<section class="wrap band order-band" id="order" aria-labelledby="order-title" tabindex="-1">
   <div class="card order-list">
     <h2 id="order-title">Your order list</h2>
     <p class="order-list__fallback" data-order-fallback>Online ordering coming soon.</p>
@@ -67,5 +71,7 @@ permalink: /shop/
       <p class="visually-hidden" role="status" data-order-status></p>
     </div>
   </div>
+  {%- comment -%} Hand-drawn arrow toward the order list. Decorative and static; wide screens only (site.css). {%- endcomment %}
+  <svg class="squiggle-arrow" aria-hidden="true" focusable="false" width="132" height="96" viewBox="0 0 132 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M124 8C118 22 100 26 94 38 88 50 96 62 108 58 120 54 114 38 100 40 80 43 66 64 46 72 34 77 24 78 14 77"/><path d="M28 66 14 77l14 11"/></svg>
 </section>
 {%- endif -%}

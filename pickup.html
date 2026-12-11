@@ -15,6 +15,10 @@ permalink: /pickup/
   {%- include order-card.html -%}
 </div>
 
+{%- if call_href.size > 0 -%}
+  {%- include order-steps.html id="pickup-steps" links=false -%}
+{%- endif -%}
+
 <section class="wrap band details" aria-labelledby="when-title">
   <div class="details__grid">
     <div class="card">

@@ -22,6 +22,9 @@ service_area: []
 hours: []
 hero:
   headline: "Meat & eggs from 20 Pastures."
+  # Optional: one phrase from the headline, typed exactly as it appears
+  # there, gets a hand-drawn underline. Leave empty for none.
+  highlight: "Meat & eggs"
   subhead: "Pork, beef, and eggs. Products, prices, and pickup times are coming soon."
   note: ""
   cta: "See the shop"

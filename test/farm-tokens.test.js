@@ -72,6 +72,12 @@ const PAIRS = [
   ["cta_text", "cta", 3, "focus ring on the CTA green"],
   ["tab-inactive", "tabbar", 4.5], ["tab-active", "tabbar", 4.5], ["tab-active", "pill", 4.5],
   ["mint-text", "pill", 4.5], ["soft-text", "soft", 4.5],
+  // UI picks: the hero swash (--swash is the pill) on the CTA green, the step
+  // number badges, the squiggle arrow (ink on the page), and the kids support
+  // panel (body text and the focus ring on the pill).
+  ["pill", "cta", 3, "hero swash stroke on the CTA green"],
+  ["cta_text", "cta", 4.5, "step number on its badge"], ["text", "surface", 3, "badge outline on a step card"],
+  ["text", "background", 3, "squiggle arrow on the page"],
   ["ok-text", "ok-bg", 4.5], ["sold-text", "sold-bg", 4.5], ["ask-text", "ask-bg", 4.5],
 ];
 
@@ -95,6 +101,11 @@ describe("design 4a tokens", () => {
       }
     });
   }
+
+  it("draws the hero swash with the pill token, so the pinned pair is the painted one", () => {
+    assert.match(block(":root {"), /--swash:\s*var\(--pill\);/);
+    assert.doesNotMatch(block(':root[data-theme="dark"] {'), /--swash/, "no dark override to drift");
+  });
 
   it("uses the same dark tokens with and without JavaScript", () => {
     assert.deepEqual(darkMedia, dark);

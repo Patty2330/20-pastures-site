@@ -117,6 +117,10 @@ content:
           - name: headline
             label: Headline
             type: string
+          - name: highlight
+            label: Underlined phrase
+            type: string
+            description: Optional. A few words copied exactly from the headline get a hand-drawn underline. Leave empty for none.
           - name: subhead
             label: Supporting text
             type: text

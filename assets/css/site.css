@@ -39,6 +39,9 @@
   --ask-bg: #DCEAF6;
   --ask-text: #12426E;
   --logo-tile: #FFFFFF;
+  /* Hero underline swash, drawn on the CTA green: the mint pill in both
+     modes (3:1 against the CTA fill, pinned in test/farm-tokens.test.js). */
+  --swash: var(--pill);
 
   /* Ink outline is the body-text color in both modes. */
   --ink: var(--color-text);
@@ -723,6 +726,34 @@ fieldset:disabled .btn {
   color: var(--color-cta-text);
 }
 
+/* Hand-drawn underline under one headline phrase (site.yml hero.highlight,
+   _includes/hero-headline.html). The phrase keeps the heading color; the
+   stroke sits in the padding under the descenders, so it never crosses the
+   letters. inline-block keeps the phrase on one line with its stroke. */
+.swash {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 0.3em;
+}
+
+.swash__line {
+  position: absolute;
+  left: -0.04em;
+  bottom: 0;
+  width: calc(100% + 0.08em);
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.swash__line path {
+  fill: none;
+  stroke: var(--swash);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
 .hero__block a:not(.btn) {
   color: var(--color-cta-text);
 }
@@ -1004,6 +1035,12 @@ fieldset:disabled .btn {
   scroll-margin-top: 1rem;
 }
 
+/* Hand-drawn arrow beside the order list. Decorative, static, and only on
+   wide screens, where it gets its own grid column (no overlap). */
+.squiggle-arrow {
+  display: none;
+}
+
 #order {
   scroll-margin-top: 1rem;
 }
@@ -1249,36 +1286,93 @@ textarea {
   box-shadow: 4px 4px 0 var(--shadow);
 }
 
+/* "How ordering works" (_includes/order-steps.html): a numbered <ol> of
+   chunky cards with CTA-green number badges, joined by an ink line. Stacked
+   on phones, a row of three on wider screens. */
+.order-steps h2 {
+  text-transform: uppercase;
+}
+
 .steps {
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
-.steps li {
+.step {
   position: relative;
-  padding-left: 3.6rem;
+  min-height: 4.5rem;
+  padding: 0.9rem 1rem 0.9rem 4.25rem;
+  background: var(--surface);
+  color: var(--color-text);
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--shadow);
   counter-increment: step;
 }
 
-.steps li::before {
+.step::before {
   content: counter(step);
   position: absolute;
-  left: 0.9rem;
-  top: 0.85rem;
+  left: 0.75rem;
+  top: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 3px solid var(--ink);
   border-radius: 50%;
   background: var(--color-cta);
   color: var(--color-cta-text);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* The ink line from one badge to the next, through the gap. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.75rem + 1.25rem - 1.5px);
+  top: 100%;
+  width: 3px;
+  height: calc(1rem + 3px);
+  background: var(--ink);
+}
+
+.step p {
+  margin-bottom: 0.35rem;
+}
+
+.step > :last-child {
+  margin-bottom: 0;
+}
+
+.step__title {
+  margin: 0.45rem 0 0.35rem;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
   font-weight: var(--body-bold);
+  line-height: 1.3;
+}
+
+.step__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--body-bold);
+}
+
+.step__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
 }
 
 .details__grid,
@@ -1321,42 +1415,103 @@ textarea {
   gap: 0.75rem;
 }
 
+/* FAQ rows: native <details>, each a chunky card. The chevron is drawn
+   with two borders and turns on open (motion only when allowed, below). */
+.faq {
+  padding: 0;
+}
+
 .faq summary {
-  min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.65rem 1.1rem;
   font-weight: var(--body-bold);
+  list-style: none;
   cursor: pointer;
 }
 
-.kids {
-  display: grid;
-  gap: 1.25rem;
-  align-items: start;
+.faq summary::-webkit-details-marker {
+  display: none;
 }
 
-.kids__photo {
-  position: relative;
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.2rem;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.faq[open] summary {
+  border-bottom: 2px solid var(--ink);
+}
+
+.faq[open] summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.faq p {
   margin: 0;
+  padding: 0.75rem 1.1rem 1rem;
+}
+
+/* Kids Program: one photo-plus-text split card. Text first; the photo sits
+   beside it on wider screens. The support panel is the mint pill. */
+.split {
+  display: grid;
   overflow: hidden;
   background: var(--surface);
+  color: var(--color-text);
   border: var(--line);
   border-radius: 16px;
   box-shadow: 5px 5px 0 var(--shadow);
 }
 
-.kids__photo img {
+.split__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.split__text > h2,
+.split__text > p {
+  margin-inline: 1.1rem;
+}
+
+.split__text > h2:first-child {
+  margin-top: 1.1rem;
+}
+
+.split__cta {
+  margin-top: auto;
+  padding: 1rem 1.1rem 1.25rem;
+  background: var(--pill);
+  color: var(--color-text);
+  border-top: var(--line);
+}
+
+.split__cta > :last-child {
+  margin-bottom: 0;
+}
+
+.split__photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: var(--line);
+  background: var(--surface);
+}
+
+.split__photo img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-}
-
-.kids__text h2 + p {
-  margin-top: 0;
-}
-
-.kids__text h2:not(:first-child) {
-  margin-top: 1.5rem;
 }
 
 .draft-note {
@@ -1560,9 +1715,57 @@ textarea {
     gap: 2rem;
   }
 
-  .kids {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 2rem;
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step {
+    padding: 4rem 1.1rem 1.1rem;
+  }
+
+  .step::before {
+    left: 1rem;
+    top: 0.9rem;
+  }
+
+  .step:not(:last-child)::after {
+    left: 100%;
+    top: calc(0.9rem + 1.25rem - 1.5px);
+    width: calc(1.5rem + 3px);
+    height: 3px;
+  }
+
+  .step__title {
+    margin-top: 0;
+  }
+
+  .split--photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .split__photo {
+    border-top: 0;
+    border-left: var(--line);
+  }
+
+  .split__photo img {
+    flex: 1;
+    min-height: 18rem;
+    aspect-ratio: auto;
+  }
+
+  .split__text > h2:first-child {
+    margin-top: 1.5rem;
+  }
+
+  .split__text > h2,
+  .split__text > p {
+    margin-inline: 1.5rem;
+  }
+
+  .split__cta {
+    padding: 1.25rem 1.5rem 1.5rem;
   }
 
   .site-footer__meta .footer-links {
@@ -1653,6 +1856,24 @@ textarea {
   }
 }
 
+/* Desktop: the order list gets a second column for the hand-drawn arrow.
+   Ink on the page, 15:1 in both modes. Hidden below 64rem. */
+@media (min-width: 64rem) {
+  .order-band {
+    display: grid;
+    grid-template-columns: minmax(0, 48rem) auto;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .squiggle-arrow {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text);
+    pointer-events: none;
+  }
+}
+
 /* One row once brand, pill, and actions fit side by side. */
 @media (min-width: 75rem) {
   .site-header__inner {
@@ -1690,6 +1911,24 @@ textarea {
   .tile:hover,
   .mini-product:hover {
     transform: translate(-1px, -1px);
+  }
+
+  /* FAQ chevron turn. */
+  .faq summary::after {
+    transition: transform 0.2s ease;
+  }
+
+  /* The hero swash draws in once on load, then stays. */
+  .swash__line path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: swash-draw 0.7s ease-out 0.3s both;
+  }
+
+  @keyframes swash-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 
   /* The cross-document view-transition opt-in is inline at the top of
